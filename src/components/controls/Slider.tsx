@@ -18,7 +18,8 @@ interface SliderProps {
 
 export function Slider({ label, value, min, max, step, onChange, valueText, disabled, testId }: SliderProps) {
   const id = useId();
-  const shown = fmt(value).text;
+  const f = fmt(value);
+  const shown = f.approx ? `≈ ${f.text}` : f.text;
   return (
     <div className="flex flex-col gap-1">
       <div className="flex items-baseline justify-between text-sm">

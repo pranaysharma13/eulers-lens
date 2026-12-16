@@ -46,9 +46,12 @@ export const steps: readonly Step[] = [
     notice: (s) => {
       const { f } = FUNCTIONS[s.fn];
       const m = secantSlope(s.fn, s.a, s.h);
+      const fah = f(s.a + s.h);
+      const fa = f(s.a);
+      const rounded = [fah, fa, s.h, m].some((x) => fmt(x).approx);
       return (
         <span data-testid="notice-live">
-          slope = Δy / Δx = (f(a + h) − f(a)) / h = ({n(f(s.a + s.h))} − {n(f(s.a))}) / {n(s.h)} {eq(m)} {n(m)}
+          slope = Δy / Δx = (f(a + h) − f(a)) / h = ({n(fah)} − {n(fa)}) / {n(s.h)} {rounded ? "≈" : "="} {n(m)}
         </span>
       );
     },
@@ -117,7 +120,7 @@ export const steps: readonly Step[] = [
       const d = FUNCTIONS[s.fn].df(s.a);
       return (
         <span data-testid="notice-live">
-          For x², f′(a) = 2a. Here a = {n(s.a)}, so 2a = {n(2 * s.a)}, and the tangent slope is f′(a) {eq(d)} {n(d)}.
+          For x², f′(a) = 2a. Here a {eq(s.a)} {n(s.a)}, so 2a {eq(2 * s.a)} {n(2 * s.a)}, and the tangent slope is f′(a) {eq(d)} {n(d)}.
         </span>
       );
     },
@@ -133,8 +136,8 @@ export const steps: readonly Step[] = [
       const d = FUNCTIONS[s.fn].df(s.a);
       return (
         <span data-testid="notice-live">
-          Where the curve is flat, the tangent is horizontal, so f′ = 0: at a = 0, f′(0) = 2 · 0 = 0. Right now f′(
-          {n(s.a)}) {eq(d)} {n(d)}.
+          Where the curve is flat, the tangent is horizontal, so f′ = 0: at a = 0, f′(0) = 2 · 0 = 0. Right now a {eq(s.a)} {n(s.a)} and f′(a) {eq(d)}{" "}
+          {n(d)}.
         </span>
       );
     },

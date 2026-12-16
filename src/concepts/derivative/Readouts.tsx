@@ -11,6 +11,8 @@ export function Readouts({ state }: { state: DerivState }) {
   const m = secantSlope(state.fn, a, h);
   const d = spec.df(a);
   const dShown = fmt(d);
+  // ≈ whenever a substituted or resulting number is rounded (e.g. a mid-animation).
+  const aRounded = fmt(a).approx;
   const snapped = Math.abs(Math.abs(h) - H_MIN) < 1e-12;
 
   return (
@@ -44,7 +46,7 @@ export function Readouts({ state }: { state: DerivState }) {
       <p className="text-sm" data-testid="ro-exact">
         <Formula
           tex={(c) =>
-            `${c("slope", "f'(a)")} = ${spec.dtexA} = ${spec.dtexAt(texNum(a))} ${dShown.approx ? "\\approx" : "="} ${texNum(d)}`
+            `${c("slope", "f'(a)")} = ${spec.dtexA} ${aRounded ? "\\approx" : "="} ${spec.dtexAt(texNum(a))} ${dShown.approx || aRounded ? "\\approx" : "="} ${texNum(d)}`
           }
         />
       </p>

@@ -3,12 +3,16 @@ import { Readout } from "@/components/Readout";
 import { fmt, texNum } from "@/lib/format";
 import { apply, det, type MatrixState } from "./math";
 
+
 export function Readouts({ state }: { state: MatrixState }) {
   const { a, b, c, d } = state;
   const D = det(state);
   const [x, y] = state.sample;
   const Av = apply(state, state.sample);
   const allZero = a === 0 && b === 0 && c === 0 && d === 0;
+  // Never show a rounded value as exact: use ≈ when either component of A·v is rounded.
+  const avRounded = fmt(Av[0]).approx || fmt(Av[1]).approx;
+  const t = fmt(state.progress, 2);
 
   return (
     <section aria-label="Readouts" className="flex flex-col gap-2 rounded-lg border border-border bg-surface p-4" data-testid="readouts">
@@ -39,17 +43,17 @@ export function Readouts({ state }: { state: MatrixState }) {
         <div className="text-sm" data-testid="ro-av">
           <Formula
             tex={(k) =>
-              `A${k("vector", "v")} = ${texNum(x)}\\,${k("basisI", "\\text{col}_1")} ${y < 0 ? "-" : "+"} ${texNum(Math.abs(y))}\\,${k("basisJ", "\\text{col}_2")} = ${k("vector", `(${texNum(Av[0])},\\ ${texNum(Av[1])})`)}`
+              `A${k("vector", "v")} = ${texNum(x)}\\,${k("basisI", "\\text{col}_1")} ${y < 0 ? "-" : "+"} ${texNum(Math.abs(y))}\\,${k("basisJ", "\\text{col}_2")} ${avRounded ? "\\approx" : "="} ${k("vector", `(${texNum(Av[0])},\\ ${texNum(Av[1])})`)}`
             }
           />
           <span className="sr-only">
-            A·v = ({fmt(Av[0]).text}, {fmt(Av[1]).text})
+            A·v {avRounded ? "≈" : "="} ({fmt(Av[0]).text}, {fmt(Av[1]).text})
           </span>
         </div>
       )}
       {state.progress < 1 && (
         <p className="rounded-md bg-bg px-2 py-1 text-xs text-muted" data-testid="morph-caption">
-          The picture shows the in-between matrix (1 − t)·I + t·A at t = {state.progress.toFixed(2)}, a blend of entries,
+          The picture shows the in-between matrix (1 − t)·I + t·A at t {t.approx ? "≈" : "="} {t.text}, a blend of entries,
           not A itself. The numbers above describe A.
         </p>
       )}

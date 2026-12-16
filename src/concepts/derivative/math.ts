@@ -69,7 +69,8 @@ export const FUNCTIONS: Record<FnId, FnSpec> = {
     dtex: "\\cos x",
     dtexA: "\\cos a",
     dtexAt: (n) => `\\cos(${n})`,
-    aRange: [-Math.PI, Math.PI],
+    // Multiples of 0.01 only (not ±π), so a is always shown exactly.
+    aRange: [-3.14, 3.14],
     hMax: 2,
     viewBox: { x: [-5.4, 5.4], y: [-1.6, 1.6] },
     yStep: 0.5,

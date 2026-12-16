@@ -111,14 +111,22 @@ export function normalize(next: MatrixState): MatrixState {
   };
 }
 
-/** Linear on entries, progress and the sample vector; discrete fields take the target value. */
+/**
+ * Linear on entries, progress and the sample vector; discrete fields take the target value.
+ * In-between entries and sample coordinates are rounded to 0.01, so the matrix and vector
+ * the readouts show while a step animates are always exact (never rounded for display).
+ */
 export function interpolate(from: MatrixState, to: MatrixState, t: number): MatrixState {
   const m = lerpMatrix(from, to, t);
+  const r = (x: number) => roundTo(x, 0.01);
   return {
     ...to,
-    ...m,
+    a: r(m.a),
+    b: r(m.b),
+    c: r(m.c),
+    d: r(m.d),
     progress: from.progress + (to.progress - from.progress) * t,
-    sample: [from.sample[0] + (to.sample[0] - from.sample[0]) * t, from.sample[1] + (to.sample[1] - from.sample[1]) * t],
+    sample: [r(from.sample[0] + (to.sample[0] - from.sample[0]) * t), r(from.sample[1] + (to.sample[1] - from.sample[1]) * t)],
   };
 }
 
