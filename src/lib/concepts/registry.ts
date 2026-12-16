@@ -1,0 +1,52 @@
+/**
+ * Concept metas only: server-safe, no components. The home page, search, links and
+ * metadata read this. The slug → component map lives in components.ts, and the
+ * compiler checks that the two lists match.
+ */
+import { meta as derivative } from "@/concepts/derivative/meta";
+import { meta as matrixTransformation } from "@/concepts/matrix-transformation/meta";
+import { PLANNED_TITLES, humanizeSlug } from "./planned";
+import { searchConcepts as searchIn } from "./search";
+import { LEVELS, type ConceptMeta, type Level } from "./types";
+
+export const CONCEPT_METAS = [derivative, matrixTransformation] as const;
+
+export type RegisteredSlug = (typeof CONCEPT_METAS)[number]["slug"];
+
+const BY_SLUG = new Map<string, ConceptMeta>(CONCEPT_METAS.map((m) => [m.slug, m]));
+
+export function isRegisteredSlug(slug: string): slug is RegisteredSlug {
+  return BY_SLUG.has(slug);
+}
+
+export function getConceptMeta(slug: string): ConceptMeta | undefined {
+  return BY_SLUG.get(slug);
+}
+
+/** Every level in display order, each with its concepts sorted by `order`. */
+export function getConceptsByLevel(): { id: Level; name: string; concepts: ConceptMeta[] }[] {
+  return LEVELS.map((l) => ({
+    id: l.id,
+    name: l.name,
+    concepts: CONCEPT_METAS.filter((m) => m.level === l.id).sort((a, b) => a.order - b.order),
+  }));
+}
+
+export function searchConcepts(query: string): ConceptMeta[] {
+  return searchIn(CONCEPT_METAS, query);
+}
+
+export interface ResolvedLink {
+  slug: string;
+  title: string;
+  available: boolean;
+}
+
+export function resolveLinks(slugs: readonly string[]): ResolvedLink[] {
+  return slugs.map((slug) => {
+    const m = BY_SLUG.get(slug);
+    return m
+      ? { slug, title: m.title, available: true }
+      : { slug, title: PLANNED_TITLES[slug] ?? humanizeSlug(slug), available: false };
+  });
+}
