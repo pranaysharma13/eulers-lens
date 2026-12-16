@@ -1,9 +1,9 @@
 /** Titles for referenced concepts that aren't built yet (shown as "coming soon"). */
 export const PLANNED_TITLES: Readonly<Record<string, string>> = {
+  functions: "Functions",
+  "coordinate-plane": "The coordinate plane",
   slope: "Slope",
-  limits: "Limits",
   vectors: "Vectors",
-  "integral-as-area": "The integral as area",
   determinant: "The determinant",
   eigenvectors: "Eigenvectors",
 };

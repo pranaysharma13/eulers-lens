@@ -1,16 +1,11 @@
-// Pure math for the derivative concept. No imports, so Node can run it directly.
+// Pure math for the derivative concept. f, f′ and their TeX come from the shared
+// catalog (src/lib/math/functions.ts); the view ranges stay here.
+
+import { CATALOG, type RealFunction } from "@/lib/math/functions";
 
 export type FnId = "square" | "cubic" | "sin" | "exp";
 
-export interface FnSpec {
-  id: FnId;
-  label: string;
-  f: (x: number) => number;
-  /** Exact derivative. */
-  df: (x: number) => number;
-  /** TeX for f(x) and f′(x). */
-  tex: string;
-  dtex: string;
+export interface FnSpec extends RealFunction {
   /** f′(a) written in terms of a, as TeX (for "f′(a) = 2a = 3"). */
   dtexA: string;
   /** f′(a) with a number substituted for a, as TeX. */
@@ -29,12 +24,7 @@ export interface FnSpec {
 
 export const FUNCTIONS: Record<FnId, FnSpec> = {
   square: {
-    id: "square",
-    label: "x²",
-    f: (x) => x * x,
-    df: (x) => 2 * x,
-    tex: "x^2",
-    dtex: "2x",
+    ...CATALOG.square,
     dtexA: "2a",
     dtexAt: (n) => `2(${n})`,
     aRange: [-1.5, 1.5],
@@ -45,12 +35,7 @@ export const FUNCTIONS: Record<FnId, FnSpec> = {
     traceYStep: 1,
   },
   cubic: {
-    id: "cubic",
-    label: "x³ − 3x",
-    f: (x) => x * x * x - 3 * x,
-    df: (x) => 3 * x * x - 3,
-    tex: "x^3 - 3x",
-    dtex: "3x^2 - 3",
+    ...CATALOG.cubic,
     dtexA: "3a^2 - 3",
     dtexAt: (n) => `3(${n})^2 - 3`,
     aRange: [-1.75, 1.75],
@@ -61,12 +46,7 @@ export const FUNCTIONS: Record<FnId, FnSpec> = {
     traceYStep: 2,
   },
   sin: {
-    id: "sin",
-    label: "sin x",
-    f: Math.sin,
-    df: Math.cos,
-    tex: "\\sin x",
-    dtex: "\\cos x",
+    ...CATALOG.sin,
     dtexA: "\\cos a",
     dtexAt: (n) => `\\cos(${n})`,
     // Multiples of 0.01 only (not ±π), so a is always shown exactly.
@@ -78,17 +58,13 @@ export const FUNCTIONS: Record<FnId, FnSpec> = {
     traceYStep: 0.5,
   },
   exp: {
-    id: "exp",
-    label: "eˣ",
-    f: Math.exp,
-    df: Math.exp,
-    tex: "e^x",
-    dtex: "e^x",
+    ...CATALOG.exp,
     dtexA: "e^a",
     dtexAt: (n) => `e^{${n}}`,
     aRange: [-3, 1],
     hMax: 1.5,
-    viewBox: { x: [-4.7, 2.7], y: [-0.6, 12.8] },
+    // Bottom margin below y = 0 so the x-axis labels clear the frame edge at phone widths.
+    viewBox: { x: [-4.7, 2.7], y: [-1.8, 12.8] },
     yStep: 2,
     traceY: [-0.4, 3.2],
     traceYStep: 1,

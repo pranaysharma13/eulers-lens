@@ -1,11 +1,10 @@
 import type { GuidedStep } from "@/lib/concepts/types";
-import { fmt } from "@/lib/format";
+import { fmt, rel } from "@/lib/format";
 import { PRESETS, det, sameMatrix, type MatrixControl, type MatrixState } from "./math";
 
 type Step = GuidedStep<MatrixState, MatrixControl, keyof MatrixState>;
 
 const n = (x: number) => fmt(x).text;
-const eq = (x: number) => (fmt(x).approx ? "≈" : "=");
 
 /** Every first keyframe sets all fields; steps override what they need. */
 const BASE = {
@@ -117,7 +116,7 @@ export const steps: readonly Step[] = [
       const D = det(s);
       return (
         <span data-testid="notice-live">
-          Area = |ad − bc| = |{n(s.a)}·{n(s.d)} − {n(s.b)}·{n(s.c)}| {eq(Math.abs(D))} {n(Math.abs(D))}.
+          Area = |ad − bc| = |{n(s.a)}·{n(s.d)} − {n(s.b)}·{n(s.c)}| {rel(Math.abs(D))} {n(Math.abs(D))}.
           {D < 0 ? " det A is negative: orientation is flipped." : " A reflection makes det A negative: orientation flips."}
         </span>
       );
@@ -138,7 +137,7 @@ export const steps: readonly Step[] = [
       const D = det(s);
       return (
         <span data-testid="notice-live">
-          det A = {n(s.a)}·{n(s.d)} − {n(s.b)}·{n(s.c)} {eq(D)} {n(D)}.{" "}
+          det A = {n(s.a)}·{n(s.d)} − {n(s.b)}·{n(s.c)} {rel(D)} {n(D)}.{" "}
           {D === 0
             ? "Different points land on the same spot, so the transformation can't be undone."
             : "Now det A ≠ 0, so the plane is no longer flattened."}

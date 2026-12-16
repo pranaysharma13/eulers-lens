@@ -1,0 +1,15 @@
+import type { ConceptMeta } from "@/lib/concepts/types";
+
+export const meta = {
+  slug: "fundamental-theorem",
+  title: "The fundamental theorem of calculus",
+  level: "calculus",
+  order: 4,
+  intuition:
+    "If A(x) is the area under f from a fixed start up to x, then the rate at which that area grows is exactly f(x).",
+  summary:
+    "Sweep x and watch the area A(x) grow: its slope is always f(x), which is why antiderivatives compute areas.",
+  prerequisites: ["derivative", "integral-as-area"],
+  next: [],
+  tags: ["calculus", "fundamental theorem", "FTC", "antiderivative", "accumulation", "integral", "derivative", "area"],
+} as const satisfies ConceptMeta;

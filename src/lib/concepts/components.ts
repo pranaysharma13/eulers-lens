@@ -1,11 +1,22 @@
-/** slug → client component. Only the concept page imports this. */
+"use client";
+
+/**
+ * slug → client component, one lazily loaded chunk per concept, so a concept page
+ * downloads only its own concept's code. Only ConceptLoader imports this.
+ *
+ * next/dynamic must be called in a Client Component for the split to happen (a Server
+ * Component's dynamic import is not code-split). ssr stays on (the default), so each
+ * concept is still prerendered into the static HTML.
+ */
+import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
-import DerivativeConcept from "@/concepts/derivative";
-import MatrixTransformationConcept from "@/concepts/matrix-transformation";
 import type { RegisteredSlug } from "./registry";
 
 // Typed by RegisteredSlug: a missing or extra entry fails the TypeScript build.
 export const CONCEPT_COMPONENTS: Record<RegisteredSlug, ComponentType> = {
-  derivative: DerivativeConcept,
-  "matrix-transformation": MatrixTransformationConcept,
+  limits: dynamic(() => import("@/concepts/limits")),
+  derivative: dynamic(() => import("@/concepts/derivative")),
+  "integral-as-area": dynamic(() => import("@/concepts/integral-as-area")),
+  "fundamental-theorem": dynamic(() => import("@/concepts/fundamental-theorem")),
+  "matrix-transformation": dynamic(() => import("@/concepts/matrix-transformation")),
 };

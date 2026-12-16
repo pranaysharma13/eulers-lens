@@ -21,3 +21,22 @@ export function texNum(x: number, sig = 4): string {
   if (Object.is(shown, -0) || shown === 0) shown = 0;
   return String(shown);
 }
+
+/**
+ * The relation sign for a statement like "x = 1.5": "=" when every value is shown
+ * exactly by fmt (default 4 significant figures), "≈" when any of them is rounded.
+ * Concept code uses this instead of choosing the sign by hand.
+ */
+export function rel(...values: number[]): "=" | "≈" {
+  return values.some((v) => fmt(v).approx) ? "≈" : "=";
+}
+
+/** rel() for TeX: "=" or "\\approx". */
+export function texRel(...values: number[]): "=" | "\\approx" {
+  return rel(...values) === "≈" ? "\\approx" : "=";
+}
+
+/** rel() for values already formatted (e.g. with a custom number of significant figures). */
+export function relOf(...formatted: Formatted[]): "=" | "≈" {
+  return formatted.some((f) => f.approx) ? "≈" : "=";
+}

@@ -4,7 +4,7 @@ export const meta = {
   slug: "derivative",
   title: "The derivative: slope at a point",
   level: "calculus",
-  order: 1,
+  order: 2,
   intuition:
     "The derivative tells you how steep a curve is at a single point: it's the slope of the line that just touches the curve there.",
   summary:
