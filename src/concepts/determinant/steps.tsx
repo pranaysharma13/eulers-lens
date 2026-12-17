@@ -113,7 +113,7 @@ export const steps: readonly Step[] = [
     instruction: "Watch k grow from 0 to 2, then drag A·ĵ along the line y = 1.",
     notice: (s) => (
       <span data-testid="notice-live">
-        det stays 1 for every k, so the area stays 1 while the shape slants. Now {detLine(s)}.
+        For [[1, k], [0, 1]], det = 1·1 − k·0 = 1 for every k, so the area stays 1 while the shape slants. Keep A·ĵ on y = 1 to stay a shear. Now {detLine(s)}.
       </span>
     ),
     enter: [

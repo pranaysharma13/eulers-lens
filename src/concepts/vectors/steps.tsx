@@ -100,7 +100,7 @@ export const steps: readonly Step[] = [
         <span data-testid="notice-live">
           {sol.kind === "unique" ? (
             <>
-              The exact answer is s {rel(sol.s)} {n(sol.s)} and t {rel(sol.t)} {n(sol.t)}. Right now s {rel(s.s)} {n(s.s)} and t {rel(s.t)}{" "}
+              The solution is s {rel(sol.s)} {n(sol.s)} and t {rel(sol.t)} {n(sol.t)}. Right now s {rel(s.s)} {n(s.s)} and t {rel(s.t)}{" "}
               {n(s.t)}.
             </>
           ) : (
@@ -128,7 +128,7 @@ export const steps: readonly Step[] = [
         <span data-testid="notice-live">
           {sol.kind === "unique" ? (
             <>
-              With two non-parallel vectors, every point is reachable. For T = {pt(s.target)} the exact answer is s {rel(sol.s)} {n(sol.s)} and t{" "}
+              With two non-parallel vectors, every point is reachable. For T = {pt(s.target)} the solution is s {rel(sol.s)} {n(sol.s)} and t{" "}
               {rel(sol.t)} {n(sol.t)}.
             </>
           ) : (

@@ -1,6 +1,7 @@
 // Pure math for the eigenvectors concept. eigen2x2 and the 2D helpers live in src/lib/math/linear2d.ts;
 // exact display of eigenvalues uses src/lib/math/exact.ts.
 
+import { fmt } from "@/lib/format";
 import { exactSqrt, scaledTex, scaledText, simplifySqrt, toScaled } from "@/lib/math/exact";
 import { apply, cross, dot, eigen2x2, lerpMatrix, norm, type Eigen2x2, type Mat, type Vec } from "@/lib/math/linear2d";
 
@@ -139,10 +140,7 @@ function surdHalf(n: number): { txt: string; tex: string } | null {
   return { txt: c === 1 ? `√${m}` : `${c}√${m}`, tex: c === 1 ? `\\sqrt{${m}}` : `${c}\\sqrt{${m}}` };
 }
 
-const fmtDec = (x: number) => {
-  const r = Number(x.toPrecision(4));
-  return (r === 0 ? "0" : String(r)).replace("-", "−");
-};
+const fmtDec = (x: number) => fmt(x).text;
 
 /**
  * Exact eigenvalues when the entries are whole hundredths: tr = tr₁₀₀/100, D = D₁₀₀₀₀/10⁴ and
