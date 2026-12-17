@@ -111,7 +111,7 @@ Principles:
 
 ## Phase status
 - [x] Phase 0: project setup (Next.js + libraries)
-- [ ] Phase 1: framework + Derivative + Matrix-as-transformation (`docs/phases/phase-1.md`)
+- [x] Phase 1: framework + Derivative + Matrix-as-transformation (`docs/phases/phase-1.md`)
 - [ ] Phase 2: rest of calculus + linear algebra
 - [ ] Phase 3: foundations, algebra, trig
 - [ ] Phase 4: probability and statistics

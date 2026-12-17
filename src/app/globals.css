@@ -6,7 +6,8 @@
    Hues start from the Okabe–Ito colorblind-safe set (area is an indigo/violet
    added because amber collided with basisJ under protan/deutan; its light value
    is darker than input so the two stay apart under deutan; limit is a reddish
-   purple, used only on pages without secant); formula colors are
+   purple, used only on pages without secant; eigen shares the bluish green of
+   slope/basisI and is used only on the eigenvectors page); formula colors are
    ≥ 4.5:1 against --el-bg and --el-surface in both modes.
    Components read these through Tailwind utilities or palette.ts (cssVar).
    ========================================================================== */
@@ -37,6 +38,7 @@
   --el-vector: #a23f7a;
   --el-highlight: #e3b505;
   --el-limit: #a8306e;
+  --el-eigen: #00775a;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -65,6 +67,7 @@
     --el-vector: #e69cc6;
     --el-highlight: #f0e442;
     --el-limit: #e884c0;
+    --el-eigen: #3fcb9e;
   }
 }
 

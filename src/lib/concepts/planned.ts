@@ -3,9 +3,6 @@ export const PLANNED_TITLES: Readonly<Record<string, string>> = {
   functions: "Functions",
   "coordinate-plane": "The coordinate plane",
   slope: "Slope",
-  vectors: "Vectors",
-  determinant: "The determinant",
-  eigenvectors: "Eigenvectors",
 };
 
 /** "integral-as-area" → "Integral as area" */

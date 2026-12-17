@@ -17,6 +17,7 @@ export const PALETTE_NAMES = [
   "vector",
   "highlight",
   "limit",
+  "eigen",
 ] as const;
 
 export type PaletteName = (typeof PALETTE_NAMES)[number];
@@ -45,4 +46,5 @@ export const KATEX_PLACEHOLDERS: Record<PaletteName, string> = {
   vector: "#01EE0B",
   highlight: "#01EE0C",
   limit: "#01EE0D",
+  eigen: "#01EE0E",
 };

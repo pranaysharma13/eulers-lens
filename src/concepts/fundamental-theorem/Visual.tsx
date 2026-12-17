@@ -1,6 +1,6 @@
 "use client";
 
-import { Coordinates, Line, MovablePoint, Plot, Point, Polygon, Text } from "mafs";
+import { Coordinates, Line, MovablePoint, Plot, Point, Polygon, Text, useTransformContext, vec } from "mafs";
 import { useMemo } from "react";
 import { MafsFrame } from "@/components/MafsFrame";
 import { SignedRegion } from "@/components/SignedRegion";
@@ -18,6 +18,27 @@ function sliver(f: (x: number) => number, lo: number, hi: number): Pt[] {
   }
   pts.push([hi, 0]);
   return pts;
+}
+
+/** Room (in pixels) the "(x, f(x))" label needs to the left of its point, tick labels included. */
+const LABEL_ROOM_PX = 100;
+
+/**
+ * The "(x, f(x))" label, up and to the left of the point by default. When that would put it on the
+ * y-axis and its tick labels (the point is just right of the axis), it moves below and to the right.
+ */
+function PointLabel({ x, fx }: { x: number; fx: number }) {
+  const { viewTransform } = useTransformContext();
+  const [px] = vec.transform([x, fx], viewTransform);
+  const [axisPx] = vec.transform([0, fx], viewTransform);
+  const gap = px - axisPx;
+  const onAxis = gap >= 0 && gap < LABEL_ROOM_PX;
+  const attach = onAxis ? (fx >= 0 ? "se" : "ne") : fx >= 0 ? "nw" : "sw";
+  return (
+    <Text x={x} y={fx} attach={attach} attachDistance={14} color={cssVar("output")} size={14}>
+      (x, f(x))
+    </Text>
+  );
 }
 
 export function Visual({ state, update, isEnabled }: ConceptViewProps<FtcState, FtcControl>) {
@@ -99,9 +120,7 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<FtcState, 
         ) : (
           <Point x={x} y={fx} color={cssVar("output")} />
         )}
-        <Text x={x} y={fx} attach={fx >= 0 ? "nw" : "sw"} attachDistance={14} color={cssVar("output")} size={14}>
-          (x, f(x))
-        </Text>
+        <PointLabel x={x} fx={fx} />
       </MafsFrame>
 
       <MafsFrame
