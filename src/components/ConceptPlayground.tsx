@@ -127,7 +127,12 @@ export function ConceptPlayground<S, C extends string, K extends keyof S>({
   };
 
   const qa = IS_DEV
-    ? { "data-guided-state": JSON.stringify(guided), "data-animating": String(animating), "data-step": stepIndex }
+    ? {
+        "data-guided-state": JSON.stringify(guided),
+        "data-sandbox-state": JSON.stringify(sandbox),
+        "data-animating": String(animating),
+        "data-step": stepIndex,
+      }
     : {};
 
   return (

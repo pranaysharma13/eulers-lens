@@ -1,14 +1,10 @@
-// Pure math for the matrix-transformation concept. No imports, so Node can run it directly.
+// Pure math for the matrix-transformation concept. The shared 2D helpers live in
+// src/lib/math/linear2d.ts and are re-exported here unchanged.
 
-export type Vec = [number, number];
+import { IDENTITY, lerpMatrix, type Mat, type Vec } from "@/lib/math/linear2d";
 
-/** A = [[a, b], [c, d]]. Column 1 = (a, c) = A·î, column 2 = (b, d) = A·ĵ. */
-export interface Mat {
-  a: number;
-  b: number;
-  c: number;
-  d: number;
-}
+export { EPS, IDENTITY, apply, col1, col2, det, lerpMatrix } from "@/lib/math/linear2d";
+export type { Mat, Vec } from "@/lib/math/linear2d";
 
 export interface MatrixState extends Mat {
   /** 0..1: the picture shows the blend from the identity (0) to A (1). */
@@ -32,8 +28,6 @@ export type MatrixControl =
   | "dragSample"
   | "snap";
 
-export const IDENTITY: Mat = { a: 1, b: 0, c: 0, d: 1 };
-
 export type PresetId = "identity" | "rotation" | "shear" | "scale" | "reflection" | "squash";
 
 export const PRESETS: readonly { id: PresetId; label: string; m: Mat }[] = [
@@ -49,7 +43,6 @@ export const PRESETS: readonly { id: PresetId; label: string; m: Mat }[] = [
 export const ENTRY_LIMIT = 5;
 /** The sample vector is kept in [−SAMPLE_LIMIT, SAMPLE_LIMIT]². */
 export const SAMPLE_LIMIT = 4;
-export const EPS = 1e-9;
 
 export const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
 
@@ -57,34 +50,6 @@ export function roundTo(x: number, step: number): number {
   const decimals = Math.max(0, Math.ceil(-Math.log10(step)));
   const r = Number((Math.round(x / step) * step).toFixed(decimals));
   return r === 0 ? 0 : r; // no -0
-}
-
-/** A·(x, y) = (a·x + b·y, c·x + d·y) */
-export function apply(m: Mat, [x, y]: Vec): Vec {
-  return [m.a * x + m.b * y, m.c * x + m.d * y];
-}
-
-/** det A = ad − bc; treated as exactly 0 when |det| < 1e-9. */
-export function det(m: Mat): number {
-  const v = m.a * m.d - m.b * m.c;
-  return Math.abs(v) < EPS ? 0 : v;
-}
-
-export const col1 = (m: Mat): Vec => [m.a, m.c];
-export const col2 = (m: Mat): Vec => [m.b, m.d];
-
-/**
- * Entry-by-entry blend from I to A. This is deliberately a linear blend of matrix
- * entries, NOT a rotation path: e.g. halfway to a 90° rotation the plane shrinks
- * (det = 0.5), and halfway to a reflection it is flattened (det = 0).
- */
-export function lerpMatrix(from: Mat, to: Mat, t: number): Mat {
-  return {
-    a: from.a + (to.a - from.a) * t,
-    b: from.b + (to.b - from.b) * t,
-    c: from.c + (to.c - from.c) * t,
-    d: from.d + (to.d - from.d) * t,
-  };
 }
 
 /** The matrix the picture shows: the blend at `progress`. */

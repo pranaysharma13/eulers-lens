@@ -1,12 +1,11 @@
 import { Formula } from "@/components/Formula";
 import type { GuidedStep } from "@/lib/concepts/types";
-import { fmt } from "@/lib/format";
+import { fmt, rel } from "@/lib/format";
 import { FUNCTIONS, secantSlope, type DerivControl, type DerivKey, type DerivState } from "./math";
 
 type Step = GuidedStep<DerivState, DerivControl, DerivKey>;
 
 const n = (x: number) => fmt(x).text;
-const eq = (x: number) => (fmt(x).approx ? "≈" : "=");
 
 /** Shared by every step: x² with all overlays off. Each step overrides what it needs. */
 const BASE = {
@@ -48,10 +47,9 @@ export const steps: readonly Step[] = [
       const m = secantSlope(s.fn, s.a, s.h);
       const fah = f(s.a + s.h);
       const fa = f(s.a);
-      const rounded = [fah, fa, s.h, m].some((x) => fmt(x).approx);
       return (
         <span data-testid="notice-live">
-          slope = Δy / Δx = (f(a + h) − f(a)) / h = ({n(fah)} − {n(fa)}) / {n(s.h)} {rounded ? "≈" : "="} {n(m)}
+          slope = Δy / Δx = (f(a + h) − f(a)) / h = ({n(fah)} − {n(fa)}) / {n(s.h)} {rel(fah, fa, s.h, m)} {n(m)}
         </span>
       );
     },
@@ -67,7 +65,7 @@ export const steps: readonly Step[] = [
       const m = secantSlope(s.fn, s.a, s.h);
       return (
         <span data-testid="notice-live">
-          The secant&rsquo;s slope changes as h changes: 4 at h = 2, and 2.5 at h = 0.5. Right now it is {eq(m)}{" "}
+          The secant&rsquo;s slope changes as h changes: 4 at h = 2, and 2.5 at h = 0.5. Right now it is {rel(m)}{" "}
           {n(m)}.
         </span>
       );
@@ -92,7 +90,7 @@ export const steps: readonly Step[] = [
       const m = secantSlope(s.fn, s.a, s.h);
       return (
         <span data-testid="notice-live">
-          The secant slope settles near 2 (it is {eq(m)} {n(m)} now). The secant is turning into the line that just
+          The secant slope settles near 2 (it is {rel(m)} {n(m)} now). The secant is turning into the line that just
           touches the curve at P: the tangent line.
         </span>
       );
@@ -120,7 +118,7 @@ export const steps: readonly Step[] = [
       const d = FUNCTIONS[s.fn].df(s.a);
       return (
         <span data-testid="notice-live">
-          For x², f′(a) = 2a. Here a {eq(s.a)} {n(s.a)}, so 2a {eq(2 * s.a)} {n(2 * s.a)}, and the tangent slope is f′(a) {eq(d)} {n(d)}.
+          For x², f′(a) = 2a. Here a {rel(s.a)} {n(s.a)}, so 2a {rel(2 * s.a)} {n(2 * s.a)}, and the tangent slope is f′(a) {rel(d)} {n(d)}.
         </span>
       );
     },
@@ -136,7 +134,7 @@ export const steps: readonly Step[] = [
       const d = FUNCTIONS[s.fn].df(s.a);
       return (
         <span data-testid="notice-live">
-          Where the curve is flat, the tangent is horizontal, so f′ = 0: at a = 0, f′(0) = 2 · 0 = 0. Right now a {eq(s.a)} {n(s.a)} and f′(a) {eq(d)}{" "}
+          Where the curve is flat, the tangent is horizontal, so f′ = 0: at a = 0, f′(0) = 2 · 0 = 0. Right now a {rel(s.a)} {n(s.a)} and f′(a) {rel(d)}{" "}
           {n(d)}.
         </span>
       );

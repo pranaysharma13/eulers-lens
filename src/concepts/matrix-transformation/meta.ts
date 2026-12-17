@@ -4,7 +4,7 @@ export const meta = {
   slug: "matrix-transformation",
   title: "A matrix transforms space",
   level: "linear-algebra",
-  order: 1,
+  order: 2,
   intuition:
     "A 2×2 matrix is a recipe for warping the plane, and its two columns tell you exactly where the two basis arrows land.",
   summary:

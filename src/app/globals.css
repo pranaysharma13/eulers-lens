@@ -3,8 +3,10 @@
 /* ==========================================================================
    COLORS: the single source of every color value (site theme + concepts).
    Light values in :root, dark values in the prefers-color-scheme block.
-   Hues start from the Okabe–Ito colorblind-safe set (area is a violet added
-   because amber collided with basisJ under protan/deutan); formula colors are
+   Hues start from the Okabe–Ito colorblind-safe set (area is an indigo/violet
+   added because amber collided with basisJ under protan/deutan; its light value
+   is darker than input so the two stay apart under deutan; limit is a reddish
+   purple, used only on pages without secant); formula colors are
    ≥ 4.5:1 against --el-bg and --el-surface in both modes.
    Components read these through Tailwind utilities or palette.ts (cssVar).
    ========================================================================== */
@@ -28,12 +30,13 @@
   --el-output: #b04a00;
   --el-slope: #00775a;
   --el-secant: #a23f7a;
-  --el-area: #6650a8;
+  --el-area: #4840a4;
   --el-basisI: #00775a;
   --el-basisJ: #b04a00;
   --el-grid: #3b7fb5;
   --el-vector: #a23f7a;
   --el-highlight: #e3b505;
+  --el-limit: #a8306e;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -61,6 +64,7 @@
     --el-grid: #5da3d6;
     --el-vector: #e69cc6;
     --el-highlight: #f0e442;
+    --el-limit: #e884c0;
   }
 }
 

@@ -1,15 +1,19 @@
 /**
  * Concept metas only: server-safe, no components. The home page, search, links and
- * metadata read this. The slug → component map lives in components.ts, and the
+ * metadata read this. The slug → component map lives in components.ts (client side,
+ * one lazily loaded chunk per concept), and the
  * compiler checks that the two lists match.
  */
 import { meta as derivative } from "@/concepts/derivative/meta";
+import { meta as fundamentalTheorem } from "@/concepts/fundamental-theorem/meta";
+import { meta as integralAsArea } from "@/concepts/integral-as-area/meta";
+import { meta as limits } from "@/concepts/limits/meta";
 import { meta as matrixTransformation } from "@/concepts/matrix-transformation/meta";
 import { PLANNED_TITLES, humanizeSlug } from "./planned";
 import { searchConcepts as searchIn } from "./search";
 import { LEVELS, type ConceptMeta, type Level } from "./types";
 
-export const CONCEPT_METAS = [derivative, matrixTransformation] as const;
+export const CONCEPT_METAS = [limits, derivative, integralAsArea, fundamentalTheorem, matrixTransformation] as const;
 
 export type RegisteredSlug = (typeof CONCEPT_METAS)[number]["slug"];
 
