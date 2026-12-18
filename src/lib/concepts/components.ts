@@ -14,6 +14,9 @@ import type { RegisteredSlug } from "./registry";
 
 // Typed by RegisteredSlug: a missing or extra entry fails the TypeScript build.
 export const CONCEPT_COMPONENTS: Record<RegisteredSlug, ComponentType> = {
+  "coordinate-plane": dynamic(() => import("@/concepts/coordinate-plane")),
+  functions: dynamic(() => import("@/concepts/functions")),
+  slope: dynamic(() => import("@/concepts/slope")),
   limits: dynamic(() => import("@/concepts/limits")),
   derivative: dynamic(() => import("@/concepts/derivative")),
   "integral-as-area": dynamic(() => import("@/concepts/integral-as-area")),

@@ -16,6 +16,7 @@ const initialState: EigenState = {
   c: 0,
   d: 2,
   theta: Math.PI / 6,
+  sweeping: false,
   showGrid: false,
   showLine: true,
   showEigenLines: true,

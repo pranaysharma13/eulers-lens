@@ -1,7 +1,7 @@
 // Shared catalog of real functions with exact f, f′ and an antiderivative F.
 // Pure, no imports, so Node can run it directly. Concepts keep their own view ranges.
 
-export type FnId = "square" | "squareMinusOne" | "cubic" | "sin" | "exp";
+export type FnId = "square" | "squareMinusOne" | "cubic" | "sin" | "exp" | "linear" | "sqrt" | "reciprocal";
 
 export interface RealFunction {
   id: FnId;
@@ -16,6 +16,8 @@ export interface RealFunction {
   tex: string;
   dtex: string;
   Ftex: string;
+  /** Where f is defined (and f, f′, F may be used). Omitted: every real x. */
+  domain?: (x: number) => boolean;
 }
 
 export const CATALOG: Record<FnId, RealFunction> = {
@@ -69,7 +71,46 @@ export const CATALOG: Record<FnId, RealFunction> = {
     dtex: "e^x",
     Ftex: "e^x",
   },
+  linear: {
+    id: "linear",
+    label: "2x + 1",
+    f: (x) => 2 * x + 1,
+    df: () => 2,
+    F: (x) => x * x + x,
+    tex: "2x + 1",
+    dtex: "2",
+    Ftex: "x^2 + x",
+  },
+  sqrt: {
+    id: "sqrt",
+    label: "√x",
+    f: Math.sqrt,
+    // f′ exists for x > 0 only (at x = 0 the tangent is vertical).
+    df: (x) => 1 / (2 * Math.sqrt(x)),
+    F: (x) => (2 / 3) * x * Math.sqrt(x),
+    tex: "\\sqrt{x}",
+    dtex: "\\frac{1}{2\\sqrt{x}}",
+    Ftex: "\\frac{2}{3}x^{3/2}",
+    domain: (x) => x >= 0,
+  },
+  reciprocal: {
+    id: "reciprocal",
+    label: "1/x",
+    f: (x) => 1 / x,
+    df: (x) => -1 / (x * x),
+    // An antiderivative on each side of 0 (never integrate across x = 0).
+    F: (x) => Math.log(Math.abs(x)),
+    tex: "\\frac{1}{x}",
+    dtex: "-\\frac{1}{x^2}",
+    Ftex: "\\ln|x|",
+    domain: (x) => x !== 0,
+  },
 };
+
+/** True when x is in f's domain (every x when the function has no domain rule). */
+export function inDomain(fn: RealFunction, x: number): boolean {
+  return Number.isFinite(x) && (fn.domain ? fn.domain(x) : true);
+}
 
 /** Exact signed integral of f over [a, b], from the antiderivative: F(b) − F(a). */
 export function integral(id: FnId, a: number, b: number): number {

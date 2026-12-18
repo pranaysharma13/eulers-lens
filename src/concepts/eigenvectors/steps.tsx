@@ -15,6 +15,7 @@ const base = (over: Partial<EigenState>): EigenState => ({
   c: 1,
   d: 2,
   theta: Math.PI / 6,
+  sweeping: false,
   showGrid: false,
   showLine: true,
   showEigenLines: false,
@@ -75,7 +76,7 @@ export const steps: readonly Step[] = [
     id: "along-1-m1",
     title: "Along (1, −1): λ = 1",
     body: <p>Now point v along (1, −1). Then Av = (2 − 1, 1 − 2)/√2 = (1, −1)/√2 = v.</p>,
-    instruction: "Watch v turn to −45°, then drag it.",
+    instruction: "Watch v turn clockwise to −45° (the readout gives the same angle as 315°), then drag it.",
     notice: (s) => (
       <span data-testid="notice-live">λ = 1 means Av = 1·v: this direction doesn&rsquo;t change at all. {status(s)}</span>
     ),
@@ -169,7 +170,8 @@ export const steps: readonly Step[] = [
     },
     enter: [
       { to: base({ a: 0, b: -1, c: 1, d: 0, theta: 0, showEigenLines: true }), holdMs: 300 },
-      { to: { theta: 2 * Math.PI }, durationMs: 8000 },
+      { to: { theta: 2 * Math.PI, sweeping: true }, durationMs: 8000 },
+      { to: { sweeping: false }, durationMs: 0 },
     ],
     controls: ["dragV", "sweep"],
   },

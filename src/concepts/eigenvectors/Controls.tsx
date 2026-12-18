@@ -24,10 +24,14 @@ const TOGGLES: readonly (readonly [EigenControl, ToggleKey, string, PaletteName 
   ["snap", "snap", "Entries snap to 0.5", null],
 ];
 
-/** One full turn of v, starting from the positive x-axis. */
+/**
+ * One full turn of v, starting from the positive x-axis. θ may reach 2π only while sweeping is true;
+ * the instant last keyframe clears it, which wraps θ to 0 (the same point), so the readout ends at 0°.
+ */
 export const SWEEP: readonly StepKeyframe<EigenState>[] = [
-  { to: { theta: 0 }, durationMs: 0, holdMs: 200 },
-  { to: { theta: 2 * Math.PI }, durationMs: 8000 },
+  { to: { theta: 0, sweeping: false }, durationMs: 0, holdMs: 200 },
+  { to: { theta: 2 * Math.PI, sweeping: true }, durationMs: 8000 },
+  { to: { sweeping: false }, durationMs: 0 },
 ];
 
 export function Controls({ state, update, isEnabled, play }: ConceptViewProps<EigenState, EigenControl> & { mode: "guided" | "sandbox" }) {
