@@ -5,15 +5,27 @@
  * compiler checks that the two lists match.
  */
 import { meta as derivative } from "@/concepts/derivative/meta";
+import { meta as determinant } from "@/concepts/determinant/meta";
+import { meta as eigenvectors } from "@/concepts/eigenvectors/meta";
 import { meta as fundamentalTheorem } from "@/concepts/fundamental-theorem/meta";
 import { meta as integralAsArea } from "@/concepts/integral-as-area/meta";
 import { meta as limits } from "@/concepts/limits/meta";
 import { meta as matrixTransformation } from "@/concepts/matrix-transformation/meta";
+import { meta as vectors } from "@/concepts/vectors/meta";
 import { PLANNED_TITLES, humanizeSlug } from "./planned";
 import { searchConcepts as searchIn } from "./search";
 import { LEVELS, type ConceptMeta, type Level } from "./types";
 
-export const CONCEPT_METAS = [limits, derivative, integralAsArea, fundamentalTheorem, matrixTransformation] as const;
+export const CONCEPT_METAS = [
+  limits,
+  derivative,
+  integralAsArea,
+  fundamentalTheorem,
+  vectors,
+  matrixTransformation,
+  determinant,
+  eigenvectors,
+] as const;
 
 export type RegisteredSlug = (typeof CONCEPT_METAS)[number]["slug"];
 

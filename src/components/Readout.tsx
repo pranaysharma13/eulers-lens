@@ -9,12 +9,15 @@ interface ReadoutProps {
   sig?: number;
   /** Extra text after the value, e.g. "= 2a". */
   suffix?: ReactNode;
+  /** The value is itself an estimate (e.g. a numerical derivative): always shown with "≈". */
+  estimate?: boolean;
   testId?: string;
 }
 
-/** "label = value", or "label ≈ value" when the shown value is rounded. */
-export function Readout({ label, value, color, sig, suffix, testId }: ReadoutProps) {
+/** "label = value", or "label ≈ value" when the shown value is rounded or is an estimate. */
+export function Readout({ label, value, color, sig, suffix, estimate, testId }: ReadoutProps) {
   const f = fmt(value, sig);
+  const approx = estimate || f.approx;
   return (
     <div className="flex items-baseline justify-between gap-3 py-0.5 text-sm">
       <dt className="text-muted" style={color ? { color: cssVar(color) } : undefined}>
@@ -22,7 +25,7 @@ export function Readout({ label, value, color, sig, suffix, testId }: ReadoutPro
       </dt>
       <dd className="font-mono tabular-nums" data-testid={testId} data-value={value}>
         {suffix}
-        <span aria-label={f.approx ? "approximately" : "equals"}>{f.approx ? " ≈ " : " = "}</span>
+        <span aria-label={approx ? "approximately" : "equals"}>{approx ? " ≈ " : " = "}</span>
         {f.text}
       </dd>
     </div>

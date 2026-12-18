@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Euler's Lens
 
-## Getting Started
+An interactive web app that makes math concepts easier to understand by letting you *see* them and *play* with them.
 
-First, run the development server:
+Every concept page has:
+
+- **A one-line intuition** in plain English, before any formula.
+- **An interactive visual** you can drag, slide and animate.
+- **Color-linked formulas**: the same color means the same thing in the picture and in the formula.
+- **Guided** mode: a short step-by-step walkthrough, each step with one idea, one instruction and a "What to notice" line.
+- **Sandbox** mode: every control unlocked, with live numeric readouts and a Reset button.
+- **Links** to the concept's prerequisites and to what comes next.
+
+Numbers are never shown as exact when they are rounded: a rounded value is always shown with ≈.
+
+## Concepts available now
+
+| Level | Concept | Page |
+|---|---|---|
+| Calculus | Limits: where a function is heading | `/concepts/limits` |
+| Calculus | The derivative: slope at a point | `/concepts/derivative` |
+| Calculus | The integral as area | `/concepts/integral-as-area` |
+| Calculus | The fundamental theorem of calculus | `/concepts/fundamental-theorem` |
+| Linear algebra | Vectors: arrows you can add and stretch | `/concepts/vectors` |
+| Linear algebra | A matrix transforms space | `/concepts/matrix-transformation` |
+| Linear algebra | The determinant: how much area scales | `/concepts/determinant` |
+| Linear algebra | Eigenvectors: directions that don't turn | `/concepts/eigenvectors` |
+
+The home page lists every concept by level and has a search box.
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org) 20.9 or newer (the minimum for Next.js 16) and npm.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/pranaysharma13/eulers-lens.git
+cd eulers-lens
+npm ci            # install the exact versions in package-lock.json
+npm run dev       # start the dev server at http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other commands:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint      # ESLint (must pass with 0 errors)
+npm run build     # production build; every concept page is prerendered as static HTML
+npm run start     # serve the production build (after npm run build)
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`npm ci` prints a few peer-dependency warnings (ESLint plugins list ESLint up to 9, and a Mafs helper lists React up to 18). Lint, build and the app work with the installed versions.
 
-## Learn More
+## Tech stack
 
-To learn more about Next.js, take a look at the following resources:
+Versions are the ones in `package.json`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [Next.js](https://nextjs.org) 16.5.2 (App Router), [React](https://react.dev) 19.3.1, TypeScript 5
+- [Tailwind CSS](https://tailwindcss.com) 4.3.3
+- [Mafs](https://mafs.dev) 0.21.0 for interactive 2D math (planes, plots, draggable points, vectors)
+- [KaTeX](https://katex.org) 0.19.1 for formulas
+- [three](https://threejs.org) 0.187, [@react-three/fiber](https://r3f.docs.pmnd.rs) 9.8 and [@react-three/drei](https://drei.docs.pmnd.rs) 10.7 for 3D (installed for later phases; not used yet)
+- ESLint 10 with `eslint-config-next`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project structure
 
-## Deploy on Vercel
+```
+src/
+  app/
+    page.tsx                    # home: concepts grouped by level, plus search
+    concepts/[slug]/page.tsx    # one statically generated page per concept
+  concepts/
+    <slug>/                     # one self-contained folder per concept
+      meta.ts                   # title, level, intuition, prerequisites, next, tags
+      math.ts                   # the concept's state and pure math
+      Visual.tsx                # the interactive picture, driven by the state
+      Controls.tsx              # sliders, toggles, presets
+      Readouts.tsx              # live numbers and formulas
+      steps.tsx                 # the guided walkthrough
+      Sandbox.tsx               # free-play layout around the same Visual
+      index.tsx                 # exports the concept definition
+  components/                   # shared UI: page shell, guided player, Formula (KaTeX), controls
+  lib/
+    concepts/                   # shared types, the registry, per-concept code loading, search
+    math/                       # shared math: 2D linear algebra, function catalog, exact arithmetic
+    format.ts                   # number formatting and the = / ≈ rule
+    palette.ts                  # semantic color names (values live in src/app/globals.css)
+docs/phases/                    # the spec for each build phase
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Each concept has one state object. Guided steps set or animate it, and the Sandbox lets you change it freely, so both modes share the same picture.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Adding a concept
+
+1. Create `src/concepts/<slug>/` with the files above (copy an existing concept as a starting point).
+2. Add its `meta` to `CONCEPT_METAS` in `src/lib/concepts/registry.ts`.
+3. Add one line for it to `CONCEPT_COMPONENTS` in `src/lib/concepts/components.ts`. TypeScript fails the build if the two lists don't match.
+4. If the slug was listed as "coming soon", remove it from `src/lib/concepts/planned.ts`.
+
+Use colors only through the names in `src/lib/palette.ts`, and show live numbers through `fmt` and `rel` in `src/lib/format.ts`.
+
+## Roadmap
+
+| Phase | Scope | Status |
+|---|---|---|
+| 0 | Project setup (Next.js and libraries) | Done |
+| 1 | Framework, the derivative, a matrix as a transformation | Done |
+| 2 | The rest of calculus (limits, integral, fundamental theorem) and linear algebra (vectors, determinant, eigenvectors) | Done |
+| 3 | Foundations, algebra, trigonometry | Planned |
+| 4 | Probability and statistics | Planned |
+| 5 | Advanced: complex numbers, Euler's formula, Fourier series, gradient descent, slope fields | Planned |

@@ -1,7 +1,7 @@
 import { Formula, type ColorFn } from "@/components/Formula";
 import { Readout } from "@/components/Readout";
 import { fmt, rel, texNum, texRel } from "@/lib/format";
-import { FTC_FUNCTIONS, accum, deltaA, type FtcState } from "./math";
+import { FTC_FUNCTIONS, SLOPE_H, accum, deltaA, slopeOfA, type FtcState } from "./math";
 
 /** Part 1, color-linked: the slope of A (slope) is f(x) (output). */
 export const part1Tex = (c: ColorFn) => `${c("slope", "A'(x)")} = ${c("output", "f(x)")}`;
@@ -18,6 +18,7 @@ export function Readouts({ state }: { state: FtcState }) {
   const dA = deltaA(state.fn, a, x, dx);
   const approx = fx * dx;
   const ratio = dA / dx;
+  const slope = slopeOfA(state.fn, a, x);
 
   return (
     <section aria-label="Readouts" className="flex flex-col gap-2 rounded-lg border border-border bg-surface p-4" data-testid="readouts">
@@ -28,9 +29,13 @@ export function Readouts({ state }: { state: FtcState }) {
         <Readout label="a (start)" value={a} color="input" testId="ro-a" />
         <Readout label="x" value={x} color="input" testId="ro-x" />
         <Readout label="A(x) = F(x) − F(a)" value={A} color="area" testId="ro-A" />
-        <Readout label="slope of A at x" value={fx} color="slope" testId="ro-slope" />
+        <Readout label="slope of A at x (numerical)" value={slope} color="slope" estimate testId="ro-slope" />
         <Readout label="f(x)" value={fx} color="output" testId="ro-fx" />
       </dl>
+      <p className="text-xs text-muted" data-testid="ro-slope-note">
+        The slope of A is estimated from A alone by a central difference, (A(x + h) − A(x − h)) / 2h with h = {SLOPE_H}, so it is
+        always shown with ≈. It agrees closely with f(x), as A′(x) = f(x) predicts.
+      </p>
       <div className="text-sm" data-testid="ro-A-tex">
         <Formula
           display

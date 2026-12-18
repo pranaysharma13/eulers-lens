@@ -16,16 +16,29 @@ export interface FtcFn extends RealFunction {
 }
 
 export const FTC_FUNCTIONS: Record<FtcFnId, FtcFn> = {
-  square: { ...CATALOG.square, range: [-2, 2.2], viewX: [-2.6, 2.8], viewY: [-0.9, 5.3], xStep: 1, yStep: 1 },
-  squareMinusOne: { ...CATALOG.squareMinusOne, range: [-2, 2.2], viewX: [-2.6, 2.8], viewY: [-1.6, 4.2], xStep: 1, yStep: 1 },
+  // viewX ends past range[1] + DX_RANGE[1], and viewY tops sit above the largest f on
+  // [range[0], range[1] + DX_RANGE[1]], so the strip [x, x + Δx] always fits in the top panel.
+  square: { ...CATALOG.square, range: [-2, 2.2], viewX: [-2.6, 2.8], viewY: [-0.9, 7.8], xStep: 1, yStep: 1 },
+  squareMinusOne: { ...CATALOG.squareMinusOne, range: [-2, 2.2], viewX: [-2.6, 2.8], viewY: [-1.6, 6.8], xStep: 1, yStep: 1 },
   sin: { ...CATALOG.sin, range: [-3.14, 6.28], viewX: [-3.8, 7], viewY: [-1.6, 1.6], xStep: 1, yStep: 0.5 },
-  exp: { ...CATALOG.exp, range: [-2, 1.5], viewX: [-2.6, 2.1], viewY: [-0.9, 4.9], xStep: 1, yStep: 1 },
+  exp: { ...CATALOG.exp, range: [-2, 1.5], viewX: [-2.6, 2.1], viewY: [-0.9, 7.9], xStep: 1, yStep: 1 },
 };
 
 export const FTC_FN_IDS: readonly FtcFnId[] = ["square", "squareMinusOne", "sin", "exp"];
 
-/** Strip width: Δx ≥ 0.001, never 0. */
-export const DX_RANGE: [number, number] = [0.001, 1];
+/** Strip width: Δx ≥ 0.001, never 0; at most 0.5 so the strip stays inside both panels. */
+export const DX_RANGE: [number, number] = [0.001, 0.5];
+
+/** Step for the central-difference estimate of A′(x). */
+export const SLOPE_H = 0.001;
+
+/**
+ * Numerical slope of A at x: the central difference (A(x + h) − A(x − h)) / 2h. It is an estimate
+ * (error about h²·f″/6), computed from A itself rather than from f, so it shows A′(x) ≈ f(x) independently.
+ */
+export function slopeOfA(fn: FtcFnId, a: number, x: number, h = SLOPE_H): number {
+  return (accum(fn, a, x + h) - accum(fn, a, x - h)) / (2 * h);
+}
 
 export interface FtcState {
   fn: FtcFnId;
@@ -69,9 +82,9 @@ export function snapIn(fn: FtcFnId, v: number, lo?: number): number {
   return clamp(roundTo(v, 0.01), lo ?? rlo, rhi);
 }
 
-/** y-range of the lower panel: A over [a, end of range], padded, always including 0. */
+/** y-range of the lower panel: A over [a, end of range + largest Δx], padded, always including 0. */
 export function accumViewY(fn: FtcFnId, a: number): [number, number] {
-  const [, hi] = FTC_FUNCTIONS[fn].range;
+  const hi = FTC_FUNCTIONS[fn].range[1] + DX_RANGE[1];
   let lo = 0;
   let top = 0;
   for (let i = 0; i <= 200; i++) {
@@ -80,7 +93,7 @@ export function accumViewY(fn: FtcFnId, a: number): [number, number] {
     top = Math.max(top, v);
   }
   const span = Math.max(top - lo, 1);
-  return [lo - 0.18 * span, top + 0.18 * span];
+  return [lo - 0.12 * span, top + 0.12 * span];
 }
 
 export function normalize(next: FtcState, prev: FtcState): FtcState {

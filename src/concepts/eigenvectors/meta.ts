@@ -1,0 +1,15 @@
+import type { ConceptMeta } from "@/lib/concepts/types";
+
+export const meta = {
+  slug: "eigenvectors",
+  title: "Eigenvectors: directions that don't turn",
+  level: "linear-algebra",
+  order: 4,
+  intuition:
+    "Most vectors get knocked off their line by a matrix, but eigenvectors stay on their own line and only get stretched, by a factor called the eigenvalue.",
+  summary:
+    "Spin a unit vector and watch where A sends it: along an eigenvector Av = λv. See two, one, every or no real eigen-directions.",
+  prerequisites: ["matrix-transformation", "determinant"],
+  next: [],
+  tags: ["linear algebra", "eigenvector", "eigenvalue", "characteristic equation", "trace", "determinant", "matrix"],
+} as const satisfies ConceptMeta;
