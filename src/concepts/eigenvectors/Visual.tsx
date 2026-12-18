@@ -77,7 +77,7 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<EigenState
           point={v}
           color={cssVar("vector")}
           constrain={(p) => unitAt(constrainTheta(state, p, state.magnet))}
-          onMove={(p) => update({ theta: constrainTheta(state, p, state.magnet) })}
+          onMove={(p) => update({ theta: constrainTheta(state, p, state.magnet), sweeping: false })}
         />
       )}
     </MafsFrame>

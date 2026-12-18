@@ -9,8 +9,14 @@ export { apply, eigen2x2 } from "@/lib/math/linear2d";
 export type { Eigen2x2, Mat, Vec } from "@/lib/math/linear2d";
 
 export interface EigenState extends Mat {
-  /** Angle of the unit vector v = (cos θ, sin θ), in radians, kept in [−2π, 2π]. */
+  /** Angle of the unit vector v = (cos θ, sin θ), in radians, kept in [0, 2π). */
   theta: number;
+  /**
+   * True only while a Sweep runs. The tween engine normalizes each keyframe's target, so a sweep to
+   * θ = 2π needs θ = 2π to survive normalize; an instant last keyframe then clears this flag, which
+   * wraps 2π to 0 (the same point, so nothing jumps). A drag or any step's first keyframe clears it.
+   */
+  sweeping: boolean;
   showGrid: boolean;
   showLine: boolean;
   showEigenLines: boolean;
@@ -221,17 +227,37 @@ export function exactEigen(m: Mat): ExactEigen {
 
 // ---------- state ----------
 
+const TAU = 2 * Math.PI;
+
+/** θ wrapped into [0, 2π). Values within float noise of 2π become 0, so a full turn reads 0°. */
+export function wrapAngle(theta: number): number {
+  if (!Number.isFinite(theta)) return 0;
+  let w = theta % TAU;
+  if (w < 0) w += TAU;
+  if (w >= TAU || TAU - w < 1e-12 || w < 1e-15) w = 0;
+  return w;
+}
+
 export function normalize(next: EigenState): EigenState {
   const e = (x: number) => snapValue(x, next.snap);
-  let theta = next.theta;
-  if (!Number.isFinite(theta)) theta = 0;
-  if (Math.abs(theta) > 2 * Math.PI) theta = Math.atan2(Math.sin(theta), Math.cos(theta));
+  // While sweeping, θ may reach exactly 2π (the end of the turn); otherwise it is wrapped into [0, 2π).
+  const theta = next.sweeping
+    ? Number.isFinite(next.theta) ? clamp(next.theta, 0, TAU) : 0
+    : wrapAngle(next.theta);
   return { ...next, a: e(next.a), b: e(next.b), c: e(next.c), d: e(next.d), theta };
 }
 
-/** Entries blend linearly (rounded to 0.01, so readouts stay exact); θ blends linearly. */
+/**
+ * Entries blend linearly (rounded to 0.01, so readouts stay exact). θ takes the shorter way round
+ * (π/4 → 7π/4 turns clockwise by 90°), except during a Sweep, where it goes linearly from 0 to 2π.
+ */
 export function interpolate(from: EigenState, to: EigenState, t: number): EigenState {
   const m = lerpMatrix(from, to, t);
   const r = (x: number) => roundTo(x, 0.01);
-  return { ...to, a: r(m.a), b: r(m.b), c: r(m.c), d: r(m.d), theta: from.theta + (to.theta - from.theta) * t };
+  let delta = to.theta - from.theta;
+  if (!to.sweeping) {
+    delta = wrapAngle(delta);
+    if (delta > Math.PI) delta -= TAU;
+  }
+  return { ...to, a: r(m.a), b: r(m.b), c: r(m.c), d: r(m.d), theta: from.theta + delta * t };
 }

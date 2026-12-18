@@ -4,19 +4,25 @@
  * one lazily loaded chunk per concept), and the
  * compiler checks that the two lists match.
  */
+import { meta as coordinatePlane } from "@/concepts/coordinate-plane/meta";
 import { meta as derivative } from "@/concepts/derivative/meta";
 import { meta as determinant } from "@/concepts/determinant/meta";
 import { meta as eigenvectors } from "@/concepts/eigenvectors/meta";
+import { meta as functions } from "@/concepts/functions/meta";
 import { meta as fundamentalTheorem } from "@/concepts/fundamental-theorem/meta";
 import { meta as integralAsArea } from "@/concepts/integral-as-area/meta";
 import { meta as limits } from "@/concepts/limits/meta";
 import { meta as matrixTransformation } from "@/concepts/matrix-transformation/meta";
+import { meta as slope } from "@/concepts/slope/meta";
 import { meta as vectors } from "@/concepts/vectors/meta";
 import { PLANNED_TITLES, humanizeSlug } from "./planned";
 import { searchConcepts as searchIn } from "./search";
 import { LEVELS, type ConceptMeta, type Level } from "./types";
 
 export const CONCEPT_METAS = [
+  coordinatePlane,
+  functions,
+  slope,
   limits,
   derivative,
   integralAsArea,
