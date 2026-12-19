@@ -29,7 +29,7 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 | Linear algebra | The determinant: how much area scales | `/concepts/determinant` |
 | Linear algebra | Eigenvectors: directions that don't turn | `/concepts/eigenvectors` |
 
-The home page lists every concept by level and has a search box.
+The home page (`/`) introduces the site with a helix you can turn: one object that is a circle, a sine wave and a cosine wave depending on where you look from. The library (`/learn`) lists every concept by level, with a search box.
 
 ## Run it locally
 
@@ -68,7 +68,8 @@ Versions are the ones in `package.json`.
 ```
 src/
   app/
-    page.tsx                    # home: concepts grouped by level, plus search
+    page.tsx                    # landing page
+    learn/page.tsx              # the library: search + one shelf per level
     concepts/[slug]/page.tsx    # one statically generated page per concept
   concepts/
     <slug>/                     # one self-contained folder per concept
@@ -81,8 +82,9 @@ src/
       Sandbox.tsx               # the Explore layout around the same Visual
       challenges.ts             # optional Explore challenges
       theory.tsx                # optional Theory section (rendered on the server only)
+      glyph.tsx                 # optional small drawing for its library card
       index.tsx                 # exports the concept definition
-  components/                   # shared UI: page shell, story and Explore, Theory, Formula (KaTeX), controls
+  components/                   # shared UI: page shell, story and Explore, Theory, Formula (KaTeX), controls, landing, library
   lib/
     concepts/                   # shared types, the registry, per-concept code loading, search
     math/                       # shared math: 2D linear algebra, function catalog, exact arithmetic
@@ -100,6 +102,7 @@ Each concept has one state object. Story steps set or animate it, and Explore le
 3. Add one line for it to `CONCEPT_COMPONENTS` in `src/lib/concepts/components.ts`. TypeScript fails the build if the two lists don't match.
 4. If the slug was listed as "coming soon", remove it from `src/lib/concepts/planned.ts`.
 5. If it has a `theory.tsx`, add it to `THEORIES` in `src/lib/concepts/theories.ts` (server only, so the theory text never ships to the browser).
+6. Optional: draw a `glyph.tsx` for its library card (plain SVG through `src/components/glyph/kit.tsx`) and add it to `src/lib/concepts/glyphs.ts`. Without one, the card shows the lens glyph.
 
 Use colors only through the names in `src/lib/palette.ts`, and show live numbers through `fmt` and `rel` in `src/lib/format.ts`.
 

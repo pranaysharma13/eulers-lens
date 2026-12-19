@@ -46,8 +46,10 @@ Read the relevant guide in `node_modules/next/dist/docs/` before using Next.js A
 ```
 src/
   app/
-    page.tsx                      # Home: concepts grouped by level, plus search
+    page.tsx                      # Landing page: helix hero, how each page works, "start here" shelf
+    learn/page.tsx                # The library: search + one shelf row per level, read from the registry
     concepts/[slug]/page.tsx      # One page per concept, statically generated from the registry
+    motion.css                    # landing/shelf styles, scroll reveals, view-transition rules
   concepts/
     <slug>/                       # One folder per concept
       meta.ts                     # title, level, hook question, prerequisites, intuition, etc.
@@ -56,10 +58,12 @@ src/
       Sandbox.tsx                 # Explore layout: all controls + readouts around the same Visual
       challenges.ts               # optional Explore challenges (check(state) => boolean)
       theory.tsx                  # optional Theory section (server-rendered, never imported by client code)
+      glyph.tsx                   # optional small SVG for library cards (plain SVG, no hooks), listed in lib/concepts/glyphs.ts
       index.ts                    # exports the ConceptDefinition
   lib/
     concepts/types.ts             # shared types (ConceptMeta, ConceptDefinition, GuidedStep, Level)
-    concepts/registry.ts          # list of all concepts; home page, routing and search read from it
+    concepts/registry.ts          # list of all concepts; the library, routing and search read from it
+    concepts/glyphs.ts            # slug → card glyph (a concept without one gets the lens glyph)
     concepts/theories.ts          # slug → theory (server only)
     palette.ts                    # semantic colors shared by visuals AND formulas
   components/
@@ -69,6 +73,9 @@ src/
     theory/                       # TheorySection (server) + ShowInExplore (client island)
     Formula.tsx                   # KaTeX wrapper (display/inline, colored symbols)
     controls/                     # Slider, Toggle, Select, etc.
+    landing/                      # HelixHero (the e^{it} helix, SVG projection) + helix.ts math, HowItWorks
+    library/                      # ConceptCard (title morphs into the page <h1>), ShelfRow, Library (search + shelves)
+    glyph/                        # drawing kit for concept glyphs + the lens fallback
 ```
 
 Principles:

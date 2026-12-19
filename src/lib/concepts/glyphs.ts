@@ -1,0 +1,37 @@
+/**
+ * slug → the concept's glyph (its folder's glyph.tsx), the small decorative picture on library cards.
+ * Optional per concept: a concept without an entry gets the lens glyph. Server-safe (plain SVG, no hooks).
+ */
+import { createElement, type ReactElement } from "react";
+import { LensGlyph } from "@/components/glyph/LensGlyph";
+import type { GlyphComponent } from "@/components/glyph/kit";
+import { Glyph as coordinatePlane } from "@/concepts/coordinate-plane/glyph";
+import { Glyph as derivative } from "@/concepts/derivative/glyph";
+import { Glyph as determinant } from "@/concepts/determinant/glyph";
+import { Glyph as eigenvectors } from "@/concepts/eigenvectors/glyph";
+import { Glyph as functions } from "@/concepts/functions/glyph";
+import { Glyph as fundamentalTheorem } from "@/concepts/fundamental-theorem/glyph";
+import { Glyph as integralAsArea } from "@/concepts/integral-as-area/glyph";
+import { Glyph as limits } from "@/concepts/limits/glyph";
+import { Glyph as matrixTransformation } from "@/concepts/matrix-transformation/glyph";
+import { Glyph as slope } from "@/concepts/slope/glyph";
+import { Glyph as vectors } from "@/concepts/vectors/glyph";
+
+const GLYPHS: Readonly<Record<string, GlyphComponent>> = {
+  "coordinate-plane": coordinatePlane,
+  functions,
+  slope,
+  limits,
+  derivative,
+  "integral-as-area": integralAsArea,
+  "fundamental-theorem": fundamentalTheorem,
+  vectors,
+  "matrix-transformation": matrixTransformation,
+  determinant,
+  eigenvectors,
+};
+
+/** The concept's glyph as an element (the lens glyph when it has none). */
+export function conceptGlyph(slug: string, className?: string): ReactElement {
+  return createElement(GLYPHS[slug] ?? LensGlyph, { className });
+}
