@@ -15,13 +15,19 @@ import { Glyph as fundamentalTheorem } from "@/concepts/fundamental-theorem/glyp
 import { Glyph as integralAsArea } from "@/concepts/integral-as-area/glyph";
 import { Glyph as limits } from "@/concepts/limits/glyph";
 import { Glyph as matrixTransformation } from "@/concepts/matrix-transformation/glyph";
+import { Glyph as pythagoreanTheorem } from "@/concepts/pythagorean-theorem/glyph";
+import { Glyph as quadratics } from "@/concepts/quadratics/glyph";
 import { Glyph as slope } from "@/concepts/slope/glyph";
+import { Glyph as unitCircle } from "@/concepts/unit-circle/glyph";
 import { Glyph as vectors } from "@/concepts/vectors/glyph";
 
 const GLYPHS: Readonly<Record<string, GlyphComponent>> = {
   "coordinate-plane": coordinatePlane,
   functions,
   slope,
+  quadratics,
+  "pythagorean-theorem": pythagoreanTheorem,
+  "unit-circle": unitCircle,
   limits,
   continuity,
   derivative,

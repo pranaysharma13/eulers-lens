@@ -1,8 +1,7 @@
 /** Titles for referenced concepts that aren't built yet (shown as "coming soon"). */
 export const PLANNED_TITLES: Readonly<Record<string, string>> = {
-  quadratics: "Parabolas: the shape of x²",
-  "pythagorean-theorem": "The Pythagorean theorem",
   "sine-waves": "Sine waves",
+  "dot-product": "The dot product: how much two arrows agree",
 };
 
 /** "integral-as-area" → "Integral as area" */
