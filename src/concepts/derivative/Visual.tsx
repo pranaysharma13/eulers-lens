@@ -26,6 +26,7 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<DerivState
         viewBox={spec.viewBox}
         ratio={0.75}
         maxHeight={460}
+        stageShare={state.showTrace ? 0.64 : 1}
         label={`Graph of f(x) = ${spec.label} with point P at x = a`}
         testId="deriv-main"
       >
@@ -99,6 +100,7 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<DerivState
           ratio={0.35}
           minHeight={150}
           maxHeight={220}
+          stageShare={0.36}
           label={`Trace of the derivative f′(x) = ${spec.dtex.replace(/\\/g, "")}`}
           testId="deriv-trace"
         >

@@ -9,6 +9,8 @@ export const meta = {
     "If A(x) is the area under f from a fixed start up to x, then the rate at which that area grows is exactly f(x).",
   summary:
     "Sweep x and watch the area A(x) grow: its slope is always f(x), which is why antiderivatives compute areas.",
+  // Two stacked panels can't fit half a phone screen, so phones use the one-card stepper.
+  phoneStory: "stepper",
   prerequisites: ["derivative", "integral-as-area"],
   next: [],
   tags: ["calculus", "fundamental theorem", "FTC", "antiderivative", "accumulation", "integral", "derivative", "area"],

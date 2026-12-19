@@ -1,0 +1,13 @@
+/**
+ * slug → Theory (server only). The concept page imports this; client code never does, so theory text
+ * is prerendered into the HTML and never shipped in a client chunk. A concept without an entry shows
+ * no Theory section, so concepts can be retrofitted one at a time.
+ */
+import "server-only";
+import { theory as derivative } from "@/concepts/derivative/theory";
+import type { RegisteredSlug } from "./registry";
+import type { ConceptTheory } from "./types";
+
+export const THEORIES: Partial<Record<RegisteredSlug, ConceptTheory<unknown>>> = {
+  derivative,
+};

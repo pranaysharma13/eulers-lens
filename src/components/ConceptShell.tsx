@@ -34,17 +34,52 @@ function LinkList({ title, links }: { title: string; links: ResolvedLink[] }) {
   );
 }
 
-/** Concept page layout: title, level badge, intuition, playground, prerequisite and next links. */
-export function ConceptShell({ meta, children }: { meta: ConceptMeta; children: ReactNode }) {
+/**
+ * Concept page layout, one scroll: header, "On this page", the question (meta.hook), the story and
+ * Explore (children, client), Theory (server-rendered, optional), then prerequisite and next links.
+ */
+export function ConceptShell({ meta, theory, children }: { meta: ConceptMeta; theory?: ReactNode; children: ReactNode }) {
   const level = LEVELS.find((l) => l.id === meta.level);
+  const sections = [
+    meta.hook ? { id: "question", label: "Question" } : null,
+    { id: "story", label: "Story" },
+    { id: "explore", label: "Explore" },
+    theory ? { id: "theory", label: "Theory" } : null,
+  ].filter((s) => s !== null);
   return (
-    <article className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6">
+    <article className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-6">
       <header className="flex flex-col gap-3 pt-2">
         <p className="el-label">[ {level?.name} ]</p>
         <h1 className="font-serif text-4xl leading-[1.05] tracking-tight sm:text-5xl">{meta.title}</h1>
         <p className="max-w-3xl text-lg leading-relaxed text-muted">{meta.intuition}</p>
+        <nav aria-label="On this page" className="mt-1" data-testid="on-this-page">
+          <ul className="flex flex-wrap items-center gap-1.5">
+            {sections.map((s) => (
+              <li key={s.id}>
+                <a
+                  href={`#${s.id}`}
+                  className="inline-flex min-h-9 items-center rounded-full border border-border px-3.5 text-sm text-muted transition-colors hover:border-fg hover:text-fg pointer-coarse:min-h-11"
+                >
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </header>
+      {meta.hook && (
+        <section id="question" aria-labelledby="question-heading" data-testid="question" className="scroll-mt-(--el-header-h) border-y border-border py-8">
+          <h2 id="question-heading" className="el-label">
+            The question
+          </h2>
+          <p className="mt-3 max-w-3xl font-serif text-3xl leading-tight sm:text-4xl" data-testid="hook">
+            {meta.hook}
+          </p>
+          <p className="mt-4 text-sm text-muted">The story below answers it. Theory gives the exact answer and why.</p>
+        </section>
+      )}
       {children}
+      {theory}
       <footer className="grid gap-6 border-t border-border pt-6 sm:grid-cols-2">
         <LinkList title="Prerequisites" links={resolveLinks(meta.prerequisites)} />
         <LinkList title="Next" links={resolveLinks(meta.next)} />

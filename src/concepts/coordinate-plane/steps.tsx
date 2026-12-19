@@ -107,7 +107,7 @@ export const steps: readonly Step[] = [
       <span data-testid="notice-live">
         {samePoint(s.p, s.target)
           ? `✓ P is exactly on ${addr(s.target)}: ${n(Math.abs(s.target[0]))} left, then ${n(s.target[1])} up.`
-          : `The readout confirms when P is exactly there. Now P = ${addr(s.p)}.`}
+          : `The note turns to ✓ when P is exactly there. Now P = ${addr(s.p)}.`}
       </span>
     ),
     enter: [{ to: base({ p: [0, 0], showTarget: true }) }],
