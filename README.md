@@ -20,6 +20,9 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 
 | Level | Concept | Page |
 |---|---|---|
+| Algebra | Parabolas: the shape of x² | `/concepts/quadratics` |
+| Geometry & trigonometry | The Pythagorean theorem | `/concepts/pythagorean-theorem` |
+| Geometry & trigonometry | The unit circle: where sine and cosine come from | `/concepts/unit-circle` |
 | Calculus | Limits: where a function is heading | `/concepts/limits` |
 | Calculus | The derivative: slope at a point | `/concepts/derivative` |
 | Calculus | The integral as area | `/concepts/integral-as-area` |

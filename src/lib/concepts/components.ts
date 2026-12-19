@@ -17,6 +17,10 @@ export const CONCEPT_COMPONENTS: Record<RegisteredSlug, ComponentType> = {
   "coordinate-plane": dynamic(() => import("@/concepts/coordinate-plane")),
   functions: dynamic(() => import("@/concepts/functions")),
   slope: dynamic(() => import("@/concepts/slope")),
+  quadratics: dynamic(() => import("@/concepts/quadratics")),
+  "pythagorean-theorem": dynamic(() => import("@/concepts/pythagorean-theorem")),
+  "unit-circle": dynamic(() => import("@/concepts/unit-circle")),
+
   limits: dynamic(() => import("@/concepts/limits")),
   derivative: dynamic(() => import("@/concepts/derivative")),
   "integral-as-area": dynamic(() => import("@/concepts/integral-as-area")),
