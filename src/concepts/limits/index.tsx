@@ -3,6 +3,7 @@
 import { ConceptPlayground } from "@/components/ConceptPlayground";
 import type { ConceptDefinition } from "@/lib/concepts/types";
 import { Controls } from "./Controls";
+import { challenges } from "./challenges";
 import { interpolate, normalize, type LimitControl, type LimitState } from "./math";
 import { meta } from "./meta";
 import { Readouts } from "./Readouts";
@@ -28,6 +29,7 @@ export const limits: ConceptDefinition<LimitState, LimitControl> = {
   Readouts,
   steps,
   Sandbox,
+  challenges,
 };
 
 /** Client entry: wraps the typed definition, so the registry never needs `any`. */

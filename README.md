@@ -24,6 +24,7 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 | Geometry & trigonometry | The Pythagorean theorem | `/concepts/pythagorean-theorem` |
 | Geometry & trigonometry | The unit circle: where sine and cosine come from | `/concepts/unit-circle` |
 | Calculus | Limits: where a function is heading | `/concepts/limits` |
+| Calculus | Continuity: no breaks, no jumps | `/concepts/continuity` |
 | Calculus | The derivative: slope at a point | `/concepts/derivative` |
 | Calculus | The integral as area | `/concepts/integral-as-area` |
 | Calculus | The fundamental theorem of calculus | `/concepts/fundamental-theorem` |

@@ -3,6 +3,7 @@
 import { ConceptPlayground } from "@/components/ConceptPlayground";
 import type { ConceptDefinition } from "@/lib/concepts/types";
 import { Controls } from "./Controls";
+import { challenges } from "./challenges";
 import { interpolate, normalize, type FtcControl, type FtcKey, type FtcState } from "./math";
 import { meta } from "./meta";
 import { Readouts } from "./Readouts";
@@ -32,6 +33,7 @@ export const fundamentalTheorem: ConceptDefinition<FtcState, FtcControl, FtcKey>
   Readouts,
   steps,
   Sandbox,
+  challenges,
 };
 
 /** Client entry: wraps the typed definition, so the registry never needs `any`. */

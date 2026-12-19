@@ -88,9 +88,11 @@ export interface IntegralState {
   rule: Rule;
   showRects: boolean;
   showExact: boolean;
+  /** A dashed box around the region: [a, b] wide, from min(0, min f) to max(0, max f) tall. */
+  showBox: boolean;
 }
 
-export type IntegralControl = "function" | "bounds" | "n" | "rule" | "rects" | "exact" | "animate";
+export type IntegralControl = "function" | "bounds" | "n" | "rule" | "rects" | "exact" | "box" | "animate";
 
 export const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
 
@@ -133,6 +135,39 @@ export const isDefaultInterval = (s: Pick<IntegralState, "fn" | "a" | "b">) =>
 export function boundSymbol(x: number): { text: string; tex: string } | null {
   if (x === Math.PI) return { text: "π", tex: "\\pi" };
   return null;
+}
+
+/** Is there a whole number k with x0 + 2πk in [a, b]? (Where sin x is 1 or −1.) */
+function hitsPeriodic(x0: number, a: number, b: number): boolean {
+  const k = Math.ceil((a - x0) / (2 * Math.PI));
+  return x0 + 2 * Math.PI * k <= b;
+}
+
+/** The exact smallest and largest value of f on [a, b] (each catalog function's shape is known). */
+export function extremes(fn: IntFnId, a: number, b: number): [number, number] {
+  const { f } = INT_FUNCTIONS[fn];
+  const fa = f(a);
+  const fb = f(b);
+  switch (fn) {
+    case "square":
+    case "squareMinusOne": // convex, lowest at x = 0
+      return [a <= 0 && 0 <= b ? f(0) : Math.min(fa, fb), Math.max(fa, fb)];
+    case "exp": // increasing
+      return [fa, fb];
+    case "sin":
+      return [
+        hitsPeriodic(-Math.PI / 2, a, b) ? -1 : Math.min(fa, fb),
+        hitsPeriodic(Math.PI / 2, a, b) ? 1 : Math.max(fa, fb),
+      ];
+  }
+}
+
+/** The box around the region: y from min(0, min f) to max(0, max f). */
+export function boxOf(fn: IntFnId, a: number, b: number): { y0: number; y1: number; area: number } {
+  const [lo, hi] = extremes(fn, a, b);
+  const y0 = Math.min(0, lo);
+  const y1 = Math.max(0, hi);
+  return { y0, y1, area: (b - a) * (y1 - y0) };
 }
 
 export function normalize(next: IntegralState, prev: IntegralState): IntegralState {

@@ -31,7 +31,7 @@ export function Controls({
           label="Function"
           value={state.fn}
           options={FN_OPTIONS}
-          onChange={(fn) => update({ fn, a: 0, x: 1 })}
+          onChange={(fn) => update({ fn, a: 0, x: 1.5 })}
           testId="fn-select"
         />
       )}

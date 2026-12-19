@@ -1,7 +1,7 @@
 import { Formula, type ColorFn } from "@/components/Formula";
 import { Readout } from "@/components/Readout";
 import { fmt, rel, texNum, texRel } from "@/lib/format";
-import { INT_FUNCTIONS, RULES, boundSymbol, dxOf, exactIntegral, isDefaultInterval, riemannSum, type IntegralState } from "./math";
+import { INT_FUNCTIONS, RULES, boundSymbol, boxOf, dxOf, exactIntegral, isDefaultInterval, riemannSum, type IntegralState } from "./math";
 
 /** The definition, color-linked: Δx and dx (input), f (output), the integral (area). */
 export const limitDefinitionTex = (c: ColorFn) =>
@@ -52,6 +52,7 @@ export function Readouts({ state }: { state: IntegralState }) {
         <Readout label={`${ruleLabel} sum Σ f(xᵢ*)·Δx`} value={sum} color="output" testId="ro-sum" />
         <Readout label="exact integral" value={exact} color="area" testId="ro-exact" />
         <Readout label="error = sum − exact" value={sum - exact} testId="ro-error" />
+        {state.showBox && <Readout label="box area" value={boxOf(state.fn, a, b).area} testId="ro-box" />}
       </dl>
       <div className="text-sm" data-testid="ro-exact-tex">
         <Formula display tex={`F(x) = ${spec.Ftex}`} />

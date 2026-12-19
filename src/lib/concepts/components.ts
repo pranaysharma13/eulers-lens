@@ -22,6 +22,7 @@ export const CONCEPT_COMPONENTS: Record<RegisteredSlug, ComponentType> = {
   "unit-circle": dynamic(() => import("@/concepts/unit-circle")),
 
   limits: dynamic(() => import("@/concepts/limits")),
+  continuity: dynamic(() => import("@/concepts/continuity")),
   derivative: dynamic(() => import("@/concepts/derivative")),
   "integral-as-area": dynamic(() => import("@/concepts/integral-as-area")),
   "fundamental-theorem": dynamic(() => import("@/concepts/fundamental-theorem")),

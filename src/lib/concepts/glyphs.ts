@@ -5,6 +5,7 @@
 import { createElement, type ReactElement } from "react";
 import { LensGlyph } from "@/components/glyph/LensGlyph";
 import type { GlyphComponent } from "@/components/glyph/kit";
+import { Glyph as continuity } from "@/concepts/continuity/glyph";
 import { Glyph as coordinatePlane } from "@/concepts/coordinate-plane/glyph";
 import { Glyph as derivative } from "@/concepts/derivative/glyph";
 import { Glyph as determinant } from "@/concepts/determinant/glyph";
@@ -28,6 +29,7 @@ const GLYPHS: Readonly<Record<string, GlyphComponent>> = {
   "pythagorean-theorem": pythagoreanTheorem,
   "unit-circle": unitCircle,
   limits,
+  continuity,
   derivative,
   "integral-as-area": integralAsArea,
   "fundamental-theorem": fundamentalTheorem,

@@ -12,6 +12,7 @@ const FN_OPTIONS = INT_FN_IDS.map((id) => ({ value: id, label: `f(x) = ${INT_FUN
 const TOGGLES = [
   ["rects", "showRects", "Rectangles"],
   ["exact", "showExact", "Exact region"],
+  ["box", "showBox", "Box around the region"],
 ] as const;
 
 /** Doubling n, one whole number at a time: 4, 8, 16, 32, 64, 128. */
