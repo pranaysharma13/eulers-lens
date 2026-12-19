@@ -10,8 +10,7 @@ export const theory: ConceptTheory<IntegralState> = {
   answer: (
     <p>
       Exactly <strong>one third</strong>. The area under x² from 0 to 2 is 8/3, and the box is 2 × 4 = 8, so the region
-      fills (8/3)/8 = 1/3 of it. Left sums (too small) and right sums (too big) both close in on 8/3 as the rectangles get
-      thinner.
+      fills (8/3)/8 = 1/3 of it.
     </p>
   ),
 
@@ -78,8 +77,7 @@ export const theory: ConceptTheory<IntegralState> = {
       solution: (
         <p>
           The region under y = 2x from 0 to 3 is a triangle with base 3 and height 2 · 3 = 6, so the integral is ½ · 3 · 6 =
-          9. Rectangle sums close in on the same 9, as they must: the integral agrees with geometry whenever geometry
-          applies.
+          9, the same number the rectangle sums close in on.
         </p>
       ),
     },
@@ -116,8 +114,8 @@ export const theory: ConceptTheory<IntegralState> = {
       mistake: <>Reading the integral as the total area.</>,
       fix: (
         <>
-          It is signed area: parts below the axis subtract. ∫₀² (x² − 1) dx = 2/3, but the total area is 2. For total area,
-          integrate each part separately and add their sizes.
+          It is signed area: parts below the axis subtract. For total area, integrate each part separately and add their
+          sizes, as in example 2.
         </>
       ),
     },
@@ -159,7 +157,7 @@ export const theory: ConceptTheory<IntegralState> = {
           What is <Formula tex="\int_0^1 x^2\,dx" />, and what fraction of the 1-by-1 box around it is that?
         </>
       ),
-      answer: <>1/3, which is one third of the box again. Under y = x² from 0 to any b &gt; 0, the area is b³/3, always one third of the b-by-b² box.</>,
+      answer: <>1/3, one third of the box again. From 0 to any b &gt; 0 the area under x² is b³/3, a third of the b-by-b² box.</>,
     },
   ],
 };

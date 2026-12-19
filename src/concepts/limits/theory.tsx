@@ -8,8 +8,8 @@ import type { LimitState } from "./math";
 export const theory: ConceptTheory<LimitState> = {
   answer: (
     <p>
-      Exactly <strong>2</strong>. For every x ≠ 1 the top factors as (x − 1)(x + 1), so the fraction equals x + 1, and x +
-      1 heads to 2 as x → 1. The value at 1 itself never enters: f(1) is 0/0 and stays undefined, yet the limit is 2.
+      Exactly <strong>2</strong>. For every x ≠ 1 the top factors as (x − 1)(x + 1), so the fraction equals x + 1, which
+      heads to 2 as x → 1. The value at 1 itself (0/0, undefined) never enters.
     </p>
   ),
 
@@ -127,8 +127,8 @@ export const theory: ConceptTheory<LimitState> = {
       mistake: <>Assuming the limit at c is always f(c).</>,
       fix: (
         <>
-          The limit ignores x = c itself. sgn(0) = 0, but sgn has no limit at 0. (x² − 1)/(x − 1) has no value at 1, but
-          its limit there is 2. When the two do match, f is <em>continuous</em> at c: that is the next page.
+          The limit ignores x = c itself: sgn(0) = 0, but sgn has no limit at 0. When the limit does equal f(c), f is{" "}
+          <em>continuous</em> at c, the next page.
         </>
       ),
     },
@@ -136,9 +136,8 @@ export const theory: ConceptTheory<LimitState> = {
       mistake: <>Trusting a table of values.</>,
       fix: (
         <>
-          A table samples only a few points. f(x) = sin(π/x) is exactly 0 at x = 0.1, 0.01 and 0.001 (each is the sine of a
-          whole multiple of π), yet it has no limit at 0: in between it keeps swinging all the way up to 1 and down to −1.
-          Use a table as a hint, not a proof.
+          A table samples only a few points. sin(π/x) is exactly 0 at x = 0.1, 0.01 and 0.001, yet it has no limit at 0:
+          in between it keeps swinging up to 1 and down to −1. A table is a hint, not a proof.
         </>
       ),
     },
@@ -146,8 +145,8 @@ export const theory: ConceptTheory<LimitState> = {
       mistake: <>Treating ∞ as the value of a limit.</>,
       fix: (
         <>
-          ∞ is not a number. Writing lim 1/x² = ∞ as x → 0 is shorthand for &ldquo;grows without bound&rdquo;, and it
-          means that no real number is the limit.
+          ∞ is not a number: lim 1/x² = ∞ as x → 0 is shorthand for &ldquo;grows without bound&rdquo;, so no real number is
+          the limit.
         </>
       ),
     },
@@ -170,8 +169,7 @@ export const theory: ConceptTheory<LimitState> = {
       ),
       answer: (
         <>
-          0. Here the bottom heads to −2, not 0, so there is nothing to fix: plug in to get (1 − 1)/(−1 − 1) = 0/(−2) = 0.
-          Not every limit needs a trick.
+          0. The bottom heads to −2, not 0, so just plug in: (1 − 1)/(−1 − 1) = 0/(−2) = 0.
         </>
       ),
     },

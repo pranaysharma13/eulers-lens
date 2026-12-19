@@ -11,8 +11,7 @@ export const theory: ConceptTheory<ContState> = {
     <p>
       <strong>Yes.</strong> Model the temperature as a continuous function T of time, which is what &ldquo;it changes
       without jumps&rdquo; means. Then T(6) = 10 &lt; 17 &lt; 24 = T(12), so the intermediate value theorem guarantees a
-      moment t between 6 a.m. and noon with T(t) = 17. It doesn&rsquo;t say when, or how many times: only that it happens
-      at least once.
+      moment t between 6 a.m. and noon with T(t) = 17. It doesn&rsquo;t say when, or how many times.
     </p>
   ),
 
@@ -27,22 +26,19 @@ export const theory: ConceptTheory<ContState> = {
         one-sided limit from inside).
       </p>
       <p>
-        <strong>Kinds of break.</strong> A <em>removable</em> break: the limit exists, but f(c) is missing or different;
-        redefining f(c) as the limit repairs it. A <em>jump</em>: both one-sided limits exist but differ. An{" "}
-        <em>infinite</em> break: f grows without bound near c. (Other kinds exist, such as sin(1/x) near 0, which swings
-        between −1 and 1 forever.)
+        <strong>Three common breaks.</strong> <em>Removable</em>: the limit exists, but f(c) is missing or different, and
+        redefining f(c) as the limit repairs it. <em>Jump</em>: the one-sided limits exist but differ. <em>Infinite</em>:
+        f grows without bound near c.
       </p>
       <p>
-        <strong>Building continuous functions.</strong> If f and g are continuous at c, so are f + g, f − g, f · g, and f /
-        g provided g(c) ≠ 0. This follows from the limit laws. Polynomials, sin x, cos x, eˣ and |x| are continuous at every
-        real number.
+        <strong>Building continuous functions.</strong> If f and g are continuous at c, so are f ± g, f · g, and f / g when
+        g(c) ≠ 0 (by the limit laws). Polynomials, sin x, cos x, eˣ and |x| are continuous everywhere.
       </p>
       <p>
         <strong>Intermediate value theorem.</strong> If f is continuous on [a, b] and y is any number between f(a) and f(b),
         then f(c) = y for at least one c in [a, b]. In particular, if f(a) and f(b) have opposite signs, f has a root
-        strictly between a and b. Halving the interval and keeping the half with a sign change traps that root as tightly as
-        you like. A full proof needs the <em>completeness</em> of the real numbers: shrinking intervals like these always
-        close in on an actual real number, with no gaps in the number line.
+        strictly between a and b. Its proof needs the <em>completeness</em> of the real numbers: the number line has no
+        gaps, so the shrinking intervals of the halving close in on an actual number.
       </p>
     </>
   ),
@@ -58,9 +54,8 @@ export const theory: ConceptTheory<ContState> = {
           0. That says f(a + h) → f(a): f is continuous at a.
         </p>
         <p>
-          The reverse is false. |x| is continuous at 0, since |h| → 0, but its secant slopes |h|/h are −1 for every h &lt; 0
-          and 1 for every h &gt; 0, so it has no derivative there. Every differentiable function is continuous; not every
-          continuous function is differentiable.
+          The reverse is false: |x| is continuous at 0, but its secant slopes |h|/h are −1 for h &lt; 0 and 1 for h &gt;
+          0, so it has no derivative there.
         </p>
       </>
     ),
@@ -77,7 +72,7 @@ export const theory: ConceptTheory<ContState> = {
       solution: (
         <p>
           For x ≠ 2, f(x) = x + 2, a polynomial, so f is continuous there. At 2 the limit is 2 + 2 = 4. Defining f(2) = 4
-          makes the value equal the limit, so f is continuous at 2 as well. Any other value leaves a removable break.
+          makes the value equal the limit, so f is continuous at 2 as well.
         </p>
       ),
     },
@@ -113,8 +108,7 @@ export const theory: ConceptTheory<ContState> = {
       mistake: <>&ldquo;1/x is not continuous.&rdquo;</>,
       fix: (
         <>
-          1/x is continuous at every x ≠ 0, which is its whole domain. At 0 it has no value, so it can&rsquo;t be
-          continuous there. Its graph comes in two pieces, but each piece is unbroken.
+          1/x is continuous at every x ≠ 0, which is its whole domain. Its graph has two pieces, but each is unbroken.
         </>
       ),
     },
@@ -122,8 +116,8 @@ export const theory: ConceptTheory<ContState> = {
       mistake: <>&ldquo;The graph on screen has no gap, so the function is continuous.&rdquo;</>,
       fix: (
         <>
-          A plotted curve can&rsquo;t show a single missing point: (x² − 1)/(x − 1) looks exactly like the line y = x + 1
-          unless someone draws the hole. Check the three conditions instead.
+          A plot can&rsquo;t show one missing point: (x² − 1)/(x − 1) looks like the line y = x + 1 unless someone draws
+          the hole. Check the three conditions instead.
         </>
       ),
     },
