@@ -38,7 +38,7 @@ export function MafsFrame({
       role="figure"
       aria-label={label}
       data-testid={testId}
-      className="el-mafs-frame w-full overflow-hidden rounded-lg border border-border bg-surface"
+      className="el-mafs-frame el-stage w-full overflow-hidden border border-border bg-surface"
       style={{ aspectRatio: `${1 / ratio}`, minHeight, maxHeight }}
     >
       {size.height > 0 && (

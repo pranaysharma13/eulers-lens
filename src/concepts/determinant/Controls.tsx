@@ -48,7 +48,6 @@ export function Controls({ state, update, isEnabled }: ConceptViewProps<DetState
                 aria-pressed={sameMatrix(state, p.m)}
                 onClick={() => update(p.id === "box" ? { ...p.m, showBox: true } : { ...p.m })}
                 data-testid={`preset-${p.id}`}
-                className={sameMatrix(state, p.m) ? "border-accent! text-accent" : undefined}
               >
                 {p.label}
               </Button>

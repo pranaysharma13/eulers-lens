@@ -14,7 +14,7 @@ export function Readouts({ state }: { state: SlopeState }) {
     return (
       <section aria-label="Readouts" className="flex flex-col gap-2 rounded-lg border border-border bg-surface p-4 text-sm" data-testid="readouts">
         <div className="overflow-x-auto" data-testid="ro-eq">
-          <Formula display tex={(k) => `y = ${k("slope", "m")}x + ${k("area", "b")}`} />
+          <Formula display tex={(k) => `y = ${k("slope", "m")}x + ${k("output", "b")}`} />
           <Formula display tex={eq.tex} />
         </div>
         <p data-testid="ro-m">
@@ -22,7 +22,7 @@ export function Readouts({ state }: { state: SlopeState }) {
           {state.m >= 0 ? "up" : "down"} by {fmt(Math.abs(state.m)).text}.
         </p>
         <p data-testid="ro-b">
-          <Formula tex={(k) => `${k("area", "b")} = ${k("area", texNum(state.b))}`} />: the line crosses the y-axis at (0, {fmt(state.b).text}).
+          <Formula tex={(k) => `${k("output", "b")} = ${k("output", texNum(state.b))}`} />: the line crosses the y-axis at (0, {fmt(state.b).text}).
         </p>
       </section>
     );
@@ -69,7 +69,7 @@ export function Readouts({ state }: { state: SlopeState }) {
           </div>
           {state.showEquation && (
             <div className="overflow-x-auto" data-testid="ro-b">
-              <Formula tex={(k) => `${k("area", "b")} = y_1 - ${k("slope", "m")}\\,x_1 = ${dec(p1[1]).tex} - ${tp.m.num < 0 ? "\\left(" : ""}${k("slope", tp.m.tex.replace(/\\frac/g, "\\dfrac"))}${tp.m.num < 0 ? "\\right)" : ""} \\cdot ${paren(p1[0])} = ${k("area", tp.b.fullTex.replace(/\\frac/g, "\\dfrac"))}`} />
+              <Formula tex={(k) => `${k("output", "b")} = y_1 - ${k("slope", "m")}\\,x_1 = ${dec(p1[1]).tex} - ${tp.m.num < 0 ? "\\left(" : ""}${k("slope", tp.m.tex.replace(/\\frac/g, "\\dfrac"))}${tp.m.num < 0 ? "\\right)" : ""} \\cdot ${paren(p1[0])} = ${k("output", tp.b.fullTex.replace(/\\frac/g, "\\dfrac"))}`} />
               <div data-testid="ro-eq">
                 <Formula display tex={equation(tp.m, tp.b).tex} />
               </div>

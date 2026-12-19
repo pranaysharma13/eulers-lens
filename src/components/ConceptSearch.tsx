@@ -32,7 +32,7 @@ export function ConceptSearch({ levels }: { levels: LevelGroup[] }) {
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-1">
+      <div id="search" className="flex flex-col gap-1">
         <label htmlFor={id} className="text-sm font-medium">
           Search concepts
         </label>

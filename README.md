@@ -13,6 +13,8 @@ Every concept page has:
 
 Numbers are never shown as exact when they are rounded: a rounded value is always shown with ≈.
 
+The look is "color means math": the page itself is ink on warm paper, so the only colors on screen are the ones that carry mathematical meaning. Headings use Instrument Serif, text uses Geist and numbers use Geist Mono, all loaded with `next/font`.
+
 ## Concepts available now
 
 | Level | Concept | Page |

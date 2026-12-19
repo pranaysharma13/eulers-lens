@@ -9,20 +9,23 @@
    purple, used only on pages without secant; eigen shares the bluish green of
    slope/basisI and is used only on the eigenvectors page); formula colors are
    ≥ 4.5:1 against --el-bg and --el-surface in both modes.
+   Design ("color means math"): the theme is ink on warm paper and the UI accent IS
+   the ink, so the only colors on screen are concept colors that mean something.
    Components read these through Tailwind utilities or palette.ts (cssVar).
    ========================================================================== */
 :root {
   color-scheme: light dark;
 
   /* theme */
-  --el-bg: #f7f7f5;
-  --el-surface: #ffffff;
-  --el-fg: #1c1f24;
-  --el-muted: #5b6270;
-  --el-border: #d6d9de;
-  --el-accent: #0b5fa5;
-  --el-on-accent: #ffffff;
-  --el-focus: #0b5fa5;
+  --el-bg: #f4f1ea;
+  --el-surface: #fbfaf6;
+  --el-fg: #1d1a16;
+  --el-muted: #5f5850;
+  --el-border: #dcd5c8;
+  --el-accent: var(--el-fg);
+  --el-on-accent: var(--el-bg);
+  --el-focus: var(--el-fg);
+  --el-shadow-stage: 0 24px 48px -36px rgb(29 26 22 / 0.45), 0 2px 6px -3px rgb(29 26 22 / 0.12);
 
   /* concepts */
   --el-curve: #3d4654;
@@ -44,14 +47,15 @@
 @media (prefers-color-scheme: dark) {
   :root {
     /* theme */
-    --el-bg: #0f1115;
-    --el-surface: #181b21;
-    --el-fg: #e8eaed;
-    --el-muted: #a3a9b4;
-    --el-border: #343a44;
-    --el-accent: #6cb6ff;
-    --el-on-accent: #0f1115;
-    --el-focus: #6cb6ff;
+    --el-bg: #12100e;
+    --el-surface: #1c1916;
+    --el-fg: #ede8e0;
+    --el-muted: #a69e93;
+    --el-border: #36312b;
+    --el-accent: var(--el-fg);
+    --el-on-accent: var(--el-bg);
+    --el-focus: var(--el-fg);
+    --el-shadow-stage: 0 24px 48px -32px rgb(0 0 0 / 0.7), 0 2px 6px -3px rgb(0 0 0 / 0.4);
 
     /* concepts */
     --el-curve: #c4cad3;
@@ -101,6 +105,17 @@
   --color-focus: var(--el-focus);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-instrument-serif);
+}
+
+/* Softer corners everywhere rounded-lg is used (panels, cards, frames). */
+@theme {
+  --radius-lg: 0.875rem;
+}
+
+html {
+  /* Room for the sticky header when jumping to an anchor. */
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -114,9 +129,26 @@ body {
   outline-offset: 2px;
 }
 
+/* Small letter-spaced mono label, e.g. "[ Calculus ]" or "Step 2 of 7". */
+.el-label {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--el-muted);
+}
+
+/* The "stage": the frame a concept's visual sits on. */
+.el-stage {
+  border-radius: 1.25rem;
+  box-shadow: var(--el-shadow-stage);
+}
+
 /* "What to notice" box */
 .el-notice {
-  border-color: var(--el-highlight);
+  border: 1px solid color-mix(in srgb, var(--el-highlight) 60%, transparent);
   background: color-mix(in srgb, var(--el-highlight) 12%, var(--el-surface));
 }
 
