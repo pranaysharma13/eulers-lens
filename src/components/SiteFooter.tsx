@@ -7,7 +7,7 @@ function joinOr(items: { id: string; name: string }[]) {
   return items.map((l, i) => (
     <Fragment key={l.id}>
       {i === 0 ? "" : i === items.length - 1 ? " or " : ", "}
-      <Link href={`/#level-${l.id}`} className="underline decoration-1 underline-offset-4 hover:decoration-2">
+      <Link href={`/learn#level-${l.id}`} className="underline decoration-1 underline-offset-4 hover:decoration-2">
         {l.name.toLowerCase()}
       </Link>
     </Fragment>
@@ -22,7 +22,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-6xl px-4 pt-12">
         <p className="max-w-3xl font-serif text-2xl leading-snug sm:text-3xl">
           Start with {joinOr(levels)}, or{" "}
-          <Link href="/#search" className="underline decoration-1 underline-offset-4 hover:decoration-2">
+          <Link href="/learn#search" className="underline decoration-1 underline-offset-4 hover:decoration-2">
             search every concept
           </Link>
           . More levels are on their way.

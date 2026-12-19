@@ -19,11 +19,11 @@ export function SiteHeader() {
           Euler&rsquo;s Lens
         </Link>
         <nav aria-label="Main" className="flex items-center gap-1">
-          <Link href="/" className="hidden rounded-full px-3 py-2 text-sm text-muted hover:text-fg sm:inline-block">
+          <Link href="/learn" className="hidden rounded-full px-3 py-2 text-sm text-muted hover:text-fg sm:inline-block">
             Learn
           </Link>
           <Link
-            href="/#search"
+            href="/learn#search"
             className="inline-flex min-h-9 items-center rounded-full bg-accent px-4 text-sm font-medium text-on-accent hover:opacity-90 pointer-coarse:min-h-11"
           >
             Search
