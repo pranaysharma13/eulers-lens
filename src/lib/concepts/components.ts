@@ -18,6 +18,7 @@ export const CONCEPT_COMPONENTS: Record<RegisteredSlug, ComponentType> = {
   functions: dynamic(() => import("@/concepts/functions")),
   slope: dynamic(() => import("@/concepts/slope")),
   limits: dynamic(() => import("@/concepts/limits")),
+  continuity: dynamic(() => import("@/concepts/continuity")),
   derivative: dynamic(() => import("@/concepts/derivative")),
   "integral-as-area": dynamic(() => import("@/concepts/integral-as-area")),
   "fundamental-theorem": dynamic(() => import("@/concepts/fundamental-theorem")),

@@ -21,6 +21,7 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 | Level | Concept | Page |
 |---|---|---|
 | Calculus | Limits: where a function is heading | `/concepts/limits` |
+| Calculus | Continuity: no breaks, no jumps | `/concepts/continuity` |
 | Calculus | The derivative: slope at a point | `/concepts/derivative` |
 | Calculus | The integral as area | `/concepts/integral-as-area` |
 | Calculus | The fundamental theorem of calculus | `/concepts/fundamental-theorem` |

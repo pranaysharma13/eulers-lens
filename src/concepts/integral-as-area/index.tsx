@@ -3,6 +3,7 @@
 import { ConceptPlayground } from "@/components/ConceptPlayground";
 import type { ConceptDefinition } from "@/lib/concepts/types";
 import { Controls } from "./Controls";
+import { challenges } from "./challenges";
 import { interpolate, normalize, type IntegralControl, type IntegralState } from "./math";
 import { meta } from "./meta";
 import { Readouts } from "./Readouts";
@@ -18,6 +19,7 @@ const initialState: IntegralState = {
   rule: "mid",
   showRects: true,
   showExact: true,
+  showBox: false,
 };
 
 export const integralAsArea: ConceptDefinition<IntegralState, IntegralControl> = {
@@ -30,6 +32,7 @@ export const integralAsArea: ConceptDefinition<IntegralState, IntegralControl> =
   Readouts,
   steps,
   Sandbox,
+  challenges,
 };
 
 /** Client entry: wraps the typed definition, so the registry never needs `any`. */

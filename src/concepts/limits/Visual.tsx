@@ -68,7 +68,9 @@ function LimitTable({ fn }: { fn: LimFnId }) {
   );
   const c = LIM_FUNCTIONS[fn].c;
   return (
-    <div className="rounded-lg border border-border bg-surface p-3">
+    // On phones the story stage is pinned at about 40% of the screen, so the table is hidden there (the beats
+    // give the same numbers in "What to notice"). It always shows on laptops and in Explore.
+    <div className="rounded-lg border border-border bg-surface p-3 max-lg:[.el-story-stage_&]:hidden" data-testid="limit-table">
       <div className="grid grid-cols-2 gap-4">
         {side(`From the left (x < ${c})`, left, "left")}
         {side(`From the right (x > ${c})`, right, "right")}

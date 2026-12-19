@@ -4,6 +4,7 @@
  * one lazily loaded chunk per concept), and the
  * compiler checks that the two lists match.
  */
+import { meta as continuity } from "@/concepts/continuity/meta";
 import { meta as coordinatePlane } from "@/concepts/coordinate-plane/meta";
 import { meta as derivative } from "@/concepts/derivative/meta";
 import { meta as determinant } from "@/concepts/determinant/meta";
@@ -24,6 +25,7 @@ export const CONCEPT_METAS = [
   functions,
   slope,
   limits,
+  continuity,
   derivative,
   integralAsArea,
   fundamentalTheorem,
