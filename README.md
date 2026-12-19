@@ -2,13 +2,14 @@
 
 An interactive web app that makes math concepts easier to understand by letting you *see* them and *play* with them.
 
-Every concept page has:
+Every concept is one scroll page:
 
 - **A one-line intuition** in plain English, before any formula.
-- **An interactive visual** you can drag, slide and animate.
+- **The question**: a concrete question the page answers (on pages converted to the new format so far: the derivative).
+- **The story**: short steps you scroll through beside a visual that stays in view and changes as you read. Each step has one idea, one instruction and a "What to notice" line, and at least one step asks you to predict before you see.
+- **Explore**: every control unlocked, with live numeric readouts, a Reset button and small challenges.
+- **Theory** (converted pages): the answer, a definition, why it works, worked examples, common pitfalls and check-yourself questions.
 - **Color-linked formulas**: the same color means the same thing in the picture and in the formula.
-- **Guided** mode: a short step-by-step walkthrough, each step with one idea, one instruction and a "What to notice" line.
-- **Sandbox** mode: every control unlocked, with live numeric readouts and a Reset button.
 - **Links** to the concept's prerequisites and to what comes next.
 
 Numbers are never shown as exact when they are rounded: a rounded value is always shown with ≈.
@@ -76,10 +77,12 @@ src/
       Visual.tsx                # the interactive picture, driven by the state
       Controls.tsx              # sliders, toggles, presets
       Readouts.tsx              # live numbers and formulas
-      steps.tsx                 # the guided walkthrough
-      Sandbox.tsx               # free-play layout around the same Visual
+      steps.tsx                 # the story steps
+      Sandbox.tsx               # the Explore layout around the same Visual
+      challenges.ts             # optional Explore challenges
+      theory.tsx                # optional Theory section (rendered on the server only)
       index.tsx                 # exports the concept definition
-  components/                   # shared UI: page shell, guided player, Formula (KaTeX), controls
+  components/                   # shared UI: page shell, story and Explore, Theory, Formula (KaTeX), controls
   lib/
     concepts/                   # shared types, the registry, per-concept code loading, search
     math/                       # shared math: 2D linear algebra, function catalog, exact arithmetic
@@ -88,7 +91,7 @@ src/
 docs/phases/                    # the spec for each build phase
 ```
 
-Each concept has one state object. Guided steps set or animate it, and the Sandbox lets you change it freely, so both modes share the same picture.
+Each concept has one state object. Story steps set or animate it, and Explore lets you change its own copy freely, so both share the same picture.
 
 ## Adding a concept
 
@@ -96,6 +99,7 @@ Each concept has one state object. Guided steps set or animate it, and the Sandb
 2. Add its `meta` to `CONCEPT_METAS` in `src/lib/concepts/registry.ts`.
 3. Add one line for it to `CONCEPT_COMPONENTS` in `src/lib/concepts/components.ts`. TypeScript fails the build if the two lists don't match.
 4. If the slug was listed as "coming soon", remove it from `src/lib/concepts/planned.ts`.
+5. If it has a `theory.tsx`, add it to `THEORIES` in `src/lib/concepts/theories.ts` (server only, so the theory text never ships to the browser).
 
 Use colors only through the names in `src/lib/palette.ts`, and show live numbers through `fmt` and `rel` in `src/lib/format.ts`.
 

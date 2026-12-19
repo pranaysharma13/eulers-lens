@@ -26,6 +26,17 @@ export interface ConceptMeta {
   prerequisites: readonly string[];
   next: readonly string[];
   tags: readonly string[];
+  /**
+   * The opening question (plain text, 1–2 short sentences, ending in "?"). Concrete and
+   * answered by the end of the story. Optional until every concept is retrofitted.
+   */
+  hook?: string;
+  /**
+   * Story layout on phones (below 1024 px). "sticky" (default): the visual stays pinned
+   * while the beats scroll. "stepper": one beat at a time with Back/Next, for visuals too
+   * tall to fit about half a phone screen.
+   */
+  phoneStory?: "sticky" | "stepper";
 }
 
 export type StateUpdate<S> = Partial<S> | ((prev: S) => S);
@@ -77,6 +88,33 @@ export interface SandboxProps<S, C extends string, K extends keyof S = keyof S>
   definition: ConceptDefinition<S, C, K>;
 }
 
+/** A small Explore goal. Shows ✓ the moment check(state) holds. Nothing is saved or scored. */
+export interface Challenge<S> {
+  id: string;
+  prompt: string;
+  /** Must be exact under the number rules: compare on the control grid, never with loose tolerances. */
+  check: (state: S) => boolean;
+}
+
+/**
+ * A concept's Theory section (theory.tsx). Server-rendered only: import it from
+ * src/lib/concepts/theories.ts, never from client code.
+ */
+export interface ConceptTheory<S> {
+  /** Answers meta.hook in 1–2 sentences, with the exact value where there is one. */
+  answer: ReactNode;
+  /** Formal definition or statement, with color-linked KaTeX. */
+  definition: ReactNode;
+  /** A short proof or derivation. collapsed: shown in <details> (use when longer than ~120 words). */
+  why: { title: string; body: ReactNode; collapsed?: boolean };
+  /** 2–3 worked examples, easy to harder. sandbox: a "Show in Explore" state. */
+  examples: readonly { title: string; problem: ReactNode; solution: ReactNode; sandbox?: Partial<S> }[];
+  /** 2–4 common mistakes, each with the correction. */
+  pitfalls: readonly { mistake: ReactNode; fix: ReactNode }[];
+  /** 2–3 quick questions with answers hidden in <details>. No scoring, nothing saved. */
+  check?: readonly { question: ReactNode; answer: ReactNode }[];
+}
+
 /** K = the concept's "key fields": every field of S except ones normalize() derives. */
 export interface ConceptDefinition<S, C extends string, K extends keyof S = keyof S> {
   meta: ConceptMeta;
@@ -90,4 +128,6 @@ export interface ConceptDefinition<S, C extends string, K extends keyof S = keyo
   Readouts: ComponentType<{ state: S }>;
   steps: readonly GuidedStep<S, C, K>[];
   Sandbox: ComponentType<SandboxProps<S, C, K>>;
+  /** 1–3 Explore challenges (optional). */
+  challenges?: readonly Challenge<S>[];
 }

@@ -2,7 +2,7 @@
 
 # Euler's Lens
 
-An interactive web app that makes math concepts easy to understand by letting you *see* and *play with* them, from fractions to Fourier series. Each concept has a **Guided** walkthrough and a free-play **Sandbox**.
+An interactive web app that makes math concepts easy to understand by letting you *see* and *play with* them, from fractions to Fourier series. Each concept is **one scroll page**: a question, a scroll-driven **Story**, a free-play **Explore** section and a **Theory** section (see "Teaching format" below).
 
 Display name: **Euler's Lens** (with apostrophe). Package/folder/repo name: `eulers-lens`.
 
@@ -50,24 +50,29 @@ src/
     concepts/[slug]/page.tsx      # One page per concept, statically generated from the registry
   concepts/
     <slug>/                       # One folder per concept
-      meta.ts                     # title, level, prerequisites, intuition, etc.
+      meta.ts                     # title, level, hook question, prerequisites, intuition, etc.
       Visual.tsx                  # the interactive picture (driven by a state object)
-      steps.ts(x)                 # guided walkthrough steps
-      Sandbox.tsx                 # free-play controls around the same Visual
+      steps.ts(x)                 # the story beats (GuidedStep[])
+      Sandbox.tsx                 # Explore layout: all controls + readouts around the same Visual
+      challenges.ts               # optional Explore challenges (check(state) => boolean)
+      theory.tsx                  # optional Theory section (server-rendered, never imported by client code)
       index.ts                    # exports the ConceptDefinition
   lib/
     concepts/types.ts             # shared types (ConceptMeta, ConceptDefinition, GuidedStep, Level)
     concepts/registry.ts          # list of all concepts; home page, routing and search read from it
+    concepts/theories.ts          # slug → theory (server only)
     palette.ts                    # semantic colors shared by visuals AND formulas
   components/
-    ConceptShell.tsx              # concept page layout + Guided/Sandbox tabs
-    GuidedPlayer.tsx              # step-by-step player (Back/Next, step text, drives Visual state)
+    ConceptShell.tsx              # concept page layout: header, "On this page", question, story/Explore, Theory, links
+    ConceptPlayground.tsx         # owns the story state and the Explore state
+    story/                        # Story (sticky stage + beats), Explore (lazy), Predict
+    theory/                       # TheorySection (server) + ShowInExplore (client island)
     Formula.tsx                   # KaTeX wrapper (display/inline, colored symbols)
     controls/                     # Slider, Toggle, Select, etc.
 ```
 
 Principles:
-- **One state object per concept** drives the Visual. Guided steps set or animate that state, and the Sandbox lets the user change it freely. The same Visual is used in both modes.
+- **One state object per concept** drives the Visual. Story beats set or animate that state, and Explore lets the user change a second copy of it freely. The same Visual is used in both.
 - **Adding a concept = adding a folder + one registry entry.** No changes to shared components should be needed for a normal concept.
 - Keep shared components generic. Concept-specific logic stays in the concept folder.
 
@@ -77,8 +82,8 @@ Principles:
 
 - **Intuition first:** every concept opens with one plain-English sentence before any formula.
 - **Color-linking:** the same color means the same thing in the picture and in the formula (e.g. the slope is the same pink in the tangent line and in `f'(x)`). Colors come from `palette.ts` only, never hard-coded per component.
-- **Guided mode:** 5 to 9 short steps. Each step has one idea, one instruction ("Drag the point toward…"), and a **"What to notice"** line. Steps can lock or unlock controls.
-- **Sandbox mode:** every control unlocked, with live numeric readouts and a Reset button.
+- **Story:** 5 to 9 short beats. Each beat has one idea, one instruction ("Drag the point toward…"), and a **"What to notice"** line. Beats can lock or unlock controls.
+- **Explore:** every control unlocked, with live numeric readouts and a Reset button.
 - **Prerequisites and next concepts** are linked at the bottom of each concept page.
 - Clean, calm, readable UI. Light and dark mode. Works on a phone (iPhone, ~390px wide) as well as a laptop. Visuals resize to fit their container.
 - Accessible: keyboard-usable controls, labels on sliders, sufficient contrast, palette distinguishable for common color blindness. Never rely on color alone for meaning; pair it with a label.
@@ -89,11 +94,23 @@ Principles:
 ## Design ("color means math")
 
 - **Chrome is ink on paper.** Page, cards, borders, buttons and focus rings use only the neutral tokens in `globals.css` (`bg`, `surface`, `fg`, `muted`, `border`). The UI accent *is* the ink (`--el-accent: var(--el-fg)`). Never use a concept palette color for chrome, so every color on screen means something mathematical.
-- **Type roles:** Instrument Serif (`font-serif`) for page titles, step titles and the footer wordmark only; Geist for body text and controls; Geist Mono for small labels (`.el-label`) and numbers. Never set formulas or numeric readouts in the serif.
+- **Type roles:** Instrument Serif (`font-serif`) for page titles, section titles (Story, Explore, Theory), step titles, the hook question and the footer wordmark only; Geist for body text and controls; Geist Mono for small labels (`.el-label`) and numbers. Never set formulas or numeric readouts in the serif.
 - **Patterns:** visuals sit on a "stage" (`.el-stage`: large radius + soft shadow, applied in `MafsFrame`); readouts are label/value rows with hairline dividers; buttons are pills, and a selected preset/toggle button uses `aria-pressed` (styled by the `aria-pressed:` variant), not a hand-written accent class; "What to notice" boxes use `.el-notice`.
 - **Contrast:** formula colors must stay ≥ 4.5:1 on both `bg` and `surface` in light and dark; `grid` is for lines only (never text). Re-run the palette contrast check after any token change.
 - **Motion:** animations explain math, never decorate it. Anything that moves on its own (scroll effects, auto-play) must stop or become instant under `prefers-reduced-motion`.
 - **Touch:** interactive targets are at least 36 px tall, 44 px on touch screens (`pointer-coarse:min-h-11`).
+
+## Teaching format (one scroll page per concept)
+
+Full spec: `teaching-format-spec.md` (project files). Guiding principle: visitors leave with a deep, intuitive understanding that lasts, and the page is genuinely interesting to use.
+
+- **Page order:** header (level, title, intuition, "On this page") → **the question** (`meta.hook`) → **Story** → **Explore** → **Theory** (`theory.tsx`) → prerequisites / next. No tabs.
+- **Hook:** plain text, 1–2 short sentences ending in "?". Concrete (a number to find, a yes/no to settle), never "What is X?". The story answers it, and Theory opens with "Back to the question" giving the exact answer. Keep formulas out of it (it is set in the serif).
+- **Story:** the steps are beats beside a sticky stage. A beat activates when it crosses the activation line (50% of the screen on desktop, 70% on phones) and runs `goTo(i)`; scroll never scrubs. The step bar, ← → and Tab/click into a beat do the same. Every beat shows its own controls (inactive ones faded and inert) and its "What to notice" with its end state. No readouts table in the story; it lives in Explore. Phones (< 1024 px) pin the stage at ~40% of the screen; a concept whose visual can't fit sets `meta.phoneStory: "stepper"`.
+- **Beat style:** one idea per beat, 40–90 words; concrete before abstract; often open with a small question; at least one **predict-then-see** beat (`<Predict>`); formulas only after the picture has shown the idea; the last beat leads into the answer. Use "you", short sentences, define each term on first use, no filler or hype.
+- **Explore:** mounts lazily near the viewport. 1–3 `challenges` with exact `check(state)` (compare on the control grid); a ✓ appears the moment the state meets the goal. Nothing saved, no points or badges.
+- **Theory:** answer, definition (color-linked KaTeX), why (proof or derivation; `collapsed` when longer than ~120 words), 2–3 worked examples (optional `sandbox` state → "Show in Explore"), 2–4 pitfalls, 2–3 check-yourself questions in `<details>`. 300–600 words. Server-rendered only, through `src/lib/concepts/theories.ts`. Every statement says its scope; static numbers use "=" only when exact.
+- **Originality:** all writing is original. Books and courses (including 3Blue1Brown) are references for accuracy and scope only: no copied or closely paraphrased text, examples or sequences, and no imitation of their visual style. Books never go into the repo. No invented facts, names or dates.
 
 ## Definition of done (for any phase)
 
@@ -102,6 +119,7 @@ Principles:
 3. You ran `npm run dev` and checked the new pages work (if you can't use a browser, say so; the user will check).
 4. No console errors from our code.
 5. Math checked: formulas and numeric readouts verified at a few hand-computed values.
+6. For every concept written or retrofitted in the teaching format: hook, story and theory written and math-checked (every number in the hook answer, beats, worked examples, check-yourself answers and challenges).
 
 ## Final report format (end of every phase)
 

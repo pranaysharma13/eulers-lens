@@ -116,6 +116,29 @@
 html {
   /* Room for the sticky header when jumping to an anchor. */
   scroll-padding-top: 5rem;
+  /* Height of the sticky SiteHeader (its 2.25rem pill + 2 × 0.625rem padding + 1px border; the pill is
+     2.75rem on touch screens). The story stage pins just below it. */
+  --el-header-h: calc(3.5rem + 1px);
+}
+@media (pointer: coarse) {
+  html {
+    --el-header-h: calc(4rem + 1px);
+  }
+}
+
+/* The story stage: the pinned visual's height cap (MafsFrame reads it). Desktop: the screen minus the
+   header and the step bar. Phones: about 40% of the screen, so the beats have room below it.
+   The phone stepper isn't pinned, so it has no cap. */
+.el-story-stage {
+  --el-stage-max-h: calc(100svh - var(--el-header-h) - 6rem);
+}
+@media (width < 64rem) {
+  .el-story-stage {
+    --el-stage-max-h: 40svh;
+  }
+  .el-story-stage[data-mode="stepper"] {
+    --el-stage-max-h: 100000px;
+  }
 }
 
 body {
