@@ -13,7 +13,10 @@ import { meta as fundamentalTheorem } from "@/concepts/fundamental-theorem/meta"
 import { meta as integralAsArea } from "@/concepts/integral-as-area/meta";
 import { meta as limits } from "@/concepts/limits/meta";
 import { meta as matrixTransformation } from "@/concepts/matrix-transformation/meta";
+import { meta as pythagoreanTheorem } from "@/concepts/pythagorean-theorem/meta";
+import { meta as quadratics } from "@/concepts/quadratics/meta";
 import { meta as slope } from "@/concepts/slope/meta";
+import { meta as unitCircle } from "@/concepts/unit-circle/meta";
 import { meta as vectors } from "@/concepts/vectors/meta";
 import { PLANNED_TITLES, humanizeSlug } from "./planned";
 import { searchConcepts as searchIn } from "./search";
@@ -23,6 +26,10 @@ export const CONCEPT_METAS = [
   coordinatePlane,
   functions,
   slope,
+  quadratics,
+  pythagoreanTheorem,
+  unitCircle,
+
   limits,
   derivative,
   integralAsArea,
