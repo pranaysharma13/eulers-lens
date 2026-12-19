@@ -75,7 +75,7 @@ export const steps: readonly Step[] = [
       const m = secantSlope(s.fn, s.a, s.h);
       return (
         <span data-testid="notice-live">
-          The slope was 4 at h = 2 and 2.5 at h = 0.5. Right now h {rel(s.h)} {n(s.h)} and the slope is {rel(m)} {n(m)}.
+          The slope was 4 at h = 2 and 2.5 at h = 0.5. Right now h {rel(s.h)} {n(s.h)} and the slope {rel(m)} {n(m)}.
         </span>
       );
     },
@@ -105,7 +105,7 @@ export const steps: readonly Step[] = [
       const m = secantSlope(s.fn, s.a, s.h);
       return (
         <span data-testid="notice-live">
-          Nothing moves in this step. So far the slope went from 4 to 2.5 as h went from 2 to 0.5. Right now it is{" "}
+          Nothing moves in this step. So far the slope went from 4 to 2.5 as h went from 2 to 0.5. Right now the slope{" "}
           {rel(m)} {n(m)}.
         </span>
       );
@@ -129,7 +129,7 @@ export const steps: readonly Step[] = [
       return (
         <span data-testid="notice-live">
           Each slope was 2 + h: 4, then 2.5, then 2.001. As h heads to 0, the slope heads to 2.
-          Right now it is {rel(m)} {n(m)}.
+          Right now the slope {rel(m)} {n(m)}.
         </span>
       );
     },

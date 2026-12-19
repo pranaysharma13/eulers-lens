@@ -38,6 +38,13 @@ export function Explore<S, C extends string, K extends keyof S>({
   const [near, setNear] = useState(false);
   const mounted = near || forceMount;
 
+  // A solved challenge keeps its tick for the rest of the visit (component state only, nothing saved).
+  const [solved, setSolved] = useState<ReadonlySet<string>>(() => new Set());
+  const newlySolved = challenges?.filter((c) => !solved.has(c.id) && c.check(state)) ?? [];
+  if (newlySolved.length > 0) {
+    setSolved(new Set([...solved, ...newlySolved.map((c) => c.id)]));
+  }
+
   useEffect(() => {
     const el = slotRef.current;
     if (!el || near) return;
@@ -66,7 +73,7 @@ export function Explore<S, C extends string, K extends keyof S>({
           <h3 className="el-label">Challenges</h3>
           <ul className="mt-2 flex flex-col gap-2" aria-live="polite">
             {challenges.map((c) => {
-              const done = c.check(state);
+              const done = solved.has(c.id) || c.check(state);
               return (
                 <li key={c.id} className="flex items-start gap-3 text-sm" data-testid={`challenge-${c.id}`} data-done={done}>
                   <span
@@ -85,7 +92,7 @@ export function Explore<S, C extends string, K extends keyof S>({
               );
             })}
           </ul>
-          <p className="mt-3 text-xs text-muted">Nothing is saved or scored. The tick appears the moment the picture meets the goal.</p>
+          <p className="mt-3 text-xs text-muted">Nothing is saved or scored. A tick appears the moment the picture meets the goal, and stays for this visit.</p>
         </div>
       )}
 
