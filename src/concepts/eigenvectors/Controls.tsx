@@ -56,7 +56,6 @@ export function Controls({ state, update, isEnabled, play }: ConceptViewProps<Ei
                 aria-pressed={sameMatrix(state, p.m)}
                 onClick={() => update({ ...p.m })}
                 data-testid={`preset-${p.id}`}
-                className={sameMatrix(state, p.m) ? "border-accent! text-accent" : undefined}
               >
                 {p.label}
               </Button>

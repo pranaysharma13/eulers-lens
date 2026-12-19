@@ -19,11 +19,11 @@ export function Readout({ label, value, color, sig, suffix, estimate, testId }: 
   const f = fmt(value, sig);
   const approx = estimate || f.approx;
   return (
-    <div className="flex items-baseline justify-between gap-3 py-0.5 text-sm">
+    <div className="flex items-baseline justify-between gap-3 border-b border-border/70 py-1.5 text-sm last:border-b-0">
       <dt className="text-muted" style={color ? { color: cssVar(color) } : undefined}>
         {label}
       </dt>
-      <dd className="font-mono tabular-nums" data-testid={testId} data-value={value}>
+      <dd className="font-mono font-medium tabular-nums" data-testid={testId} data-value={value}>
         {suffix}
         <span aria-label={approx ? "approximately" : "equals"}>{approx ? " ≈ " : " = "}</span>
         {f.text}

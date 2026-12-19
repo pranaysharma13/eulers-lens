@@ -86,6 +86,15 @@ Principles:
 
 ---
 
+## Design ("color means math")
+
+- **Chrome is ink on paper.** Page, cards, borders, buttons and focus rings use only the neutral tokens in `globals.css` (`bg`, `surface`, `fg`, `muted`, `border`). The UI accent *is* the ink (`--el-accent: var(--el-fg)`). Never use a concept palette color for chrome, so every color on screen means something mathematical.
+- **Type roles:** Instrument Serif (`font-serif`) for page titles, step titles and the footer wordmark only; Geist for body text and controls; Geist Mono for small labels (`.el-label`) and numbers. Never set formulas or numeric readouts in the serif.
+- **Patterns:** visuals sit on a "stage" (`.el-stage`: large radius + soft shadow, applied in `MafsFrame`); readouts are label/value rows with hairline dividers; buttons are pills, and a selected preset/toggle button uses `aria-pressed` (styled by the `aria-pressed:` variant), not a hand-written accent class; "What to notice" boxes use `.el-notice`.
+- **Contrast:** formula colors must stay ≥ 4.5:1 on both `bg` and `surface` in light and dark; `grid` is for lines only (never text). Re-run the palette contrast check after any token change.
+- **Motion:** animations explain math, never decorate it. Anything that moves on its own (scroll effects, auto-play) must stop or become instant under `prefers-reduced-motion`.
+- **Touch:** interactive targets are at least 36 px tall, 44 px on touch screens (`pointer-coarse:min-h-11`).
+
 ## Definition of done (for any phase)
 
 1. `npm run lint` passes with 0 errors.

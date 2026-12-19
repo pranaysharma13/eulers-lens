@@ -63,7 +63,6 @@ export function Controls({
                 aria-pressed={state.rule === r.id}
                 onClick={() => update({ rule: r.id, showRects: true })}
                 data-testid={`rule-${r.id}`}
-                className={state.rule === r.id ? "border-accent! text-accent" : undefined}
               >
                 {r.label}
               </Button>

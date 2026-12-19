@@ -11,7 +11,7 @@ type ToggleKey = "showTriangle" | "showEquation" | "fine";
 
 const TOGGLES: readonly (readonly [SlopeControl, ToggleKey, string, PaletteName | null])[] = [
   ["triangle", "showTriangle", "Rise-over-run triangle", "output"],
-  ["equation", "showEquation", "Equation y = mx + b", "area"],
+  ["equation", "showEquation", "Equation y = mx + b", "output"],
   ["fine", "fine", "Fine grid (0.01 instead of 0.5)", null],
 ];
 
@@ -34,7 +34,7 @@ export function Controls({ state, update, isEnabled }: ConceptViewProps<SlopeSta
         </div>
       )}
       {isMb && isEnabled("b") && (
-        <div className="border-l-4 pl-2" style={{ borderColor: cssVar("area") }}>
+        <div className="border-l-4 pl-2" style={{ borderColor: cssVar("output") }}>
           <Slider label="b (y-intercept)" value={state.b} min={MB_RANGE[0]} max={MB_RANGE[1]} step={MB_STEP} onChange={(b) => update({ b })} testId="b-slider" />
         </div>
       )}

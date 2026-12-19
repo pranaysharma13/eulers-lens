@@ -46,7 +46,6 @@ export function Controls({
                 aria-pressed={sameMatrix(state, p.m)}
                 onClick={() => update({ ...p.m, progress: 1 })}
                 data-testid={`preset-${p.id}`}
-                className={sameMatrix(state, p.m) ? "border-accent! text-accent" : undefined}
               >
                 {p.label}
               </Button>

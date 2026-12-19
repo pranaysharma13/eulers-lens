@@ -55,8 +55,8 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<SlopeState
         <>
           <Line.PointSlope point={[0, state.b]} slope={state.m} color={cssVar("curve")} weight={3} />
           {state.showTriangle && <Triangle a={[0, state.b]} run={1} rise={state.m} runText="run = 1" riseText={`rise = ${n(state.m)}`} slopeText={null} />}
-          <Point x={0} y={state.b} color={cssVar("area")} />
-          <Label at={[0, state.b]} text={`(0, b) = ${addr([0, state.b])}`} color="area" attach={state.m >= 0 ? "se" : "ne"} dist={14} />
+          <Point x={0} y={state.b} color={cssVar("output")} />
+          <Label at={[0, state.b]} text={`(0, b) = ${addr([0, state.b])}`} color="output" attach={state.m >= 0 ? "se" : "ne"} dist={14} />
         </>
       ) : (
         <>
@@ -79,8 +79,8 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<SlopeState
           )}
           {state.showEquation && tp.kind === "line" && (
             <>
-              <Point x={0} y={tp.b.value} color={cssVar("area")} />
-              <Label at={[0, tp.b.value]} text="(0, b)" color="area" attach={tp.m.value >= 0 ? "se" : "ne"} dist={12} />
+              <Point x={0} y={tp.b.value} color={cssVar("output")} />
+              <Label at={[0, tp.b.value]} text="(0, b)" color="output" attach="e" dist={26} />
             </>
           )}
           {tp.kind === "same" && <Label at={state.p1} text="P₁ = P₂: no line" color="point" attach="se" dist={16} />}

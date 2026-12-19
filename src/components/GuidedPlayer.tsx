@@ -31,7 +31,7 @@ export function GuidedPlayer<S>({ steps, index, state, onGo, onTrySandbox }: Gui
   return (
     <section aria-label="Guided walkthrough" className="rounded-lg border border-border bg-surface p-4">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-medium uppercase tracking-wide text-muted" data-testid="step-counter">
+        <p className="el-label" data-testid="step-counter">
           Step {index + 1} of {steps.length}
         </p>
         <ol className="flex gap-1.5" aria-label="Steps">
@@ -51,7 +51,7 @@ export function GuidedPlayer<S>({ steps, index, state, onGo, onTrySandbox }: Gui
         </ol>
       </div>
       <div aria-live="polite">
-        <h2 className="mt-2 text-lg font-semibold" data-testid="step-title">
+        <h2 className="mt-2 font-serif text-2xl leading-tight" data-testid="step-title">
           {step.title}
         </h2>
       </div>
@@ -60,8 +60,8 @@ export function GuidedPlayer<S>({ steps, index, state, onGo, onTrySandbox }: Gui
         <span aria-hidden="true">→ </span>
         {step.instruction}
       </p>
-      <div className="el-notice mt-3 rounded-md border-l-4 px-3 py-2 text-sm">
-        <p className="text-xs font-semibold uppercase tracking-wide">What to notice</p>
+      <div className="el-notice mt-3 rounded-lg px-3 py-2.5 text-sm">
+        <p className="el-label text-fg!">What to notice</p>
         <div className="mt-1">{render(step.notice, state)}</div>
       </div>
       <div className="mt-4 flex items-center justify-between gap-2">
