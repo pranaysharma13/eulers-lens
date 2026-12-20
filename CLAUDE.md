@@ -26,6 +26,7 @@ Display name: **Euler's Lens** (with apostrophe). Package/folder/repo name: `eul
 - **mafs**: interactive 2D math (coordinate planes, plots, draggable points, vectors)
 - **katex**: formula rendering (we render formulas ourselves; do NOT use Mafs's `<LaTeX>` component)
 - **three**, **@react-three/fiber**, **@react-three/drei**: 3D visuals (not needed until later phases)
+- **lenis**: smooth wheel/trackpad scrolling, started by `SmoothScroll.tsx` on mouse/trackpad screens only and never under reduced motion. Any code that scrolls the page itself must use `scrollPageTo()` from `src/lib/scroll.ts`, not `window.scrollTo`/`scrollIntoView`, so it doesn't fight a glide.
 
 Read the relevant guide in `node_modules/next/dist/docs/` before using Next.js APIs. This Next.js version may differ from your training data (see AGENTS.md).
 
