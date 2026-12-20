@@ -5,6 +5,7 @@ import type { ConceptDefinition, StateUpdate, StepKeyframe } from "@/lib/concept
 import { foldKeyframes, useTween } from "@/lib/hooks/useTween";
 import { usePrefersReducedMotion } from "@/lib/hooks/usePrefersReducedMotion";
 import { SHOW_IN_EXPLORE_EVENT, type ShowInExploreDetail } from "@/lib/concepts/events";
+import { scrollPageTo } from "@/lib/scroll";
 import { Explore } from "./story/Explore";
 import { Story } from "./story/Story";
 
@@ -95,7 +96,7 @@ export function ConceptPlayground<S, C extends string, K extends keyof S>({
     const h = exploreHeading.current;
     if (!h) return;
     h.focus({ preventScroll: true });
-    h.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+    scrollPageTo(h, { instant: reduced });
   };
 
   // "Show in Explore" buttons in the server-rendered Theory section send a state for this concept.

@@ -125,6 +125,12 @@ html {
     --el-header-h: calc(4rem + 1px);
   }
 }
+/* While smooth scrolling runs, Lenis's CSS sets html and body to height: auto, so body's min-h-full
+   no longer reaches the bottom of the window. Keep the footer at the bottom of short pages (404).
+   Lenis runs only on mouse/trackpad screens, where 100vh is the window height. */
+html.lenis body {
+  min-height: 100vh;
+}
 
 /* The story stage: the pinned visual's height cap (MafsFrame reads it). Desktop: the screen minus the
    header and the step bar. Phones: about 40% of the screen, so the beats have room below it.

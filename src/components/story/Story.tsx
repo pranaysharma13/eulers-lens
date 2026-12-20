@@ -4,6 +4,7 @@ import { useEffect, useEffectEvent, useId, useRef, type ReactNode } from "react"
 import type { ConceptDefinition, StateUpdate, StepContent, StepKeyframe } from "@/lib/concepts/types";
 import { DESKTOP_QUERY, useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { Button } from "@/components/controls/Button";
+import { scrollPageTo } from "@/lib/scroll";
 
 /** Arrow keys inside these keep their own meaning (sliders, text fields, Mafs points). */
 const IGNORE_KEYS_FROM =
@@ -80,17 +81,20 @@ export function Story<S, C extends string, K extends keyof S>({
       // Phone stepper: keep the stage in view; the new beat appears right under it.
       const stage = stageRef.current;
       if (stage && stage.getBoundingClientRect().top < 0) {
-        stage.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+        scrollPageTo(stage, { instant: reduced });
       }
       return;
     }
-    const headerBottom = document.querySelector("body > header")?.getBoundingClientRect().bottom ?? 52;
-    const stageBottom = !isDesktop && stageRef.current ? stageRef.current.getBoundingClientRect().bottom : headerBottom;
     // Put the beat's top a little above the activation line (and below the pinned stage on phones),
-    // so the beat crosses the line and is fully readable.
-    const topInView = Math.max(stageBottom + 12, lineY() - 120);
-    const top = window.scrollY + el.getBoundingClientRect().top - topInView;
-    window.scrollTo({ top: Math.max(0, top), behavior: reduced ? "auto" : "smooth" });
+    // so the beat crosses the line and is fully readable. A function, so a smooth glide can re-measure
+    // when it ends, in case the page's layout moved while it ran.
+    const top = () => {
+      const headerBottom = document.querySelector("body > header")?.getBoundingClientRect().bottom ?? 52;
+      const stageBottom = !isDesktop && stageRef.current ? stageRef.current.getBoundingClientRect().bottom : headerBottom;
+      const topInView = Math.max(stageBottom + 12, lineY() - 120);
+      return Math.max(0, window.scrollY + el.getBoundingClientRect().top - topInView);
+    };
+    scrollPageTo(top, { instant: reduced });
   };
 
   /** Back/Next, ← → and focusing a beat: run the beat now, then scroll it into place. */

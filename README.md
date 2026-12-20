@@ -64,6 +64,7 @@ Versions are the ones in `package.json`.
 - [Tailwind CSS](https://tailwindcss.com) 4.3.3
 - [Mafs](https://mafs.dev) 0.21.0 for interactive 2D math (planes, plots, draggable points, vectors)
 - [KaTeX](https://katex.org) 0.19.1 for formulas
+- [Lenis](https://github.com/darkroomengineering/lenis) 1.3.32 for smooth mouse-wheel and trackpad scrolling (laptops only; off under reduced motion)
 - [three](https://threejs.org) 0.187, [@react-three/fiber](https://r3f.docs.pmnd.rs) 9.8 and [@react-three/drei](https://drei.docs.pmnd.rs) 10.7 for 3D (installed for later phases; not used yet)
 - ESLint 10 with `eslint-config-next`
 

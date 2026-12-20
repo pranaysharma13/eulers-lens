@@ -3,10 +3,12 @@ import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 // Library CSS first, so the overrides in globals.css win on source order.
 import "katex/dist/katex.min.css";
 import "mafs/core.css";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 import "./motion.css";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -41,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <main className="flex flex-1 flex-col">{children}</main>
         <SiteFooter />
+        <SmoothScroll />
       </body>
     </html>
   );

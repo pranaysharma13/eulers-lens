@@ -5,6 +5,7 @@ import { fmt, rel } from "@/lib/format";
 import { DESKTOP_QUERY, useMediaQuery } from "@/lib/hooks/useMediaQuery";
 import { usePrefersReducedMotion } from "@/lib/hooks/usePrefersReducedMotion";
 import { cssVar } from "@/lib/palette";
+import { scrollPageTo } from "@/lib/scroll";
 import {
   K_MAX,
   VIEWS,
@@ -348,7 +349,7 @@ export function HelixHero({ children, formula }: { children: ReactNode; formula:
       const top = parseFloat(getComputedStyle(stick).top) || 0;
       const total = sec.offsetHeight - stick.offsetHeight;
       const y = sec.getBoundingClientRect().top + window.scrollY - top + progressForView(i) * total;
-      window.scrollTo({ top: y, behavior: "smooth" });
+      scrollPageTo(y);
       setView(i);
     } else {
       turnTo(i);
