@@ -4,6 +4,7 @@
  * no Theory section.
  */
 import "server-only";
+import { theory as binomial } from "@/concepts/binomial/theory";
 import { theory as conditionalProbability } from "@/concepts/conditional-probability/theory";
 import { theory as continuity } from "@/concepts/continuity/theory";
 import { theory as coordinatePlane } from "@/concepts/coordinate-plane/theory";
@@ -20,6 +21,7 @@ import { theory as limits } from "@/concepts/limits/theory";
 import { theory as matrixMultiplication } from "@/concepts/matrix-multiplication/theory";
 import { theory as matrixTransformation } from "@/concepts/matrix-transformation/theory";
 import { theory as meanMedian } from "@/concepts/mean-median/theory";
+import { theory as normalDistribution } from "@/concepts/normal-distribution/theory";
 import { theory as probability } from "@/concepts/probability/theory";
 import { theory as pythagoreanTheorem } from "@/concepts/pythagorean-theorem/theory";
 import { theory as quadratics } from "@/concepts/quadratics/theory";
@@ -66,4 +68,8 @@ export const THEORIES: Partial<Record<RegisteredSlug, ConceptTheory<unknown>>> =
   counting,
   "conditional-probability": conditionalProbability,
   "expected-value": expectedValue,
+
+  // Phase 4c
+  binomial,
+  "normal-distribution": normalDistribution,
 };

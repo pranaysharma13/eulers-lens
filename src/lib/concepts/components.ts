@@ -38,4 +38,6 @@ export const CONCEPT_COMPONENTS: Record<RegisteredSlug, ComponentType> = {
   counting: dynamic(() => import("@/concepts/counting")),
   "conditional-probability": dynamic(() => import("@/concepts/conditional-probability")),
   "expected-value": dynamic(() => import("@/concepts/expected-value")),
+  binomial: dynamic(() => import("@/concepts/binomial")),
+  "normal-distribution": dynamic(() => import("@/concepts/normal-distribution")),
 };

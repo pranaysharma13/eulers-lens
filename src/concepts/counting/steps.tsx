@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Formula } from "@/components/Formula";
 import { Predict } from "@/components/story/Predict";
 import type { GuidedStep } from "@/lib/concepts/types";
@@ -177,7 +178,11 @@ export const steps: readonly Step[] = [
       <p>
         There are 56 pizzas with exactly 3 toppings, and also 56 with exactly 5. In the triangle you can see it at a glance: every row reads
         the same from both ends. The dashed box is the mirror image of the one you selected. The most variety is in the middle, with 70
-        pizzas that have 4 toppings. The page about coin flips uses this same triangle to say how likely 5 heads in 10 flips are.
+        pizzas that have 4 toppings.{" "}
+        <Link href="/concepts/binomial" className="underline underline-offset-4">
+          The page about coin flips
+        </Link>{" "}
+        uses this same triangle to say how likely 5 heads in 10 flips are.
       </p>
     ),
     instruction: "Walk along the bottom row and watch the dashed mirror image.",

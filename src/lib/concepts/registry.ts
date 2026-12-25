@@ -4,6 +4,7 @@
  * one lazily loaded chunk per concept), and the
  * compiler checks that the two lists match.
  */
+import { meta as binomial } from "@/concepts/binomial/meta";
 import { meta as conditionalProbability } from "@/concepts/conditional-probability/meta";
 import { meta as continuity } from "@/concepts/continuity/meta";
 import { meta as coordinatePlane } from "@/concepts/coordinate-plane/meta";
@@ -20,6 +21,7 @@ import { meta as limits } from "@/concepts/limits/meta";
 import { meta as matrixMultiplication } from "@/concepts/matrix-multiplication/meta";
 import { meta as matrixTransformation } from "@/concepts/matrix-transformation/meta";
 import { meta as meanMedian } from "@/concepts/mean-median/meta";
+import { meta as normalDistribution } from "@/concepts/normal-distribution/meta";
 import { meta as probability } from "@/concepts/probability/meta";
 import { meta as pythagoreanTheorem } from "@/concepts/pythagorean-theorem/meta";
 import { meta as quadratics } from "@/concepts/quadratics/meta";
@@ -57,6 +59,8 @@ export const CONCEPT_METAS = [
   counting,
   conditionalProbability,
   expectedValue,
+  binomial,
+  normalDistribution,
 ] as const;
 
 export type RegisteredSlug = (typeof CONCEPT_METAS)[number]["slug"];
