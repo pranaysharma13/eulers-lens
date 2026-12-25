@@ -2,6 +2,7 @@
 
 import { ConceptPlayground } from "@/components/ConceptPlayground";
 import type { ConceptDefinition } from "@/lib/concepts/types";
+import { challenges } from "./challenges";
 import { Controls } from "./Controls";
 import { interpolate, normalize, type SlopeControl, type SlopeState } from "./math";
 import { meta } from "./meta";
@@ -19,6 +20,7 @@ const initialState: SlopeState = {
   fine: false,
   showTriangle: true,
   showEquation: true,
+  other: null,
 };
 
 export const slope: ConceptDefinition<SlopeState, SlopeControl> = {
@@ -31,6 +33,7 @@ export const slope: ConceptDefinition<SlopeState, SlopeControl> = {
   Readouts,
   steps,
   Sandbox,
+  challenges,
 };
 
 /** Client entry: wraps the typed definition, so the registry never needs `any`. */

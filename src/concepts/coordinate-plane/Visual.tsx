@@ -2,6 +2,7 @@
 
 import { Circle, Coordinates, Line, MovablePoint, Point, Polygon, Text } from "mafs";
 import { MafsFrame } from "@/components/MafsFrame";
+import { PlaneLabels, type Attach, type PlaneLabel } from "@/components/PlaneLabels";
 import type { ConceptViewProps } from "@/lib/concepts/types";
 import { fmt } from "@/lib/format";
 import { cssVar } from "@/lib/palette";
@@ -30,6 +31,11 @@ const QUADRANTS: readonly { name: string; signs: string; at: Vec; region: Vec[] 
   { name: "IV", signs: "(+, −)", at: [3.5, -5.4], region: [[0, 0], [VIEW, 0], [VIEW, -VIEW], [0, -VIEW]] },
 ];
 
+const PLANE = { x: [-VIEW, VIEW] as [number, number], y: [-VIEW, VIEW] as [number, number] };
+
+/** The side of a point that faces away from both axes. */
+const outward = ([x, y]: Vec): Attach => `${y >= 0 ? "n" : "s"}${x >= 0 ? "e" : "w"}`;
+
 export function Visual({ state, update, isEnabled }: ConceptViewProps<CoordState, CoordControl>) {
   const { p, q } = state;
   const [x, y] = p;
@@ -39,9 +45,31 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<CoordState
   const mText = midpointText(p, q);
   const onTarget = state.showTarget && samePoint(p, state.target);
 
+  // The mirror images, leaving out any that land on P or on each other (P on an axis).
+  const mirrors = (state.showReflections ? [reflectX(p), reflectY(p), reflectO(p)] : []).filter(
+    (r, i, all) => !samePoint(r, p) && all.findIndex((o) => samePoint(o, r)) === i,
+  );
+
+  // Most important first: each label takes the free side nearest to the one it asks for.
+  const labels: PlaneLabel[] = [
+    { at: p, text: `${onTarget ? "✓ " : ""}P ${addr(p)}`, color: "point", attach: outward(p), size: 15, gap: 12 },
+    ...(state.showQ ? [{ at: q, text: `Q ${addr(q)}`, color: "vector", attach: outward(q), size: 15, gap: 12 } as PlaneLabel] : []),
+    ...(state.showQ && state.showMidpoint ? [{ at: m, text: mText ? `M (${mText[0]}, ${mText[1]})` : "M", color: "area", attach: "s", size: 15, gap: 10 } as PlaneLabel] : []),
+    ...mirrors.map((r): PlaneLabel => ({ at: r, text: addr(r), color: "slope", attach: outward(r), size: 13 })),
+    ...(state.showTarget && !onTarget ? [{ at: state.target, text: "target", color: "slope", attach: "s", gap: 16 } as PlaneLabel] : []),
+    ...(state.showGuides && x !== 0 ? [{ at: [x / 2, 0], text: `x = ${n(x)}`, color: "input", attach: y >= 0 ? "s" : "n", gap: y >= 0 ? 20 : 8 } as PlaneLabel] : []),
+    ...(state.showGuides && y !== 0 ? [{ at: [x, y / 2], text: `y = ${n(y)}`, color: "output", attach: x >= 0 ? "e" : "w" } as PlaneLabel] : []),
+  ];
+  const points: Vec[] = [p, ...mirrors, ...(state.showQ ? [q] : []), ...(state.showQ && state.showMidpoint ? [m] : [])];
+  const segments: [Vec, Vec][] = [
+    ...(state.showGuides ? [[[x, 0], p] as [Vec, Vec], [[0, y], p] as [Vec, Vec]] : []),
+    ...(state.showQ && state.showMidpoint ? [[p, q] as [Vec, Vec]] : []),
+    ...mirrors.map((r): [Vec, Vec] => [p, r]),
+  ];
+
   return (
     <MafsFrame
-      viewBox={{ x: [-VIEW, VIEW], y: [-VIEW, VIEW] }}
+      viewBox={PLANE}
       ratio={1}
       maxHeight={560}
       preserveAspectRatio="contain"
@@ -65,31 +93,14 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<CoordState
         </>
       )}
 
-      {state.showTarget && (
-        <>
-          <Circle center={state.target} radius={0.35} color={cssVar("slope")} fillOpacity={0} strokeStyle="dashed" weight={2.5} />
-          <Text x={state.target[0]} y={state.target[1]} attach="sw" attachDistance={18} color={cssVar("slope")} size={14} svgTextProps={{ pointerEvents: "none" }}>
-            target
-          </Text>
-        </>
-      )}
+      {state.showTarget && <Circle center={state.target} radius={0.35} color={cssVar("slope")} fillOpacity={0} strokeStyle="dashed" weight={2.5} />}
 
-      {state.showReflections &&
-        [
-          { r: reflectX(p), attach: "e" as const },
-          { r: reflectY(p), attach: "w" as const },
-          { r: reflectO(p), attach: "s" as const },
-        ].map(({ r, attach }, i) =>
-          samePoint(r, p) ? null : (
-            <g key={i}>
-              <Line.Segment point1={p} point2={r} color={cssVar("slope")} style="dashed" weight={1.5} opacity={0.6} />
-              <Point x={r[0]} y={r[1]} color={cssVar("slope")} />
-              <Text x={r[0]} y={r[1]} attach={attach} attachDistance={14} color={cssVar("slope")} size={13} svgTextProps={{ pointerEvents: "none" }}>
-                {addr(r)}
-              </Text>
-            </g>
-          ),
-        )}
+      {mirrors.map((r) => (
+        <g key={addr(r)}>
+          <Line.Segment point1={p} point2={r} color={cssVar("slope")} style="dashed" weight={1.5} opacity={0.6} />
+          <Point x={r[0]} y={r[1]} color={cssVar("slope")} />
+        </g>
+      ))}
 
       {state.showGuides && (
         <>
@@ -97,16 +108,6 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<CoordState
           {x !== 0 && <Line.Segment point1={[0, 0]} point2={[x, 0]} color={cssVar("input")} weight={4} />}
           {y !== 0 && <Line.Segment point1={[x, 0]} point2={p} color={cssVar("output")} weight={4} />}
           {x !== 0 && y !== 0 && <Line.Segment point1={[0, y]} point2={p} color={cssVar("output")} style="dashed" weight={1.5} opacity={0.7} />}
-          {x !== 0 && (
-            <Text x={x / 2} y={0} attach={y >= 0 ? "s" : "n"} attachDistance={22} color={cssVar("input")} size={14} svgTextProps={{ pointerEvents: "none" }}>
-              {`x = ${n(x)}`}
-            </Text>
-          )}
-          {y !== 0 && (
-            <Text x={x} y={y / 2} attach={x >= 0 ? "e" : "w"} attachDistance={8} color={cssVar("output")} size={14} svgTextProps={{ pointerEvents: "none" }}>
-              {`y = ${n(y)}`}
-            </Text>
-          )}
         </>
       )}
 
@@ -114,25 +115,14 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<CoordState
         <>
           {state.showMidpoint && <Line.Segment point1={p} point2={q} color={cssVar("curve")} weight={2} />}
           {!isEnabled("dragQ") && <Point x={q[0]} y={q[1]} color={cssVar("vector")} />}
-          <Text x={q[0]} y={q[1]} attach={q[0] >= 0 ? "ne" : "nw"} attachDistance={16} color={cssVar("vector")} size={15} svgTextProps={{ pointerEvents: "none" }}>
-            {`Q ${addr(q)}`}
-          </Text>
         </>
       )}
 
-      {state.showQ && state.showMidpoint && (
-        <>
-          <Point x={m[0]} y={m[1]} color={cssVar("area")} />
-          <Text x={m[0]} y={m[1]} attach="se" attachDistance={14} color={cssVar("area")} size={15} svgTextProps={{ pointerEvents: "none" }}>
-            {mText ? `M (${mText[0]}, ${mText[1]})` : "M"}
-          </Text>
-        </>
-      )}
+      {state.showQ && state.showMidpoint && <Point x={m[0]} y={m[1]} color={cssVar("area")} />}
 
       {!isEnabled("dragP") && <Point x={x} y={y} color={cssVar("point")} />}
-      <Text x={x} y={y} attach={`${y >= 0 ? "n" : "s"}${x >= 0 ? "e" : "w"}`} attachDistance={16} color={cssVar("point")} size={15} svgTextProps={{ pointerEvents: "none" }}>
-        {`${onTarget ? "✓ " : ""}P ${addr(p)}`}
-      </Text>
+
+      <PlaneLabels items={labels} view={PLANE} ticks={{ x: 1, y: 1 }} points={points} segments={segments} />
 
       {/* Draggable points come last, so nothing is drawn on top of them. */}
       {state.showQ && isEnabled("dragQ") && <MovablePoint point={q} color={cssVar("vector")} constrain={snap} onMove={(v) => update({ q: v })} />}

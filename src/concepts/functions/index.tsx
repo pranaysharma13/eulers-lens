@@ -2,6 +2,7 @@
 
 import { ConceptPlayground } from "@/components/ConceptPlayground";
 import type { ConceptDefinition } from "@/lib/concepts/types";
+import { challenges } from "./challenges";
 import { Controls } from "./Controls";
 import { interpolate, normalize, type FnControl, type FnState } from "./math";
 import { meta } from "./meta";
@@ -30,6 +31,7 @@ export const functionsConcept: ConceptDefinition<FnState, FnControl> = {
   Readouts,
   steps,
   Sandbox,
+  challenges,
 };
 
 /** Client entry: wraps the typed definition, so the registry never needs `any`. */

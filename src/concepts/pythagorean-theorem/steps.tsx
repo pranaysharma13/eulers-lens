@@ -35,7 +35,7 @@ export const steps: readonly Step[] = [
         small unit squares in each one.
       </p>
     ),
-    instruction: "Count the unit squares in the blue, orange and violet squares.",
+    instruction: "Count the unit squares in the squares a², b² and c².",
     notice: <span data-testid="notice-live">9 + 16 = 25: the two smaller squares together hold exactly as many unit squares as the big one, and 25 = 5², so c = 5.</span>,
     enter: [{ to: base({}) }],
     controls: [],

@@ -1,3 +1,4 @@
+import { Predict } from "@/components/story/Predict";
 import type { GuidedStep } from "@/lib/concepts/types";
 import { fmt } from "@/lib/format";
 import { outputOf, type FnControl, type FnState } from "./math";
@@ -31,11 +32,12 @@ export const steps: readonly Step[] = [
     title: "A function is a machine",
     body: (
       <p>
-        Think of f(x) = 2x + 1 as a machine: put a number x in, and the rule doubles it and adds 1. What comes out is the output
-        f(x), read &ldquo;f of x&rdquo;.
+        Picture a machine with one slot in and one slot out. This one follows the rule &ldquo;double it, then add 1&rdquo;. Put in
+        3 and it hands you 2·3 + 1 = 7. A machine like this is called a <em>function</em>. The number you put in is the{" "}
+        <em>input</em> x, and what comes out is the <em>output</em> f(x), read &ldquo;f of x&rdquo;. So f(3) = 7.
       </p>
     ),
-    instruction: "Look at the input 3, then move the x slider or drag x on the axis.",
+    instruction: "Move the x slider, or drag x along the axis, and predict the output.",
     notice: (s) => {
       const o = outputOf(s.fn, s.x);
       return (
@@ -50,11 +52,17 @@ export const steps: readonly Step[] = [
   {
     id: "same-input",
     title: "Same input, same output",
-    body: <p>A function never changes its mind. Whenever you put in the same input, you get the same output.</p>,
-    instruction: "Watch the input leave 3 and come back to 3.",
+    body: (
+      <p>
+        Put in 3 today, and 7 comes out. Put in 3 next week. Could it be 8 this time? Not if the machine is a function. A
+        function never changes its mind: each input it accepts has <em>exactly one</em> output, always the same one. That
+        promise is the whole definition. The rule can be simple or strange, but it can never give two answers to one question.
+      </p>
+    ),
+    instruction: "Watch x leave 3 and come back. Then try to catch the machine out.",
     notice: (s) => (
       <span data-testid="notice-live">
-        The same input always gives the same output: f(3) is 7 every time. Now {fAt(s)}.
+        f(3) is 7 every time. Now {fAt(s)}.
       </span>
     ),
     enter: [
@@ -66,17 +74,18 @@ export const steps: readonly Step[] = [
   },
   {
     id: "graph",
-    title: "The graph is every pair (x, f(x))",
+    title: "The graph is every pair at once",
     body: (
       <p>
-        Mark each input x with its output f(x) as the point (x, f(x)). Do it for every input, and the points form the graph of the
-        function. For 2x + 1 they line up on a straight line.
+        One input at a time is slow. Can you see everything the machine does in one look? Turn each input and its output into
+        an address, (x, f(x)): go across to the input, then up to the output. The pair 3 and 7 becomes the point (3, 7). Do
+        that for every input and the points join into the <em>graph</em>. For 2x + 1 they all fall on one straight line.
       </p>
     ),
-    instruction: "Watch x move across and leave a dot at each pair. Then move x yourself.",
+    instruction: "Watch x cross and leave a dot at each pair. Then move x yourself.",
     notice: (s) => (
       <span data-testid="notice-live">
-        Each dot is one input paired with its output. Now (x, f(x)) = ({n(s.x)}, {outputOf(s.fn, s.x).kind === "none" ? "" : n(2 * s.x + 1)}).
+        Each dot is one input with its output. Now (x, f(x)) = ({n(s.x)}, {outputOf(s.fn, s.x).kind === "none" ? "" : n(2 * s.x + 1)}).
       </span>
     ),
     enter: [
@@ -87,13 +96,38 @@ export const steps: readonly Step[] = [
     controls: ["x"],
   },
   {
+    id: "predict",
+    title: "Guess first: what went in?",
+    body: (
+      <>
+        <p>
+          Here is the squaring machine from the question, f(x) = x². Put in 3 and it hands you 9. Now you look away, someone
+          else feeds it a number, and when you look back the output says 4. What did they put in?
+        </p>
+        <Predict options={["It must be 2", "It must be −2", "You can’t tell"]} testId="predict-input" />
+      </>
+    ),
+    instruction: "Pick an answer, then go on to see which inputs give 4.",
+    notice: "This time you know the output and want the input. The machine is being asked to run backwards.",
+    enter: [{ to: base({ fn: "square", x: 3 }) }],
+    controls: [],
+  },
+  {
     id: "square",
-    title: "f(x) = x²: two inputs can share an output",
-    body: <p>Squaring loses the sign: (−2)² = 4 and 2² = 4. That is allowed. A function only needs one output for each input.</p>,
-    instruction: "Watch x go from −2 to 2. Then try other pairs like −1.5 and 1.5.",
+    title: "Two inputs, one output",
+    body: (
+      <p>
+        You can&rsquo;t tell. (−2)² = 4 and 2² = 4, so either number could have gone in. Squaring throws the sign away, and
+        looking at the 4 won&rsquo;t bring it back. Has the machine broken its promise? No. The promise is one output for each
+        input, and −2 and 2 each have exactly one. Two inputs are allowed to share. On the graph, both points sit at the same
+        height.
+      </p>
+    ),
+    instruction: "Watch x go from −2 to 2. Then find another pair that shares an output.",
     notice: (s) => (
       <span data-testid="notice-live">
-        f(−2) = f(2) = 4, and two inputs sharing an output is allowed. Now {fAt(s)}.
+        f(−2) = f(2) = 4. Now {fAt(s)}
+        {s.x !== 0 ? `, and f(${n(-s.x)}) is the same.` : ", and no other input gives 0."}
       </span>
     ),
     enter: [
@@ -104,17 +138,19 @@ export const steps: readonly Step[] = [
   },
   {
     id: "domain",
-    title: "Domains: some inputs have no output",
+    title: "Some inputs are refused",
     body: (
       <p>
-        The domain is the set of inputs a function accepts. √x needs x ≥ 0, because no real number squared is negative. 1/x needs
-        x ≠ 0, because you can&rsquo;t divide by zero.
+        √x asks &ldquo;which number, 0 or more, squares to x?&rdquo; For x = −1 there is no answer, because no real number
+        squared is negative. So the machine refuses −1. The inputs a function accepts are its <em>domain</em>. For √x that is
+        every x ≥ 0. For 1/x it is every x except 0, because you can&rsquo;t divide by 0. Refusing an input doesn&rsquo;t break
+        the promise. Giving two answers would.
       </p>
     ),
     instruction: "Watch x go below 0 for √x. Then pick 1/x and move x onto 0.",
     notice: (s) => (
       <span data-testid="notice-live">
-        Some inputs have no output: x &lt; 0 for √x, and x = 0 for 1/x. Now {fAt(s)}.
+        √x has no output for x &lt; 0, and 1/x has none at x = 0. Now {fAt(s)}.
       </span>
     ),
     enter: [
@@ -125,31 +161,56 @@ export const steps: readonly Step[] = [
   },
   {
     id: "circle",
-    title: "Not every curve is a function",
+    title: "A curve that isn’t a function",
     body: (
       <p>
-        The circle x² + y² = 4 pairs x = 1 with two values, y = √3 and y = −√3. A function can&rsquo;t do that. If any vertical
-        line meets a graph more than once, the graph is not a function: that is the vertical line test.
+        Is every curve the graph of some function? Try the circle x² + y² = 4. At x = 1 it passes through two heights,
+        y = √3 and y = −√3. One input, two outputs: the promise is broken. You can see it without any algebra. If some
+        vertical line meets a curve more than once, the curve is not the graph of a function of x. That is the{" "}
+        <em>vertical line test</em>.
       </p>
     ),
-    instruction: "Move the vertical line across the circle.",
+    instruction: "Slide the vertical line across the circle and count the crossings.",
     notice: (s) => {
       const o = outputOf(s.fn, s.x);
       const now =
-        s.x === 1
+        s.fn !== "circle" || s.x === 1
           ? ""
           : o.kind === "two"
-          ? `At x = ${n(s.x)} it gives two outputs, y = ${o.text}.`
-          : o.kind === "one"
-            ? `At x = ${n(s.x)} it touches the circle once, at y = 0.`
-            : `At x = ${n(s.x)} it misses the circle.`;
+            ? `At x = ${n(s.x)} it gives two outputs, y = ${o.text}.`
+            : o.kind === "one"
+              ? `At x = ${n(s.x)} it touches the circle once, at y = 0.`
+              : `At x = ${n(s.x)} it misses the circle.`;
       return (
         <span data-testid="notice-live">
-          At x = 1 the vertical line gives two outputs, y = ±√3 ≈ ±1.732, so the circle is not a function. {now}
+          At x = 1 the line crosses twice, at y = ±√3 ≈ ±1.732. {now}
         </span>
       );
     },
     enter: [{ to: base({ fn: "circle", x: 1, traceLo: 1, traceHi: 1, showGraph: true, showVLine: true }) }],
     controls: ["x"],
+  },
+  {
+    id: "answer",
+    title: "Back to the question",
+    body: (
+      <p>
+        Can you say what went in? No: it was 2 or −2. &ldquo;One input, one output&rdquo; is a promise about going forwards,
+        and nothing guarantees the way back. But suppose you also know the input wasn&rsquo;t negative. Then −2 is ruled out,
+        and the way back is a function too: the square root. It takes 4 and returns 2. So √ is squaring run
+        backwards, for inputs of 0 or more.
+      </p>
+    ),
+    instruction: "Watch 2 go into x², then 4 go into √x. Then try √x with 1, 2.25 and 0.25.",
+    notice: (s) => (
+      <span data-testid="notice-live">
+        2² = 4 and √4 = 2: the second machine undoes the first. Now {fAt(s)}.
+      </span>
+    ),
+    enter: [
+      { to: base({ fn: "square", x: 2, traceLo: 2, traceHi: 2, showGraph: true }), holdMs: 1800 },
+      { to: { fn: "sqrt", x: 4, traceLo: 4, traceHi: 4 }, durationMs: 0 },
+    ],
+    controls: ["x", "fn"],
   },
 ];

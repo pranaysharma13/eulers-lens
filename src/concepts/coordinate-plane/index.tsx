@@ -2,6 +2,7 @@
 
 import { ConceptPlayground } from "@/components/ConceptPlayground";
 import type { ConceptDefinition } from "@/lib/concepts/types";
+import { challenges } from "./challenges";
 import { Controls } from "./Controls";
 import { interpolate, normalize, type CoordControl, type CoordState } from "./math";
 import { meta } from "./meta";
@@ -33,6 +34,7 @@ export const coordinatePlane: ConceptDefinition<CoordState, CoordControl> = {
   Readouts,
   steps,
   Sandbox,
+  challenges,
 };
 
 /** Client entry: wraps the typed definition, so the registry never needs `any`. */

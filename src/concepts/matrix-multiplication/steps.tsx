@@ -64,7 +64,7 @@ export const steps: readonly Step[] = [
         columns of AB. In short: the columns of AB are A times the columns of B.
       </p>
     ),
-    instruction: "Replay the stages and follow the two colored arrows.",
+    instruction: "Replay the stages and follow the images of î and ĵ.",
     notice: (s) => (
       <div data-testid="notice-live">
         <p>A·(1, 0) = (0, 1) and A·(1, 1) = (−1, 1) are the columns of AB.</p>

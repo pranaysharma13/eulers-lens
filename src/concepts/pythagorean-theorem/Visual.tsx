@@ -1,7 +1,8 @@
 "use client";
 
-import { Coordinates, Line, MovablePoint, Plot, Point, Polygon, Text } from "mafs";
+import { Coordinates, Line, MovablePoint, Plot, Point, Polygon } from "mafs";
 import { MafsFrame } from "@/components/MafsFrame";
+import { Label } from "@/components/PlaneLabels";
 import type { ConceptViewProps } from "@/lib/concepts/types";
 import { fmt, rel } from "@/lib/format";
 import { cssVar, type PaletteName } from "@/lib/palette";
@@ -26,26 +27,6 @@ const eq = (x: number) => `${rel(x)} ${fmt(x).text}`;
 /** "c = 5", "c = √13 ≈ 3.606", "c ≈ 6.24". */
 const named = (name: string, text: string) => (text.startsWith("≈") ? `${name} ${text}` : `${name} = ${text}`);
 const evenLabels = (v: number) => (v % 2 === 0 ? (v < 0 ? `−${-v}` : String(v)) : "");
-
-type Attach = "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw";
-/**
- * Mafs's Text puts an "n" label below the point and an "s" label above it (y grows downward in SVG),
- * and both need about 16 px to clear the point. Labels here use compass directions as you would read
- * them ("n" = above), so they are flipped and given room.
- */
-function mafsAttach(attach: Attach | undefined, dist: number): { attach: Attach | undefined; dist: number } {
-  if (!attach) return { attach, dist };
-  const flipped = attach.replace("n", "S").replace("s", "n").replace("S", "s") as Attach;
-  return { attach: flipped, dist: /[ns]/.test(attach) ? Math.max(dist, 16) : dist };
-}
-
-function Label({ at, text, color, attach, dist = 10, size = 14 }: { at: Vec; text: string; color: PaletteName; attach?: Attach; dist?: number; size?: number }) {
-  return (
-    <Text x={at[0]} y={at[1]} attach={mafsAttach(attach, dist).attach} attachDistance={mafsAttach(attach, dist).dist} color={cssVar(color)} size={size} svgTextProps={{ pointerEvents: "none" }}>
-      {text}
-    </Text>
-  );
-}
 
 const center = (pts: Vec[]): Vec => [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
 const mid = (p: Vec, q: Vec): Vec => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];

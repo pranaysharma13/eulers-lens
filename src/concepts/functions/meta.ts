@@ -6,6 +6,7 @@ export const meta = {
   level: "foundations",
   order: 2,
   intuition: "A function is a rule that takes each input and gives back exactly one output.",
+  hook: "A machine squares whatever number you put in, and 4 comes out. Can you say for certain what went in?",
   summary:
     "Feed numbers into a function machine, watch the pairs (x, f(x)) build its graph, meet domains, and see why a circle fails the vertical line test.",
   prerequisites: ["coordinate-plane"],

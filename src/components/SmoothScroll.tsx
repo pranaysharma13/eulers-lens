@@ -45,7 +45,8 @@ export function SmoothScroll() {
     });
 
     // The browser's own jumps must not be pulled back by a glide that is still running: a same-page link
-    // ("On this page"), a scroll key, or a press on the page's scrollbar stops the glide first. (A general
+    // ("On this page") or a scroll key stops the glide first. So does any press: the page must not slide away
+    // under the pointer, or carry a story beat off screen just after the reader chose it. (A general
     // "foreign scroll event" check would also catch the browser's scroll anchoring, which nudges the page
     // when a beat's content changes, and cut every glide short.)
     const stopGlide = () => {
@@ -60,17 +61,14 @@ export function SmoothScroll() {
     const onKey = (e: KeyboardEvent) => {
       if (SCROLL_KEYS.has(e.key)) stopGlide();
     };
-    const onPointerDown = (e: PointerEvent) => {
-      if (e.target === document.documentElement && e.clientX >= document.documentElement.clientWidth) stopGlide();
-    };
     window.addEventListener("click", onClick, { capture: true });
     window.addEventListener("keydown", onKey, { capture: true });
-    window.addEventListener("pointerdown", onPointerDown, { capture: true });
+    window.addEventListener("pointerdown", stopGlide, { capture: true });
     return () => {
       cancelled = true;
       window.removeEventListener("click", onClick, { capture: true });
       window.removeEventListener("keydown", onKey, { capture: true });
-      window.removeEventListener("pointerdown", onPointerDown, { capture: true });
+      window.removeEventListener("pointerdown", stopGlide, { capture: true });
       setSmoothScroller(null);
       instance?.destroy();
     };
