@@ -5,10 +5,10 @@ An interactive web app that makes math concepts easier to understand by letting 
 Every concept is one scroll page:
 
 - **A one-line intuition** in plain English, before any formula.
-- **The question**: a concrete question the page answers (on pages converted to the new format so far: the derivative).
+- **The question**: a concrete question the page answers.
 - **The story**: short steps you scroll through beside a visual that stays in view and changes as you read. Each step has one idea, one instruction and a "What to notice" line, and at least one step asks you to predict before you see.
 - **Explore**: every control unlocked, with live numeric readouts, a Reset button and small challenges.
-- **Theory** (converted pages): the answer, a definition, why it works, worked examples, common pitfalls and check-yourself questions.
+- **Theory**: the answer, a definition, why it works, worked examples, common pitfalls and check-yourself questions.
 - **Color-linked formulas**: the same color means the same thing in the picture and in the formula.
 - **Links** to the concept's prerequisites and to what comes next.
 

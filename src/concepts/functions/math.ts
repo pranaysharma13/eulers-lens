@@ -17,6 +17,8 @@ export interface FnState {
   showTrace: boolean;
   showGraph: boolean;
   showVLine: boolean;
+  /** x² only: also marks −x, the other input with the same output. */
+  showTwin: boolean;
 }
 
 export type FnControl = "fn" | "x" | "trace" | "graph" | "vline";

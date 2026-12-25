@@ -2,6 +2,7 @@
 
 import { ConceptPlayground } from "@/components/ConceptPlayground";
 import type { ConceptDefinition } from "@/lib/concepts/types";
+import { challenges } from "./challenges";
 import { Controls } from "./Controls";
 import { interpolate, normalize, type DetControl, type DetState } from "./math";
 import { meta } from "./meta";
@@ -20,7 +21,7 @@ const initialState: DetState = {
   showUnitSquare: true,
   showOrientation: true,
   showBox: false,
-  snap: false,
+  snap: true,
 };
 
 export const determinant: ConceptDefinition<DetState, DetControl> = {
@@ -33,6 +34,7 @@ export const determinant: ConceptDefinition<DetState, DetControl> = {
   Readouts,
   steps,
   Sandbox,
+  challenges,
 };
 
 /** Client entry: wraps the typed definition, so the registry never needs `any`. */

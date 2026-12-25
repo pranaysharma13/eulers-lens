@@ -1,11 +1,12 @@
 "use client";
 
-import { Coordinates, MovablePoint, Polygon, Polyline, Text, Vector } from "mafs";
+import { Coordinates, MovablePoint, Polygon, Polyline, Vector } from "mafs";
 import { MafsFrame } from "@/components/MafsFrame";
+import { Label, PlaneLabels, tipAttach, type PlaneLabel } from "@/components/PlaneLabels";
 import { TransformedGrid } from "@/components/TransformedGrid";
 import type { ConceptViewProps } from "@/lib/concepts/types";
 import { fmt } from "@/lib/format";
-import { add } from "@/lib/math/linear2d";
+import { IDENTITY, add } from "@/lib/math/linear2d";
 import { cssVar, type PaletteName } from "@/lib/palette";
 import {
   BOX_MATRIX,
@@ -27,6 +28,11 @@ const PIECE_COLOR: Record<"colI" | "colJ" | "mixed", PaletteName> = { colI: "bas
 
 const centroid = (pts: Vec[]): Vec => [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
 
+/** Where a piece shows its area: its centroid, or for the thin left triangle a spot between the y-axis numbers 1 and 2. */
+const pieceLabelAt = (q: { id: string; points: Vec[] }): Vec => (q.id === "bd-left" ? [0.28, 1.5] : centroid(q.points));
+
+const VIEW: { x: [number, number]; y: [number, number] } = { x: [-5, 5], y: [-5, 5] };
+
 function BoxPicture() {
   const { a, b, c, d } = BOX_MATRIX;
   const { pieces } = boxPieces(BOX_MATRIX);
@@ -45,13 +51,10 @@ function BoxPicture() {
         strokeStyle="dashed"
       />
       {pieces.map((p) => {
-        const [x, y] = centroid(p.points);
         return (
           <g key={p.id}>
             <Polygon points={p.points} color={cssVar(PIECE_COLOR[p.kind])} fillOpacity={0.25} weight={1.5} />
-            <Text x={x} y={y} color={cssVar(PIECE_COLOR[p.kind])} size={13}>
-              {fmt(p.area).text}
-            </Text>
+            <Label at={pieceLabelAt(p)} text={fmt(p.area).text} color={PIECE_COLOR[p.kind]} size={13} />
           </g>
         );
       })}
@@ -69,9 +72,21 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<DetState, 
   const arc = state.showOrientation && D !== 0 ? orientationArc(state) : null;
   const snapPoint = ([x, y]: Vec): Vec => [snapValue(x, state.snap), snapValue(y, state.snap)];
 
+  const still = sameMatrix(state, IDENTITY);
+  const labels: PlaneLabel[] = [
+    { at: c1, text: still ? "î" : "A·î", color: "basisI", attach: tipAttach(c1), gap: 11, size: 15 },
+    { at: c2, text: still ? "ĵ" : "A·ĵ", color: "basisJ", attach: tipAttach(c2), gap: 11, size: 15 },
+  ];
+  // The image's name hangs below its lowest corner, clear of the arrows.
+  if (shapeImage && D !== 0 && !still) {
+    const low = shapeImage.reduce((m, q) => (q[1] < m[1] ? q : m));
+    labels.push({ at: low, text: "image", color: "area", attach: "s", gap: 4, optional: true });
+  }
+  const points: Vec[] = [c1, c2, ...(showBox ? boxPieces(BOX_MATRIX).pieces.map(pieceLabelAt) : [])];
+
   return (
     <MafsFrame
-      viewBox={{ x: [-5, 5], y: [-5, 5] }}
+      viewBox={VIEW}
       ratio={1}
       maxHeight={560}
       preserveAspectRatio="contain"
@@ -88,11 +103,6 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<DetState, 
           {/* the original shape, outline only */}
           <Polygon points={shape} color={cssVar("area")} fillOpacity={0} weight={1.5} strokeStyle="dashed" />
           <Polygon points={shapeImage} color={cssVar("area")} fillOpacity={0.35} weight={2} />
-          {D !== 0 && (
-            <Text x={centroid(shapeImage)[0]} y={centroid(shapeImage)[1]} color={cssVar("area")} size={14}>
-              image
-            </Text>
-          )}
         </>
       )}
 
@@ -111,12 +121,7 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<DetState, 
 
       <Vector tip={c1} color={cssVar("basisI")} weight={3.5} />
       <Vector tip={c2} color={cssVar("basisJ")} weight={3.5} />
-      <Text x={c1[0]} y={c1[1]} attach="se" attachDistance={14} color={cssVar("basisI")} size={15}>
-        A·î
-      </Text>
-      <Text x={c2[0]} y={c2[1]} attach="nw" attachDistance={14} color={cssVar("basisJ")} size={15}>
-        A·ĵ
-      </Text>
+      <PlaneLabels items={labels} view={VIEW} ticks={{ x: 1, y: 1 }} points={points} segments={[[[0, 0], c1], [[0, 0], c2]]} />
 
       {isEnabled("dragBasis") && (
         <>

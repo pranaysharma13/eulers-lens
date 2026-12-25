@@ -2,6 +2,7 @@
 
 import { ConceptPlayground } from "@/components/ConceptPlayground";
 import type { ConceptDefinition } from "@/lib/concepts/types";
+import { challenges } from "./challenges";
 import { Controls } from "./Controls";
 import { interpolate, normalize, type MatrixControl, type MatrixState } from "./math";
 import { meta } from "./meta";
@@ -19,7 +20,7 @@ const initialState: MatrixState = {
   showTransformedGrid: true,
   showUnitSquare: true,
   showSample: true,
-  snap: false,
+  snap: true,
   sample: [2, 1],
 };
 
@@ -33,6 +34,7 @@ export const matrixTransformation: ConceptDefinition<MatrixState, MatrixControl>
   Readouts,
   steps,
   Sandbox,
+  challenges,
 };
 
 /** Client entry: wraps the typed definition, so the registry never needs `any`. */

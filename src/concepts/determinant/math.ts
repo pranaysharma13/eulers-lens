@@ -5,7 +5,7 @@ import { apply, lerpMatrix, type Mat, type Vec } from "@/lib/math/linear2d";
 export { apply, col1, col2, det } from "@/lib/math/linear2d";
 export type { Mat, Vec } from "@/lib/math/linear2d";
 
-export type ShapeId = "none" | "triangle" | "rectangle";
+export type ShapeId = "none" | "triangle" | "rectangle" | "puddle";
 
 export interface DetState extends Mat {
   shape: ShapeId;
@@ -24,6 +24,11 @@ export const SHAPES: Record<Exclude<ShapeId, "none">, { label: string; points: V
   triangle: { label: "Triangle (area 0.5)", points: [[-1, 0], [-1, -1], [0, -1]] },
   /** 2 × 1 rectangle: area 2. */
   rectangle: { label: "2 × 1 rectangle (area 2)", points: [[-1, -1.5], [1, -1.5], [1, -0.5], [-1, -0.5]] },
+  /** An uneven eight-sided blob with area exactly 2. */
+  puddle: {
+    label: "Puddle (area 2)",
+    points: [[-1, -0.5], [-0.5, -1], [0, -1], [0.5, -0.75], [0.75, -0.25], [0.5, 0.25], [-0.25, 0.5], [-1, 0.25]],
+  },
 };
 
 /** Signed area by the shoelace formula: positive when the points go counterclockwise. */

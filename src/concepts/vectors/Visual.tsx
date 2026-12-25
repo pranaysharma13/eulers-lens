@@ -1,55 +1,20 @@
 "use client";
 
-import { Coordinates, Line, MovablePoint, Point, Polygon, Text, Vector, useTransformContext, vec } from "mafs";
+import { Coordinates, Line, MovablePoint, Point, Polygon, Vector } from "mafs";
 import { MafsFrame } from "@/components/MafsFrame";
+import { PlaneLabels, tipAttach, type PlaneLabel } from "@/components/PlaneLabels";
 import { TransformedGrid } from "@/components/TransformedGrid";
 import type { ConceptViewProps } from "@/lib/concepts/types";
 import { fmt } from "@/lib/format";
-import { add, isParallel, norm, scale, sub } from "@/lib/math/linear2d";
-import { cssVar, type PaletteName } from "@/lib/palette";
-import { combo, snapVec, solve, type Vec, type VectorsControl, type VectorsState } from "./math";
+import { add, isParallel, scale } from "@/lib/math/linear2d";
+import { cssVar } from "@/lib/palette";
+import { combo, reaches, snapVec, solve, vShown, type Vec, type VectorsControl, type VectorsState } from "./math";
 
-/** Labels closer than this (in pixels) to a higher-priority label are hidden; readouts still give every value. */
-const LABEL_MIN_PX = 14;
-
-interface Label {
-  at: Vec;
-  text: string;
-  color: PaletteName;
-  attach: "ne" | "nw" | "se" | "sw" | "n" | "s" | "e" | "w";
-}
-
-/** Draws labels in priority order, skipping any that would sit on top of an earlier one. */
-function Labels({ items }: { items: Label[] }) {
-  const { viewTransform } = useTransformContext();
-  const px = (p: Vec) => vec.transform(p, viewTransform);
-  const shown: Label[] = [];
-  for (const l of items) {
-    if (shown.every((s) => norm(sub(px(s.at), px(l.at))) >= LABEL_MIN_PX || s.attach !== l.attach)) shown.push(l);
-  }
-  return (
-    <>
-      {shown.map((l) => (
-        <Text
-          key={l.text}
-          x={l.at[0]}
-          y={l.at[1]}
-          attach={l.attach}
-          attachDistance={20}
-          color={cssVar(l.color)}
-          size={15}
-          svgTextProps={{ pointerEvents: "none" }}
-        >
-          {l.text}
-        </Text>
-      ))}
-    </>
-  );
-}
+const VIEW: { x: [number, number]; y: [number, number] } = { x: [-5, 5], y: [-5, 5] };
 
 export function Visual({ state, update, isEnabled }: ConceptViewProps<VectorsState, VectorsControl>) {
   const { u, v, c, target } = state;
-  const showV = state.showSum || state.showCombo || state.showSpan;
+  const showV = vShown(state);
   const cu = scale(c, u);
   const sum = add(u, v);
   const su = scale(state.s, u);
@@ -57,19 +22,54 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<VectorsSta
   const sol = solve(state);
   const snapP = (q: Vec) => snapVec(q, state.snap);
 
-  const labels: Label[] = [
-    { at: u, text: "u", color: "basisI", attach: "se" },
-    ...(showV ? [{ at: v, text: "v", color: "basisJ", attach: "nw" } as Label] : []),
-    ...(state.showSum ? [{ at: sum, text: "u + v", color: "vector", attach: "ne" } as Label] : []),
-    ...(state.showCombo ? [{ at: target, text: "T", color: "point", attach: "sw" } as Label] : []),
-    ...(state.showCombo ? [{ at: p, text: "s·u + t·v", color: "vector", attach: "ne" } as Label] : []),
-    ...(state.showScaled && c !== 1 && c !== 0 ? [{ at: cu, text: "c·u", color: "basisI", attach: "nw" } as Label] : []),
-    ...(state.showScaled && c === 0 ? [{ at: [0, 0] as Vec, text: "0·u = 0", color: "basisI", attach: "sw" } as Label] : []),
-  ];
+  const O: Vec = [0, 0];
+  const corner: Vec = [u[0], 0];
+  // Most important first: each label takes the free side nearest to the one it asks for.
+  const labels: PlaneLabel[] = [];
+  const points: Vec[] = [u];
+  const segments: [Vec, Vec][] = [[O, u]];
+  const tip = (at: Vec, text: string, color: PlaneLabel["color"], optional = false) => labels.push({ at, text, color, attach: tipAttach(at), gap: 11, size: 15, optional });
+  if (state.showCombo) points.push(target);
+  if (showV) {
+    points.push(v);
+    segments.push([O, v]);
+  }
+  if (state.showSum) {
+    points.push(sum);
+    segments.push([O, sum], [u, sum], [v, sum]);
+  }
+  if (state.showCombo) {
+    points.push(p);
+    segments.push([O, su], [su, p], [O, p]);
+  }
+  tip(u, "u", "basisI");
+  if (showV) tip(v, "v", "basisJ");
+  if (state.showSum) tip(sum, "u + v", "vector");
+  if (state.showCombo) {
+    const hit = reaches(state);
+    if (hit) tip(target, "T = s·u + t·v", "vector");
+    else {
+      tip(target, "T", "point");
+      tip(p, "s·u + t·v", "vector");
+    }
+  }
+  if (state.showScaled) {
+    if (c === 0) labels.push({ at: O, text: "0·u = 0", color: "basisI", attach: "sw", size: 15 });
+    else if (c !== 1) {
+      points.push(cu);
+      segments.push([O, cu]);
+      tip(cu, "c·u", "basisI");
+    }
+  }
+  if (state.showComponents) {
+    segments.push([O, corner], [corner, u]);
+    if (u[0] !== 0) labels.push({ at: [u[0] / 2, 0], text: `x = ${fmt(u[0]).text}`, color: "basisI", attach: u[1] >= 0 ? "s" : "n" });
+    if (u[1] !== 0) labels.push({ at: [u[0], u[1] / 2], text: `y = ${fmt(u[1]).text}`, color: "basisI", attach: u[0] >= 0 ? "e" : "w" });
+  }
 
   return (
     <MafsFrame
-      viewBox={{ x: [-5, 5], y: [-5, 5] }}
+      viewBox={VIEW}
       ratio={1}
       maxHeight={560}
       preserveAspectRatio="contain"
@@ -88,17 +88,6 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<VectorsSta
         <>
           <Line.Segment point1={[0, 0]} point2={[u[0], 0]} color={cssVar("basisI")} style="dashed" weight={2} />
           <Line.Segment point1={[u[0], 0]} point2={u} color={cssVar("basisI")} style="dashed" weight={2} />
-          {u[0] !== 0 && (
-            // Mafs offsets "s" upward with a hanging baseline, so a distance of about 24 px puts the text clear above (or, with "n", below) the leg.
-            <Text x={u[0] / 2} y={0} attach={u[1] >= 0 ? "s" : "n"} attachDistance={24} color={cssVar("basisI")} size={14}>
-              {`x = ${fmt(u[0]).text}`}
-            </Text>
-          )}
-          {u[1] !== 0 && (
-            <Text x={u[0]} y={u[1] / 2} attach={u[0] >= 0 ? "e" : "w"} attachDistance={8} color={cssVar("basisI")} size={14}>
-              {`y = ${fmt(u[1]).text}`}
-            </Text>
-          )}
         </>
       )}
 
@@ -112,7 +101,7 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<VectorsSta
         </>
       )}
 
-      {state.showScaled && c !== 0 && <Vector tip={cu} color={cssVar("basisI")} weight={7} opacity={0.4} />}
+      {state.showScaled && c !== 0 && <Vector tip={cu} color={cssVar("basisI")} weight={5} opacity={0.4} />}
       {state.showScaled && c === 0 && <Point x={0} y={0} color={cssVar("basisI")} />}
 
       {state.showCombo && (
@@ -128,7 +117,7 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<VectorsSta
 
       {state.showCombo && !isEnabled("dragTarget") && <Point x={target[0]} y={target[1]} color={cssVar("point")} />}
 
-      <Labels items={labels} />
+      <PlaneLabels items={labels} view={VIEW} ticks={{ x: 1, y: 1 }} points={points} segments={segments} />
 
       {/* Draggable points come last, so no arrow or label sits on top of them. */}
       {state.showCombo && isEnabled("dragTarget") && (

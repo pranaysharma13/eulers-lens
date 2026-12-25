@@ -27,7 +27,7 @@ export const challenges: readonly Challenge<CoordState>[] = [
   {
     id: "bury-it-again",
     // For example P = (−2, 1), Q = (4, 3), or P = (−1, 5), Q = (3, −1).
-    prompt: "Find two places for the trees, in different quadrants, whose midpoint is exactly (1, 2).",
+    prompt: "With Q and the midpoint on, place P and Q in different quadrants so that the midpoint is exactly (1, 2).",
     check: (s) => {
       const [a, b] = [quadrant(s.p), quadrant(s.q)];
       return s.showQ && s.showMidpoint && a !== null && b !== null && a !== b && midpointIs(s, [1, 2]);

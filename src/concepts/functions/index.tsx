@@ -19,6 +19,7 @@ const initialState: FnState = {
   showTrace: true,
   showGraph: false,
   showVLine: false,
+  showTwin: false,
 };
 
 export const functionsConcept: ConceptDefinition<FnState, FnControl> = {

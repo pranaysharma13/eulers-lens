@@ -5,17 +5,13 @@ import { HowItWorks } from "@/components/landing/HowItWorks";
 import { ConceptCard } from "@/components/library/ConceptCard";
 import { ShelfRow } from "@/components/library/ShelfRow";
 import { LensMark } from "@/components/SiteHeader";
-import { CONCEPT_METAS, getConceptMeta } from "@/lib/concepts/registry";
-import type { ConceptMeta } from "@/lib/concepts/types";
+import { getConceptMeta } from "@/lib/concepts/registry";
 
 /** The "start here" row: one concept from each built level, easiest first. Missing slugs are skipped. */
 const START_HERE = ["coordinate-plane", "slope", "derivative", "matrix-transformation"];
 
 export default function Home() {
   const start = START_HERE.map(getConceptMeta).filter((m) => m !== undefined);
-  const metas: readonly ConceptMeta[] = CONCEPT_METAS;
-  const inFormat = metas.filter((m) => m.hook);
-  const pending = metas.length - inFormat.length;
 
   return (
     <div className="flex flex-col">
@@ -45,20 +41,6 @@ export default function Home() {
             </h2>
           </div>
           <HowItWorks />
-          {pending > 0 && inFormat.length > 0 && (
-            <p className="text-sm text-muted" data-testid="format-status">
-              Pages are moving to this format one by one. Already there:{" "}
-              {inFormat.map((m, i) => (
-                <span key={m.slug}>
-                  {i > 0 ? ", " : ""}
-                  <Link href={`/concepts/${m.slug}`} className="underline decoration-1 underline-offset-4 hover:decoration-2">
-                    {m.title}
-                  </Link>
-                </span>
-              ))}
-              .
-            </p>
-          )}
         </div>
       </section>
 

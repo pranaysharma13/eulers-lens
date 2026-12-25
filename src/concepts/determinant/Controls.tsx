@@ -19,6 +19,7 @@ const SHAPE_OPTIONS: readonly { value: ShapeId; label: string }[] = [
   { value: "none", label: "No extra shape" },
   { value: "triangle", label: SHAPES.triangle.label },
   { value: "rectangle", label: SHAPES.rectangle.label },
+  { value: "puddle", label: SHAPES.puddle.label },
 ];
 
 type ToggleKey = "showGrid" | "showUnitSquare" | "showOrientation" | "showBox" | "snap";

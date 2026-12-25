@@ -2,6 +2,7 @@
 
 import { ConceptPlayground } from "@/components/ConceptPlayground";
 import type { ConceptDefinition } from "@/lib/concepts/types";
+import { challenges } from "./challenges";
 import { Controls } from "./Controls";
 import { interpolate, normalize, type VectorsControl, type VectorsState } from "./math";
 import { meta } from "./meta";
@@ -17,12 +18,13 @@ const initialState: VectorsState = {
   s: 1,
   t: 1,
   target: [2.5, 3],
+  showV: true,
   showComponents: false,
   showScaled: false,
   showSum: true,
   showCombo: false,
   showSpan: false,
-  snap: false,
+  snap: true,
 };
 
 export const vectors: ConceptDefinition<VectorsState, VectorsControl> = {
@@ -35,6 +37,7 @@ export const vectors: ConceptDefinition<VectorsState, VectorsControl> = {
   Readouts,
   steps,
   Sandbox,
+  challenges,
 };
 
 /** Client entry: wraps the typed definition, so the registry never needs `any`. */

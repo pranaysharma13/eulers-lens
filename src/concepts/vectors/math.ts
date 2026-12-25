@@ -14,6 +14,8 @@ export interface VectorsState {
   s: number;
   t: number;
   target: Vec;
+  /** Draws v even when the sum, the combination and the span are off. */
+  showV: boolean;
   showComponents: boolean;
   showScaled: boolean;
   showSum: boolean;
@@ -67,6 +69,9 @@ export function lengthOf([x, y]: Vec): ExactSqrt {
   }
   return exactSqrt(X * X + Y * Y, 2);
 }
+
+/** v is on the picture whenever something drawn uses it. */
+export const vShown = (s: VectorsState) => s.showV || s.showSum || s.showCombo || s.showSpan;
 
 export const combo = (s: VectorsState): Vec => add(scale(s.s, s.u), scale(s.t, s.v));
 

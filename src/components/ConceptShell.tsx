@@ -42,7 +42,7 @@ function LinkList({ title, links }: { title: string; links: ResolvedLink[] }) {
 export function ConceptShell({ meta, theory, children }: { meta: ConceptMeta; theory?: ReactNode; children: ReactNode }) {
   const level = LEVELS.find((l) => l.id === meta.level);
   const sections = [
-    meta.hook ? { id: "question", label: "Question" } : null,
+    { id: "question", label: "Question" },
     { id: "story", label: "Story" },
     { id: "explore", label: "Explore" },
     theory ? { id: "theory", label: "Theory" } : null,
@@ -80,17 +80,15 @@ export function ConceptShell({ meta, theory, children }: { meta: ConceptMeta; th
           </ul>
         </nav>
       </header>
-      {meta.hook && (
-        <section id="question" aria-labelledby="question-heading" data-testid="question" className="scroll-mt-(--el-header-h) border-y border-border py-8">
-          <h2 id="question-heading" className="el-label">
-            The question
-          </h2>
-          <p className="mt-3 max-w-3xl font-serif text-3xl leading-tight sm:text-4xl" data-testid="hook">
-            {meta.hook}
-          </p>
-          <p className="mt-4 text-sm text-muted">The story below answers it. Theory gives the exact answer and why.</p>
-        </section>
-      )}
+      <section id="question" aria-labelledby="question-heading" data-testid="question" className="scroll-mt-(--el-header-h) border-y border-border py-8">
+        <h2 id="question-heading" className="el-label">
+          The question
+        </h2>
+        <p className="mt-3 max-w-3xl font-serif text-3xl leading-tight sm:text-4xl" data-testid="hook">
+          {meta.hook}
+        </p>
+        <p className="mt-4 text-sm text-muted">The story below answers it. Theory gives the exact answer and why.</p>
+      </section>
       {children}
       {theory}
       <footer className="grid gap-6 border-t border-border pt-6 sm:grid-cols-2">
