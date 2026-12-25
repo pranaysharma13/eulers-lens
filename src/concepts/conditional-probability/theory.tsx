@@ -40,7 +40,7 @@ export const theory: ConceptTheory<CondState> = {
           We know how often the test flags sick people, P(flagged | sick). We want the reverse, P(sick | flagged). The step between them is that
           &ldquo;sick and flagged&rdquo; can be split in two ways:
         </p>
-        <Formula display tex="P(B)\,P(A \mid B) = P(A \text{ and } B) = P(A)\,P(B \mid A)." />
+        <Formula display tex="\begin{aligned} P(B)\,P(A \mid B) &= P(A \text{ and } B) \\[4pt] &= P(A)\,P(B \mid A). \end{aligned}" />
         <p>Divide by P(B). This is <em>Bayes&rsquo; rule</em>, for P(A) and P(B) above 0:</p>
         <Formula display tex={(c) => `P(${c("output", "A")} \\mid B) = \\frac{P(${c("output", "A")})\\,P(B \\mid ${c("output", "A")})}{P(B)}.`} />
         <p>

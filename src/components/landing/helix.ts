@@ -6,8 +6,10 @@
  * Looking down the z-axis you see (cos t, sin t): the unit circle. Looking along x you see (t, sin t):
  * the sine wave. Looking along y (from above) you see (t, cos t): the cosine wave.
  */
+import { lerpCamera, project, type Camera, type Vec3 } from "@/lib/project3d";
 
-export type Vec3 = readonly [number, number, number];
+export { lerpCamera, project };
+export type { Camera, Vec3 };
 
 /** t runs over two full turns. */
 export const T_MAX = 4 * Math.PI;
@@ -19,15 +21,9 @@ export const K = 0.22;
 export const W = 1.5;
 export const ZW = 1.72;
 
-export function helixAt(t: number): Vec3 {
-  return [Math.cos(t), Math.sin(t), K * (t - 2 * Math.PI)];
-}
-
-export interface Camera {
-  /** Degrees, turn about the vertical (y) axis. */
-  yaw: number;
-  /** Degrees, tilt toward looking down. */
-  pitch: number;
+/** The point at angle t of a helix over 0 ≤ t ≤ tMax. The time axis keeps the same length for every tMax. */
+export function helixAt(t: number, tMax: number = T_MAX): Vec3 {
+  return [Math.cos(t), Math.sin(t), K * (T_MAX / tMax) * (t - tMax / 2)];
 }
 
 export interface View extends Camera {
@@ -42,24 +38,6 @@ export const VIEWS: readonly View[] = [
   { id: "sine", label: "Sine wave", yaw: 90, pitch: 0, caption: "From the side, its shadow is the sine wave, sin t." },
   { id: "cosine", label: "Cosine wave", yaw: 90, pitch: 90, caption: "From above, its shadow is the cosine wave, cos t." },
 ];
-
-/**
- * Orthographic projection. Returns [screen x, screen y (down), depth (larger = nearer)].
- * The camera turns the world by yaw about y, then by pitch about x.
- */
-export function project(p: Vec3, c: Camera): Vec3 {
-  const y = (c.yaw * Math.PI) / 180;
-  const q = (c.pitch * Math.PI) / 180;
-  const cy = Math.cos(y);
-  const sy = Math.sin(y);
-  const cp = Math.cos(q);
-  const sp = Math.sin(q);
-  const x1 = p[0] * cy + p[2] * sy;
-  const z1 = -p[0] * sy + p[2] * cy;
-  const y2 = p[1] * cp - z1 * sp;
-  const z2 = p[1] * sp + z1 * cp;
-  return [x1, -y2, z2];
-}
 
 /** Scroll progress (0..1) where each view holds, as [start, end]; between them the camera turns. */
 export const STOPS: readonly (readonly [number, number])[] = [
@@ -93,10 +71,6 @@ export function cameraAt(p: number): { cam: Camera; view: number } {
 export function progressForView(i: number): number {
   const [a, b] = STOPS[i];
   return (a + b) / 2;
-}
-
-export function lerpCamera(a: Camera, b: Camera, s: number): Camera {
-  return { yaw: a.yaw + (b.yaw - a.yaw) * s, pitch: a.pitch + (b.pitch - a.pitch) * s };
 }
 
 /* ---------- exact values at t = kπ/6 ---------- */

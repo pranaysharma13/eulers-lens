@@ -25,7 +25,7 @@ Display name: **Euler's Lens** (with apostrophe). Package/folder/repo name: `eul
 - Next.js 16 (App Router, TypeScript, `src/` dir, import alias `@/*`), React 19, Tailwind CSS v4, ESLint
 - **mafs**: interactive 2D math (coordinate planes, plots, draggable points, vectors)
 - **katex**: formula rendering (we render formulas ourselves; do NOT use Mafs's `<LaTeX>` component)
-- **three**, **@react-three/fiber**, **@react-three/drei**: 3D visuals (not needed until later phases)
+- 3D pictures are SVG, drawn through `src/lib/project3d.ts` (an orthographic camera). There is no WebGL and no 3D library; adding one needs approval.
 - **lenis**: smooth wheel/trackpad scrolling, started by `SmoothScroll.tsx` on mouse/trackpad screens only and never under reduced motion. Any code that scrolls the page itself must use `scrollPageTo()` from `src/lib/scroll.ts`, not `window.scrollTo`/`scrollIntoView`, so it doesn't fight a glide.
 
 Read the relevant guide in `node_modules/next/dist/docs/` before using Next.js APIs. This Next.js version may differ from your training data (see AGENTS.md).
@@ -72,10 +72,11 @@ src/
     ConceptPlayground.tsx         # owns the story state and the Explore state
     story/                        # Story (sticky stage + beats), Explore (lazy), Predict
     theory/                       # TheorySection (server) + ShowInExplore (client island)
+    HelixScene.tsx                # the helix with its three shadows, shared by the landing page and Euler's formula
     PlaneLabels.tsx               # labels on a plane that keep off each other, the axis numbers and the picture
     Formula.tsx                   # KaTeX wrapper (display/inline, colored symbols)
     controls/                     # Slider, Toggle, Select, etc.
-    landing/                      # HelixHero (the e^{it} helix, SVG projection) + helix.ts math, HowItWorks
+    landing/                      # HelixHero (the e^{it} helix, drawn with lib/project3d.ts) + helix.ts math, HowItWorks
     library/                      # ConceptCard (title morphs into the page <h1>), ShelfRow, Library (search + shelves)
     glyph/                        # drawing kit for concept glyphs + the lens fallback
 ```

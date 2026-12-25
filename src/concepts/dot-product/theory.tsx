@@ -45,7 +45,7 @@ export const theory: ConceptTheory<DotState> = {
         <p>The same length squared can be expanded with coordinates, using u·u = |u|²:</p>
         <Formula
           display
-          tex={(c) => `|${u(c)} - ${c("basisJ", "v")}|^2 = (u_1 - v_1)^2 + (u_2 - v_2)^2 = |${u(c)}|^2 + |${c("basisJ", "v")}|^2 - 2\\,(${u(c)}\\cdot${c("basisJ", "v")}).`}
+          tex={(c) => `\\begin{aligned} |${u(c)} - ${c("basisJ", "v")}|^2 &= (u_1 - v_1)^2 + (u_2 - v_2)^2 \\\\[4pt] &= |${u(c)}|^2 + |${c("basisJ", "v")}|^2 - 2\\,(${u(c)}\\cdot${c("basisJ", "v")}). \\end{aligned}`}
         />
         <p>
           The two right-hand sides are equal, so u·v = |u| |v| cos θ. If u and v lie on one line, then v = ku for some

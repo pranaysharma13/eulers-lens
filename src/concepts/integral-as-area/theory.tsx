@@ -55,7 +55,7 @@ export const theory: ConceptTheory<IntegralState> = {
         </p>
         <Formula
           display
-          tex="R_n = \frac{8}{n^3}\cdot\frac{n(n+1)(2n+1)}{6} = \frac{4}{3}\left(1 + \frac{1}{n}\right)\left(2 + \frac{1}{n}\right)."
+          tex="\begin{aligned} R_n &= \frac{8}{n^3}\cdot\frac{n(n+1)(2n+1)}{6} \\[4pt] &= \frac{4}{3}\left(1 + \frac{1}{n}\right)\left(2 + \frac{1}{n}\right). \end{aligned}"
         />
         <p>
           At n = 4 this is (4/3)(1.25)(2.25) = 3.75, the story&rsquo;s right sum. As n → ∞, 1/n → 0, so R_n → (4/3) · 1 · 2

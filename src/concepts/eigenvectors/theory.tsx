@@ -44,7 +44,7 @@ export const theory: ConceptTheory<EigenState> = {
           B(1, 0) = 0, or column 2 is k times column 1, and B(k, −1) = 0.
         </p>
         <p>So λ is an eigenvalue exactly when det(A − λI) = 0. Multiplied out:</p>
-        <Formula display tex={(k) => `(a - ${k("eigen", "\\lambda")})(d - ${k("eigen", "\\lambda")}) - bc = ${k("eigen", "\\lambda")}^2 - (a + d)${k("eigen", "\\lambda")} + (ad - bc).`} />
+        <Formula display tex={(k) => `\\begin{aligned} (a - ${k("eigen", "\\lambda")})&(d - ${k("eigen", "\\lambda")}) - bc \\\\[4pt] &= ${k("eigen", "\\lambda")}^2 - (a + d)${k("eigen", "\\lambda")} + (ad - bc). \\end{aligned}`} />
       </>
     ),
   },

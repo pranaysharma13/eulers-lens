@@ -5,6 +5,7 @@
  */
 import "server-only";
 import { theory as binomial } from "@/concepts/binomial/theory";
+import { theory as complexNumbers } from "@/concepts/complex-numbers/theory";
 import { theory as conditionalProbability } from "@/concepts/conditional-probability/theory";
 import { theory as continuity } from "@/concepts/continuity/theory";
 import { theory as coordinatePlane } from "@/concepts/coordinate-plane/theory";
@@ -13,6 +14,7 @@ import { theory as derivative } from "@/concepts/derivative/theory";
 import { theory as determinant } from "@/concepts/determinant/theory";
 import { theory as dotProduct } from "@/concepts/dot-product/theory";
 import { theory as eigenvectors } from "@/concepts/eigenvectors/theory";
+import { theory as eulersFormula } from "@/concepts/eulers-formula/theory";
 import { theory as expectedValue } from "@/concepts/expected-value/theory";
 import { theory as functions } from "@/concepts/functions/theory";
 import { theory as fundamentalTheorem } from "@/concepts/fundamental-theorem/theory";
@@ -25,6 +27,7 @@ import { theory as normalDistribution } from "@/concepts/normal-distribution/the
 import { theory as probability } from "@/concepts/probability/theory";
 import { theory as pythagoreanTheorem } from "@/concepts/pythagorean-theorem/theory";
 import { theory as quadratics } from "@/concepts/quadratics/theory";
+import { theory as sineWaves } from "@/concepts/sine-waves/theory";
 import { theory as slope } from "@/concepts/slope/theory";
 import { theory as spread } from "@/concepts/spread/theory";
 import { theory as unitCircle } from "@/concepts/unit-circle/theory";
@@ -72,4 +75,9 @@ export const THEORIES: Partial<Record<RegisteredSlug, ConceptTheory<unknown>>> =
   // Phase 4c
   binomial,
   "normal-distribution": normalDistribution,
+
+  // Phase 5a
+  "sine-waves": sineWaves,
+  "complex-numbers": complexNumbers,
+  "eulers-formula": eulersFormula,
 };

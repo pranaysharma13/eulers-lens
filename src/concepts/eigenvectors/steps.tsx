@@ -126,7 +126,7 @@ export const steps: readonly Step[] = [
         <Formula
           display
           tex={(k) =>
-            `(2 - ${k("eigen", "\\lambda")})^2 - 1 = ${k("eigen", "\\lambda")}^2 - 4${k("eigen", "\\lambda")} + 3 = (${k("eigen", "\\lambda")} - 3)(${k("eigen", "\\lambda")} - 1) = 0`
+            `\\begin{aligned} (2 - ${k("eigen", "\\lambda")})^2 - 1 &= ${k("eigen", "\\lambda")}^2 - 4${k("eigen", "\\lambda")} + 3 \\\\[2pt] &= (${k("eigen", "\\lambda")} - 3)(${k("eigen", "\\lambda")} - 1) = 0 \\end{aligned}`
           }
         />
         <p>That gives λ = 3 and λ = 1, the two you saw. And a quadratic has at most two solutions.</p>

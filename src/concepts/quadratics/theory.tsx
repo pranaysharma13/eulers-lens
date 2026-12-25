@@ -41,7 +41,7 @@ export const theory: ConceptTheory<QuadState> = {
         <p>Take a ≠ 0. Factor out a and complete the square:</p>
         <Formula
           display
-          tex="ax^2 + bx + c = a\left(x + \frac{b}{2a}\right)^2 + c - \frac{b^2}{4a} = a\left(x + \frac{b}{2a}\right)^2 - \frac{b^2 - 4ac}{4a}."
+          tex="\begin{aligned} ax^2 + bx + c &= a\left(x + \frac{b}{2a}\right)^2 + c - \frac{b^2}{4a} \\[4pt] &= a\left(x + \frac{b}{2a}\right)^2 - \frac{b^2 - 4ac}{4a}. \end{aligned}"
         />
         <p>
           This is vertex form with h = −b/(2a) and k = −D/(4a), so D = −4ak. Setting it to zero gives (x − h)² = D/(4a²).

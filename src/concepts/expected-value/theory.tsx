@@ -40,7 +40,7 @@ export const theory: ConceptTheory<EvState> = {
           Roll two dice and call the results X and Y. The 36 outcomes weigh 1/36 each, so E(X + Y) is the sum of (x + y)/36 over all of them.
           Split every term into its x part and its y part, and add the parts separately:
         </p>
-        <Formula display tex={(c) => `${c("output", "E(X + Y)")} = \\sum \\frac{x + y}{36} = \\sum \\frac{x}{36} + \\sum \\frac{y}{36} = ${c("output", "E(X)")} + ${c("output", "E(Y)")}.`} />
+        <Formula display tex={(c) => `\\begin{aligned} ${c("output", "E(X + Y)")} &= \\sum \\frac{x + y}{36} \\\\[4pt] &= \\sum \\frac{x}{36} + \\sum \\frac{y}{36} \\\\[4pt] &= ${c("output", "E(X)")} + ${c("output", "E(Y)")}. \\end{aligned}`} />
         <p>
           In the first sum, each face x appears with 6 different y&rsquo;s, so it weighs 6/36 = 1/6, and the sum is 3.5. The second works the same
           way. Together that is 7.

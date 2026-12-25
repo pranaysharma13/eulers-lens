@@ -48,7 +48,7 @@ export const theory: ConceptTheory<FtcState> = {
           largest values of f on [x, x + h]. They exist because f is continuous (the extreme value theorem). The strip lies
           between a rectangle of height m and one of height M, both of width h:
         </p>
-        <Formula display tex="m\,h \;\le\; A(x+h) - A(x) \;\le\; M\,h, \qquad\text{so}\qquad m \;\le\; \frac{A(x+h) - A(x)}{h} \;\le\; M." />
+        <Formula display tex="\begin{gathered} m\,h \;\le\; A(x+h) - A(x) \;\le\; M\,h, \\[4pt] \text{so}\quad m \;\le\; \frac{A(x+h) - A(x)}{h} \;\le\; M. \end{gathered}" />
         <p>
           As h → 0⁺, the interval [x, x + h] shrinks to x, so by continuity both m and M head to f(x), and the quotient is
           squeezed to f(x). The case h &lt; 0 works the same way. So A′(x) = f(x).
