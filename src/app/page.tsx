@@ -2,9 +2,9 @@ import Link from "next/link";
 import { Formula } from "@/components/Formula";
 import { HelixHero } from "@/components/landing/HelixHero";
 import { HowItWorks } from "@/components/landing/HowItWorks";
+import { LensMark } from "@/components/LensMark";
 import { ConceptCard } from "@/components/library/ConceptCard";
 import { ShelfRow } from "@/components/library/ShelfRow";
-import { LensMark } from "@/components/SiteHeader";
 import { getConceptMeta } from "@/lib/concepts/registry";
 
 /** The "start here" row: one concept from each built level, easiest first. Missing slugs are skipped. */
