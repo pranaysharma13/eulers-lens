@@ -88,8 +88,8 @@ export const steps: readonly Step[] = [
     title: "Zero means a right angle",
     body: (
       <p>
-        Try u = (2, 1) and v = (−1, 2). The dot product is 2·(−1) + 1·2 = −2 + 2 = 0, and the square in the corner shows
-        the arrows meet at exactly 90°. This always works: two arrows that are not zero are perpendicular exactly when their
+        Try u = (2, 1) and v = (−1, 2). The dot product is 2·(−1) + 1·2 = −2 + 2 = 0, and the small square where the arrows
+        meet marks an angle of exactly 90°. This always works: two arrows that are not zero are perpendicular exactly when their
         dot product is 0. Two multiplications and one addition settle a question about angles, with no protractor.
       </p>
     ),

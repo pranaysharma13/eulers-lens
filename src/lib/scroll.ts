@@ -37,9 +37,10 @@ export function scrollPageTo(target: number | Element | (() => number), { instan
   const resolve = (): number | Element => (typeof target === "function" ? target() : target);
   const lenis = smooth;
   if (lenis) {
-    // Start from where the page really is: a browser scroll in the same frame (a click that first scrolls
-    // its button into view, a key, a same-page link) reaches Lenis only with the next scroll event.
-    if (lenis.isScrolling !== "smooth") lenis.reset();
+    // Start from where the page really is. A browser scroll in the same frame (a click that first scrolls
+    // its button into view, a key, a same-page link) reaches Lenis only with the next scroll event, and
+    // never while a glide runs, so this also stops a glide that is still under way.
+    lenis.reset();
     lenis.scrollTo(resolve(), {
       duration: JUMP_S,
       easing: easeInOutCubic,

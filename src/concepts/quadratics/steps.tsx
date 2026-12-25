@@ -42,7 +42,7 @@ export const steps: readonly Step[] = [
         sides match.
       </p>
     ),
-    instruction: "Drag the orange point along the curve.",
+    instruction: "Drag the right-hand point along the curve.",
     notice: (s) => {
       const y = f(s, s.h + s.d);
       return (

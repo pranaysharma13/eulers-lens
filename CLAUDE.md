@@ -72,6 +72,7 @@ src/
     ConceptPlayground.tsx         # owns the story state and the Explore state
     story/                        # Story (sticky stage + beats), Explore (lazy), Predict
     theory/                       # TheorySection (server) + ShowInExplore (client island)
+    PlaneLabels.tsx               # labels on a plane that keep off each other, the axis numbers and the picture
     Formula.tsx                   # KaTeX wrapper (display/inline, colored symbols)
     controls/                     # Slider, Toggle, Select, etc.
     landing/                      # HelixHero (the e^{it} helix, SVG projection) + helix.ts math, HowItWorks

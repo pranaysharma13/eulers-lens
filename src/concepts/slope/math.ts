@@ -17,9 +17,18 @@ export interface SlopeState {
   fine: boolean;
   showTriangle: boolean;
   showEquation: boolean;
+  /** A second road drawn faintly for comparison, or null. */
+  other: RoadId | null;
 }
 
-export type SlopeControl = "dragP1" | "dragP2" | "mode" | "m" | "b" | "triangle" | "equation" | "fine";
+/** The two roads of the opening question. Both start at (0, 0). */
+export type RoadId = "one" | "two";
+export const ROADS: Record<RoadId, { label: string; end: Vec }> = {
+  one: { label: "road one", end: [4, 3] },
+  two: { label: "road two", end: [8, 5] },
+};
+
+export type SlopeControl = "dragP1" | "dragP2" | "mode" | "m" | "b" | "triangle" | "equation" | "road" | "fine";
 
 export const VIEW = { x: [-5, 10] as [number, number], y: [-5, 9] as [number, number] };
 export const X_RANGE: [number, number] = [-4, 9];

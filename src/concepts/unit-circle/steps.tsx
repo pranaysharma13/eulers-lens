@@ -39,7 +39,7 @@ export const steps: readonly Step[] = [
     instruction: "Drag the point around the circle.",
     notice: (s) => (
       <span data-testid="notice-live">
-        cos θ is how far right (blue), sin θ how far up (orange). At 40° the point is ≈ (0.766, 0.6428). {now(s)}
+        cos θ is how far right, sin θ is how far up. At 40° the point is ≈ (0.766, 0.6428). {now(s)}
       </span>
     ),
     enter: [{ to: base({}) }, { to: { deg: 40 }, durationMs: 1200 }],
@@ -148,7 +148,7 @@ export const steps: readonly Step[] = [
     body: (
       <>
         <p>
-          The blue leg, the orange leg and the radius form a right triangle with hypotenuse 1, in every quadrant. The
+          The cos θ leg, the sin θ leg and the radius form a right triangle with hypotenuse 1, in every quadrant. The
           Pythagorean theorem then says the squares of the legs add up to 1², for every angle:
         </p>
         <Formula display tex={(c) => `${c("input", "\\cos^2\\theta")} + ${c("output", "\\sin^2\\theta")} = 1`} />

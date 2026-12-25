@@ -1,44 +1,52 @@
 "use client";
 
-import { Circle, Coordinates, Line, MovablePoint, Plot, Point, Text } from "mafs";
+import { Circle, Coordinates, Line, MovablePoint, Plot, Point } from "mafs";
 import { Formula } from "@/components/Formula";
 import { MafsFrame } from "@/components/MafsFrame";
+import { PlaneLabels, type PlaneLabel } from "@/components/PlaneLabels";
 import type { ConceptViewProps } from "@/lib/concepts/types";
 import { fmt, texNum } from "@/lib/format";
 import { cssVar } from "@/lib/palette";
 import { CHOICES, R, dotXs, outputOf, outputsOf, snapX, type FnControl, type FnState } from "./math";
 
-/** The function machine: input x → rule → output. */
+/** The function machine in one row: input x → rule → output. On phones it drops the captions and repeats, so the graph keeps its room. */
 function Machine({ state }: { state: FnState }) {
   const c = CHOICES[state.fn];
   const out = outputOf(state.fn, state.x);
   const isCircle = state.fn === "circle";
+  const box = "flex flex-col justify-center rounded-md border-2 px-2 py-1 text-center sm:px-3 sm:py-2";
+  const caption = "text-xs text-muted max-sm:sr-only";
+  const arrow = (
+    <span aria-hidden="true" className="self-center text-muted">
+      →
+    </span>
+  );
   return (
-    <div className="flex flex-col items-stretch gap-2 text-sm sm:flex-row sm:items-center" data-testid="machine" aria-label="Function machine">
-      <div className="rounded-md border-2 px-3 py-2 text-center" style={{ borderColor: cssVar("input") }}>
-        <span className="block text-xs text-muted">input</span>
+    <div className="flex items-stretch gap-1.5 whitespace-nowrap text-xs sm:gap-2 sm:text-sm" role="group" data-testid="machine" aria-label="Function machine">
+      <div className={box} style={{ borderColor: cssVar("input") }}>
+        <span className={caption}>input</span>
         <Formula tex={(k) => `${k("input", "x")} = ${k("input", texNum(state.x))}`} />
       </div>
-      <span aria-hidden="true" className="text-center text-muted">
-        <span className="sm:hidden">↓</span>
-        <span className="hidden sm:inline">→</span>
-      </span>
-      <div className="rounded-md border-2 border-border bg-bg px-3 py-2 text-center">
-        <span className="block text-xs text-muted">{isCircle ? "relation" : "rule"}</span>
+      {arrow}
+      <div className={`${box} border-border bg-bg`}>
+        <span className={caption}>{isCircle ? "relation" : "rule"}</span>
         <Formula tex={c.ruleTex} />
       </div>
-      <span aria-hidden="true" className="text-center text-muted">
-        <span className="sm:hidden">↓</span>
-        <span className="hidden sm:inline">→</span>
-      </span>
-      <div className="min-w-0 flex-1 rounded-md border-2 px-3 py-2 text-center" style={{ borderColor: cssVar("output") }} data-testid="machine-out">
-        <span className="block text-xs text-muted">{isCircle ? "outputs y" : "output"}</span>
+      {arrow}
+      <div className={`${box} min-w-0 flex-1`} style={{ borderColor: cssVar("output") }} data-testid="machine-out">
+        <span className={caption}>{isCircle ? "outputs y" : "output"}</span>
         {out.kind === "none" ? (
-          <span className="font-medium">not defined for this input</span>
+          <span className="font-medium">
+            <span className="sm:hidden">not defined</span>
+            <span className="max-sm:hidden">not defined for this input</span>
+          </span>
         ) : (
-          <Formula tex={(k) => `${k("output", isCircle ? "y" : `f(${texNum(state.x)})`)} = ${k("output", out.result)}`} />
+          <>
+            <Formula className="sm:hidden" tex={(k) => k("output", out.result)} />
+            <Formula className="max-sm:hidden" tex={(k) => `${k("output", isCircle ? "y" : `f(${texNum(state.x)})`)} = ${k("output", out.result)}`} />
+          </>
         )}
-        {out.kind === "two" && <span className="block text-xs text-muted">two outputs for one input</span>}
+        {out.kind === "two" && <span className={caption}>two outputs for one input</span>}
       </div>
     </div>
   );
@@ -55,14 +63,19 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<FnState, F
     ? dotXs(state.traceLo, state.traceHi).flatMap((dx) => outputsOf(state.fn, dx).filter(inView).map((dy) => [dx, dy] as [number, number]))
     : [];
   const canDrag = isEnabled("x");
+  const labels: PlaneLabel[] = [
+    ...(state.showVLine ? [{ at: [x, yHi - 0.06 * (yHi - yLo)], text: `vertical line x = ${fmt(x).text}`, color: "secant", attach: x > 1 ? "w" : "e", size: 13 } as PlaneLabel] : []),
+    ...(ys.length === 0 ? [{ at: [x, 0], text: "no output", color: "output", attach: x > 2 || x < 0 ? "nw" : "ne", size: 13, gap: 14 } as PlaneLabel] : []),
+  ];
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2 sm:gap-3">
       <Machine state={state} />
       <MafsFrame
         viewBox={c.viewBox}
         ratio={0.75}
         maxHeight={460}
+        stageShare={0.88}
         preserveAspectRatio={state.fn === "circle" ? "contain" : false}
         label={`Graph of ${c.label} with the input x = ${fmt(x).text} marked on the x-axis`}
         testId="fn-main"
@@ -74,14 +87,7 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<FnState, F
           c.pieces.map(([lo, hi], i) => <Plot.OfX key={i} y={c.fn!.f} domain={[lo, hi]} color={cssVar("curve")} weight={3} />)}
         {state.showGraph && state.fn === "circle" && <Circle center={[0, 0]} radius={R} color={cssVar("curve")} fillOpacity={0} weight={3} />}
 
-        {state.showVLine && (
-          <>
-            <Line.Segment point1={[x, yLo]} point2={[x, yHi]} color={cssVar("secant")} weight={2} style="dashed" />
-            <Text x={x} y={yHi - 0.06 * (yHi - yLo)} attach={x > 2 ? "w" : "e"} attachDistance={8} color={cssVar("secant")} size={13} svgTextProps={{ pointerEvents: "none" }}>
-              {`vertical line x = ${fmt(x).text}`}
-            </Text>
-          </>
-        )}
+        {state.showVLine && <Line.Segment point1={[x, yLo]} point2={[x, yHi]} color={cssVar("secant")} weight={2} style="dashed" />}
 
         {dots.map(([dx, dy]) => (
           <Point key={`${dx},${dy}`} x={dx} y={dy} color={cssVar("point")} opacity={0.75} svgCircleProps={{ r: 4 }} />
@@ -93,11 +99,8 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<FnState, F
             <Point x={x} y={y} color={cssVar("output")} />
           </g>
         ))}
-        {ys.length === 0 && (
-          <Text x={x} y={0} attach={x > 2 ? "nw" : "ne"} attachDistance={16} color={cssVar("output")} size={13} svgTextProps={{ pointerEvents: "none" }}>
-            no output
-          </Text>
-        )}
+
+        <PlaneLabels items={labels} view={c.viewBox} ticks={{ x: 1, y: c.yStep }} points={[[x, 0]]} segments={state.showVLine ? [[[x, yLo], [x, yHi]]] : []} />
 
         {canDrag ? (
           <MovablePoint point={[x, 0]} color={cssVar("input")} constrain={([px]) => [snapX(px), 0]} onMove={([px]) => update({ x: snapX(px) })} />

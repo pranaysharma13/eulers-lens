@@ -1,36 +1,16 @@
 "use client";
 
-import { Coordinates, Line, MovablePoint, Plot, Point, Text } from "mafs";
+import { Coordinates, Line, MovablePoint, Plot, Point } from "mafs";
 import { MafsFrame } from "@/components/MafsFrame";
+import { PlaneLabels, type PlaneLabel } from "@/components/PlaneLabels";
 import type { ConceptViewProps } from "@/lib/concepts/types";
 import { fmt } from "@/lib/format";
-import { cssVar, type PaletteName } from "@/lib/palette";
+import { cssVar } from "@/lib/palette";
 import { D_RANGE, HK_RANGE, HK_STEP, VIEW, clamp, f, roots, roundTo, vertexForm, type QuadControl, type QuadState } from "./math";
 
 type Vec = [number, number];
 const n = (x: number) => fmt(x).text;
 const evenLabels = (v: number) => (v % 2 === 0 ? (v < 0 ? `−${-v}` : String(v)) : "");
-
-type Attach = "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw";
-
-/**
- * Mafs's Text puts an "n" label below the point and an "s" label above it (y grows downward in SVG),
- * and both need about 16 px to clear the point. Labels here use compass directions as you would read
- * them ("n" = above), so they are flipped and given room.
- */
-function mafsAttach(attach: Attach | undefined, dist: number): { attach: Attach | undefined; dist: number } {
-  if (!attach) return { attach, dist };
-  const flipped = attach.replace("n", "S").replace("s", "n").replace("S", "s") as Attach;
-  return { attach: flipped, dist: /[ns]/.test(attach) ? Math.max(dist, 16) : dist };
-}
-
-function Label({ at, text, color, attach, dist = 10 }: { at: Vec; text: string; color: PaletteName; attach: Attach; dist?: number }) {
-  return (
-    <Text x={at[0]} y={at[1]} attach={mafsAttach(attach, dist).attach} attachDistance={mafsAttach(attach, dist).dist} color={cssVar(color)} size={14} svgTextProps={{ pointerEvents: "none" }}>
-      {text}
-    </Text>
-  );
-}
 
 const inView = ([x, y]: Vec) => x >= VIEW.x[0] && x <= VIEW.x[1] && y >= VIEW.y[0] && y <= VIEW.y[1];
 
@@ -45,18 +25,38 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<QuadState,
   const label = `The parabola ${vertexForm(state).text}, vertex (${n(h)}, ${n(k)}), ${opens}, ${
     r.count === 2 ? `two real roots ${r.each.map((e) => e.text).join(" and ")}` : r.count === 1 ? `one real root at x = ${r.pmText}` : "no real roots"
   }`;
+
+  const labels: PlaneLabel[] = [];
+  const points: Vec[] = [vertex];
+  const segments: [Vec, Vec][] = [];
+  for (let x = VIEW.x[0]; x < VIEW.x[1]; x += 0.25) segments.push([[x, f(state, x)], [x + 0.25, f(state, x + 0.25)]]);
   // Below the vertex when the parabola opens up (outside the U), above it when it opens down.
-  const vertexLabelAttach = a > 0 ? "s" : "n";
+  labels.push({ at: vertex, text: `vertex (${n(h)}, ${n(k)})${state.showRoots && r.count === 1 ? ": the one root" : ""}`, color: "point", attach: a > 0 ? "s" : "n", gap: 12 });
+  if (state.showRoots && r.count === 2) {
+    // On the side of the x-axis without numbers, where the curve isn't: between the roots when it opens up, outside them when it opens down.
+    r.values.forEach((x, i) => {
+      if (!inView([x, 0])) return;
+      points.push([x, 0]);
+      labels.push({ at: [x, 0], text: `x${i === 0 ? "₁" : "₂"}`, color: "limit", attach: (i === 0) === a > 0 ? "ne" : "nw" });
+    });
+  }
+  if (state.showPair) {
+    points.push([h - state.d, pairY], [pairX, pairY]);
+    segments.push([[h - state.d, pairY], [pairX, pairY]]);
+    labels.push({ at: [h - state.d, pairY], text: `(${n(h - state.d)}, ${n(pairY)})`, color: "output", attach: "w", gap: 12 });
+    labels.push({ at: [pairX, pairY], text: `(${n(pairX)}, ${n(pairY)})`, color: "output", attach: "e", gap: 12 });
+  }
+  if (state.showAxis) {
+    segments.push([[h, VIEW.y[0]], [h, VIEW.y[1]]]);
+    labels.push({ at: [h, a > 0 ? 5 : -5], text: `x = ${n(h)}`, color: "input", attach: h > 3 ? "w" : "e" });
+  }
 
   return (
     <MafsFrame viewBox={VIEW} ratio={(VIEW.y[1] - VIEW.y[0]) / (VIEW.x[1] - VIEW.x[0])} maxHeight={560} preserveAspectRatio="contain" label={label} testId="quad-main">
       <Coordinates.Cartesian subdivisions={false} xAxis={{ lines: 1, labels: evenLabels }} yAxis={{ lines: 1, labels: evenLabels }} />
 
       {state.showAxis && (
-        <>
-          <Line.Segment point1={[h, VIEW.y[0]]} point2={[h, VIEW.y[1]]} color={cssVar("input")} style="dashed" weight={2} opacity={0.8} />
-          <Label at={[h, a > 0 ? 5 : -5]} text={`x = ${n(h)}`} color="input" attach={h > 3 ? "w" : "e"} dist={6} />
-        </>
+        <Line.Segment point1={[h, VIEW.y[0]]} point2={[h, VIEW.y[1]]} color={cssVar("input")} style="dashed" weight={2} opacity={0.8} />
       )}
 
       <Plot.OfX y={(x) => f(state, x)} color={cssVar("curve")} weight={3} />
@@ -65,9 +65,7 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<QuadState,
         <>
           <Line.Segment point1={[h - state.d, pairY]} point2={[pairX, pairY]} color={cssVar("output")} style="dashed" weight={2} />
           <Point x={h - state.d} y={pairY} color={cssVar("output")} />
-          <Label at={[h - state.d, pairY]} text={`(${n(h - state.d)}, ${n(pairY)})`} color="output" attach="w" dist={12} />
           {!isEnabled("dragPair") && <Point x={pairX} y={pairY} color={cssVar("output")} />}
-          <Label at={[pairX, pairY]} text={`(${n(pairX)}, ${n(pairY)})`} color="output" attach="e" dist={12} />
         </>
       )}
 
@@ -75,15 +73,12 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<QuadState,
         r.count === 2 &&
         r.values.map((x, i) =>
           inView([x, 0]) ? (
-            <g key={i}>
-              <Point x={x} y={0} color={cssVar("limit")} />
-              <Label at={[x, 0]} text={`x${i === 0 ? "₁" : "₂"}`} color="limit" attach={a > 0 ? (i === 0 ? "sw" : "se") : i === 0 ? "nw" : "ne"} dist={8} />
-            </g>
+            <Point key={i} x={x} y={0} color={cssVar("limit")} />
           ) : null,
         )}
 
       {!isEnabled("vertex") && <Point x={h} y={k} color={cssVar("point")} />}
-      <Label at={vertex} text={`vertex (${n(h)}, ${n(k)})${state.showRoots && r.count === 1 ? ": the one root" : ""}`} color="point" attach={vertexLabelAttach} dist={18} />
+      <PlaneLabels items={labels} view={VIEW} ticks={{ x: 2, y: 2 }} points={points} segments={segments} />
       {isEnabled("vertex") && <MovablePoint point={vertex} color={cssVar("point")} constrain={snapHK} onMove={([x, y]) => update({ h: x, k: y })} />}
       {state.showPair && isEnabled("dragPair") && (
         <MovablePoint

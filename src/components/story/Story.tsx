@@ -18,6 +18,8 @@ const LINE_PHONE = 0.7;
 const SETTLE_MS = 120;
 /** A Back/Next/keyboard jump ignores the beats it scrolls past for at most this long. */
 const NAV_LOCK_MS = 1500;
+/** Pressing a beat ignores line crossings that were already waiting to settle. */
+const PRESS_LOCK_MS = SETTLE_MS + 80;
 
 function render<S>(c: StepContent<S>, state: S): ReactNode {
   return typeof c === "function" ? c(state) : c;
@@ -252,8 +254,11 @@ export function Story<S, C extends string, K extends keyof S>({
                     const byPointer = pointerInBeat.current;
                     pointerInBeat.current = false;
                     if (active) return;
-                    if (byPointer) goTo(i);
-                    else navigate(i);
+                    if (byPointer) {
+                      // A beat that crossed the line just before the press must not take over from this one.
+                      navLock.current = { target: i, until: performance.now() + PRESS_LOCK_MS };
+                      goTo(i);
+                    } else navigate(i);
                   }}
                   className={`rounded-lg border bg-surface p-5 transition-colors ${
                     active ? "border-fg shadow-[var(--el-shadow-stage)]" : "border-border"

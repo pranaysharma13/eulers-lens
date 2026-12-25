@@ -1,11 +1,12 @@
 "use client";
 
-import { Coordinates, Polygon, Text, Vector, useTransformContext, vec } from "mafs";
+import { Coordinates, Polygon, Text, Vector } from "mafs";
 import { MafsFrame } from "@/components/MafsFrame";
+import { PlaneLabels, tipAttach, type PlaneLabel } from "@/components/PlaneLabels";
 import { TransformedGrid } from "@/components/TransformedGrid";
 import type { ConceptViewProps } from "@/lib/concepts/types";
-import { add, col1, col2, norm, sub } from "@/lib/math/linear2d";
-import { cssVar, type PaletteName } from "@/lib/palette";
+import { add, col1, col2 } from "@/lib/math/linear2d";
+import { cssVar } from "@/lib/palette";
 import {
   areaAtStop,
   firstName,
@@ -19,52 +20,7 @@ import {
   type Vec,
 } from "./math";
 
-type Attach = "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw";
-/** Mafs's Text attach is upside down ("n" puts the label below); labels here use compass directions as read. */
-const flip = (a: Attach) => a.replace("n", "S").replace("s", "n").replace("S", "s") as Attach;
-
-const LABEL_MIN_PX = 16;
-
-interface Label {
-  at: Vec;
-  text: string;
-  color: PaletteName;
-  attach: Attach;
-  opacity?: number;
-}
-
-/** Draws labels in order, skipping one that would sit on an earlier one. */
-function Labels({ items }: { items: Label[] }) {
-  const { viewTransform } = useTransformContext();
-  const px = (p: Vec) => vec.transform(p, viewTransform);
-  const shown: Label[] = [];
-  for (const l of items) if (shown.every((s) => norm(sub(px(s.at), px(l.at))) >= LABEL_MIN_PX)) shown.push(l);
-  return (
-    <>
-      {shown.map((l) => (
-        <Text
-          key={l.text}
-          x={l.at[0]}
-          y={l.at[1]}
-          attach={flip(l.attach)}
-          attachDistance={/[ns]/.test(l.attach) ? 18 : 12}
-          color={cssVar(l.color)}
-          size={15}
-          svgTextProps={{ pointerEvents: "none", opacity: l.opacity }}
-        >
-          {l.text}
-        </Text>
-      ))}
-    </>
-  );
-}
-
-/** A label beside the tip of w, pointing away from the origin. */
-function tipAttach([x, y]: Vec): Attach {
-  const ns = y > 0.3 ? "n" : y < -0.3 ? "s" : "";
-  const ew = x > 0.3 ? "e" : x < -0.3 ? "w" : "";
-  return ((ns + ew) || "n") as Attach;
-}
+const VIEW = { x: [-5, 5] as [number, number], y: [-5, 5] as [number, number] };
 
 export function Visual({ state }: ConceptViewProps<MMState, MMControl>) {
   const M = shownMatrix(state);
@@ -78,15 +34,15 @@ export function Visual({ state }: ConceptViewProps<MMState, MMControl>) {
   const g2 = ghost ? col2(ghost) : null;
   const center: Vec = [(c1[0] + c2[0]) / 2, (c1[1] + c2[1]) / 2];
 
-  const labels: Label[] = [
+  const labels: PlaneLabel[] = [
     { at: c1, text: prefix ? `${prefix}·î` : "î", color: "basisI", attach: tipAttach(c1) },
     { at: c2, text: prefix ? `${prefix}·ĵ` : "ĵ", color: "basisJ", attach: tipAttach(c2) },
-    ...(g1 ? [{ at: g1, text: `${otherName(state)}·î`, color: "basisI", attach: tipAttach(g1), opacity: 0.75 } as Label] : []),
+    ...(g1 ? [{ at: g1, text: `${otherName(state)}·î`, color: "basisI", attach: tipAttach(g1), opacity: 0.75, optional: true } as PlaneLabel] : []),
   ];
 
   return (
     <MafsFrame
-      viewBox={{ x: [-5, 5], y: [-5, 5] }}
+      viewBox={VIEW}
       ratio={1}
       maxHeight={560}
       preserveAspectRatio="contain"
@@ -119,7 +75,13 @@ export function Visual({ state }: ConceptViewProps<MMState, MMControl>) {
         </Text>
       )}
 
-      <Labels items={labels} />
+      <PlaneLabels
+        items={labels.map((l) => ({ ...l, size: 15, gap: 10 }))}
+        view={VIEW}
+        ticks={{ x: 1, y: 1 }}
+        points={g1 && g2 ? [c1, c2, g1, g2] : [c1, c2]}
+        segments={[c1, c2, ...(g1 && g2 ? [g1, g2] : [])].map((t): [Vec, Vec] => [[0, 0], t])}
+      />
 
       <Text x={-4.75} y={4.45} attach="e" attachDistance={0} color={cssVar("point")} size={15} svgTextProps={{ pointerEvents: "none", fontWeight: 600 }}>
         {stageCaption(state)}

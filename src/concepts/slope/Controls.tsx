@@ -23,7 +23,7 @@ const MODES: readonly { value: SlopeMode; label: string }[] = [
 export function Controls({ state, update, isEnabled }: ConceptViewProps<SlopeState, SlopeControl> & { mode: "guided" | "sandbox" }) {
   const isMb = state.mode === "mb";
   const toggles = TOGGLES.filter(([c, key]) => isEnabled(c) && !(isMb && key === "fine"));
-  const any = isEnabled("mode") || (isMb && (isEnabled("m") || isEnabled("b"))) || toggles.length > 0;
+  const any = isEnabled("mode") || (isMb && (isEnabled("m") || isEnabled("b"))) || isEnabled("road") || toggles.length > 0;
   if (!any) return null;
   return (
     <section aria-label="Controls" className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4">
@@ -52,6 +52,19 @@ export function Controls({ state, update, isEnabled }: ConceptViewProps<SlopeSta
           testId={`toggle-${c}`}
         />
       ))}
+      {isEnabled("road") && (
+        <Toggle
+          label={
+            <span className="inline-flex items-center gap-2">
+              <span aria-hidden="true" className="inline-block w-4 border-t-2 border-dashed" style={{ borderColor: cssVar("secant") }} />
+              Road two (5 up, 8 across)
+            </span>
+          }
+          checked={state.other === "two"}
+          onChange={(on) => update({ other: on ? "two" : null })}
+          testId="toggle-road"
+        />
+      )}
     </section>
   );
 }
