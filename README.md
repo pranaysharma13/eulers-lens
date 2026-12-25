@@ -40,6 +40,9 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 | Probability & statistics | Center: mean and median | `/concepts/mean-median` |
 | Probability & statistics | Spread: how far from the middle | `/concepts/spread` |
 | Probability & statistics | Probability: counting equally likely outcomes | `/concepts/probability` |
+| Probability & statistics | Counting: arrangements and choices | `/concepts/counting` |
+| Probability & statistics | Conditional probability: when you already know something | `/concepts/conditional-probability` |
+| Probability & statistics | Expected value: the average you play for | `/concepts/expected-value` |
 
 The home page (`/`) introduces the site with a helix you can turn: one object that is a circle, a sine wave and a cosine wave depending on where you look from. The library (`/learn`) lists every concept by level, with a search box.
 
@@ -127,5 +130,5 @@ Use colors only through the names in `src/lib/palette.ts`, and show live numbers
 | 1 | Framework, the derivative, a matrix as a transformation | Done |
 | 2 | The rest of calculus (limits, integral, fundamental theorem) and linear algebra (vectors, determinant, eigenvectors) | Done |
 | 3 | Foundations, algebra, trigonometry, plus the dot product and matrix multiplication | Done |
-| 4 | Probability and statistics: mean and median, spread and probability are done; counting, conditional probability, expected value, the binomial and the normal curve are next | In progress |
+| 4 | Probability and statistics: mean and median, spread, probability, counting, conditional probability and expected value are done; the binomial and the normal curve are next | In progress |
 | 5 | Advanced: complex numbers, Euler's formula, Fourier series, gradient descent, slope fields | Planned |

@@ -5,12 +5,15 @@
 import { createElement, type ReactElement } from "react";
 import { LensGlyph } from "@/components/glyph/LensGlyph";
 import type { GlyphComponent } from "@/components/glyph/kit";
+import { Glyph as conditionalProbability } from "@/concepts/conditional-probability/glyph";
 import { Glyph as continuity } from "@/concepts/continuity/glyph";
 import { Glyph as coordinatePlane } from "@/concepts/coordinate-plane/glyph";
+import { Glyph as counting } from "@/concepts/counting/glyph";
 import { Glyph as derivative } from "@/concepts/derivative/glyph";
 import { Glyph as determinant } from "@/concepts/determinant/glyph";
 import { Glyph as dotProduct } from "@/concepts/dot-product/glyph";
 import { Glyph as eigenvectors } from "@/concepts/eigenvectors/glyph";
+import { Glyph as expectedValue } from "@/concepts/expected-value/glyph";
 import { Glyph as functions } from "@/concepts/functions/glyph";
 import { Glyph as fundamentalTheorem } from "@/concepts/fundamental-theorem/glyph";
 import { Glyph as integralAsArea } from "@/concepts/integral-as-area/glyph";
@@ -47,6 +50,9 @@ const GLYPHS: Readonly<Record<string, GlyphComponent>> = {
   "mean-median": meanMedian,
   spread,
   probability,
+  counting,
+  "conditional-probability": conditionalProbability,
+  "expected-value": expectedValue,
 };
 
 /** The concept's glyph as an element (the lens glyph when it has none). */
