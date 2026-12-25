@@ -4,12 +4,15 @@
  * one lazily loaded chunk per concept), and the
  * compiler checks that the two lists match.
  */
+import { meta as conditionalProbability } from "@/concepts/conditional-probability/meta";
 import { meta as continuity } from "@/concepts/continuity/meta";
 import { meta as coordinatePlane } from "@/concepts/coordinate-plane/meta";
+import { meta as counting } from "@/concepts/counting/meta";
 import { meta as derivative } from "@/concepts/derivative/meta";
 import { meta as determinant } from "@/concepts/determinant/meta";
 import { meta as dotProduct } from "@/concepts/dot-product/meta";
 import { meta as eigenvectors } from "@/concepts/eigenvectors/meta";
+import { meta as expectedValue } from "@/concepts/expected-value/meta";
 import { meta as functions } from "@/concepts/functions/meta";
 import { meta as fundamentalTheorem } from "@/concepts/fundamental-theorem/meta";
 import { meta as integralAsArea } from "@/concepts/integral-as-area/meta";
@@ -51,6 +54,9 @@ export const CONCEPT_METAS = [
   meanMedian,
   spread,
   probability,
+  counting,
+  conditionalProbability,
+  expectedValue,
 ] as const;
 
 export type RegisteredSlug = (typeof CONCEPT_METAS)[number]["slug"];

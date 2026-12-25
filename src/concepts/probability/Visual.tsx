@@ -1,11 +1,11 @@
 "use client";
 
-import { useTransformContext, vec } from "mafs";
 import { useState, type KeyboardEvent, type ReactNode } from "react";
 import { Bars } from "@/components/Bars";
 import { MafsFrame } from "@/components/MafsFrame";
 import type { ConceptViewProps } from "@/lib/concepts/types";
 import { fmt } from "@/lib/format";
+import { usePixelFrame } from "@/lib/hooks/usePixelFrame";
 import { cssVar } from "@/lib/palette";
 import { ALL, TOTALS, chance, dice, tally, toggle, toggleTotal, totalOf, withTotal, type ProbControl, type ProbState } from "./math";
 
@@ -20,14 +20,6 @@ const PIPS: Record<number, readonly (readonly [number, number])[]> = {
   5: [[-1, -1], [1, 1], [-1, 1], [1, -1], [0, 0]],
   6: [[-1, -1], [1, 1], [-1, 1], [1, -1], [-1, 0], [1, 0]],
 };
-
-/** The picture's corners in SVG pixels (the plane itself is just a frame here). */
-function useFrame() {
-  const { viewTransform } = useTransformContext();
-  const [left, bottom] = vec.transform([0, 0], viewTransform);
-  const [right, top] = vec.transform([1, 1], viewTransform);
-  return { left, right, top, bottom, width: right - left, height: bottom - top };
-}
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
@@ -92,7 +84,7 @@ function useRoving(count: number) {
 const FOCUS = { cursor: "pointer" } as const;
 
 function OneDie({ state, update, isEnabled }: Props) {
-  const f = useFrame();
+  const f = usePixelFrame();
   const size = Math.min((f.width - 28) / 6, 96);
   const x0 = (f.left + f.right) / 2 - 3 * size;
   const y = (f.top + f.bottom) / 2 - size / 2;
@@ -122,7 +114,7 @@ function OneDie({ state, update, isEnabled }: Props) {
 }
 
 function TwoDice({ state, update, isEnabled }: Props) {
-  const f = useFrame();
+  const f = usePixelFrame();
   const { t, event } = state;
   const live = isEnabled("pick") && (t === 0 || t === 1);
   const byColumn = t === 1;

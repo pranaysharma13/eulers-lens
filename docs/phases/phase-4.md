@@ -17,6 +17,14 @@ Books are reference only, used for accuracy, topic order and which theory to inc
 - The square with the average area is drawn from the mean, over the other squares, not beside them, so the picture fits a phone. Its side is labeled along the edge of the picture.
 - Text about simulated rolls is worked out from the run on screen. It never promises that 7 comes out on top.
 
+## Changes made while building PR 4b
+
+- **Counting, pictures:** trees only for the small cases (12 outfits, 24 book orders). The 336 topping picks are dots that gather into 56 blocks of 6, because a tree with 336 ends is unreadable on a phone.
+- **Conditional probability, picture:** 1000 people from the start, not a unit square. At 1 in 100 the "sick" strip of the square is about 3 px wide on a phone. The 108 flagged people form 12 columns of 9, and the 9 sick people fill one column.
+- **Conditional probability, question:** shortened to two sentences, and it says "in a routine check", since symptoms would change the answer.
+- **Second test:** a town of 10,000, so every group is whole: 1080 flagged once, 81 sick and 99 healthy flagged twice, 81/180 = 45%. This needs the two tests' mistakes to be independent among the sick and, separately, among the healthy. The page says so.
+- **Challenges:** "a 10 that isn't next to the edge of the triangle" (a challenge can't check two answers in a row); "a test that flags 90% of the sick and still tells you nothing" (a story step already shows the coin-flip test); "a fair game whose standard deviation is exactly 1" (instead of comparing two games on one screen).
+
 ---
 
 ## Delivery

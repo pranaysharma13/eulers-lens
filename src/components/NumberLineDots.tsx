@@ -12,6 +12,10 @@ type Vec = [number, number];
 const DOT_R = 7;
 const GRAB_R = 24;
 const STACK_GAP = 18;
+/** The same for dots that carry a mark, which need room for it. */
+const MARK_R = 10;
+const MARK_GAP = 22;
+const radiusOf = (row: DotRow) => (row.marks ? MARK_R : DOT_R);
 
 /** Two values are in the same stack when they are equal, apart from float noise. */
 const sameSpot = (a: number, b: number) => Math.abs(a - b) < 1e-9;
@@ -39,13 +43,17 @@ export interface DotRow {
   /** Stacks grow upward (1, default) or downward (−1) from the line. */
   side?: 1 | -1;
   color?: PaletteName;
+  /** A short text inside each dot, such as the face of a die. The dots are drawn a little bigger. */
+  marks?: readonly string[];
+  /** Draws a ring around this dot (its index in `values`). */
+  ring?: number;
 }
 
 interface DotRowsProps {
   rows: readonly DotRow[];
   /** The line's height in SVG pixels. */
   y: number;
-  /** Pixels between the line and the middle of the lowest dot. */
+  /** Pixels between the line and the middle of the lowest dot (default: just above the line). */
   lift?: number;
   /** Room for a stack, in pixels: tall stacks are squeezed to fit. */
   room: number;
@@ -64,7 +72,7 @@ interface DotRowsProps {
  * phone can still be told apart (a plain Mafs point grabs everything within 30 px). In a stack only the top
  * dot moves, since the dots in it are equal. Each movable dot is a slider for the keyboard and screen readers.
  */
-export function DotRows({ rows, y, lift = DOT_R + 2, room, range, step, describe, onMove, onDragChange }: DotRowsProps) {
+export function DotRows({ rows, y, lift: givenLift, room, range, step, describe, onMove, onDragChange }: DotRowsProps) {
   const { viewTransform } = useTransformContext();
   const [lastMoved, setLastMoved] = useState<{ row: string; index: number } | null>(null);
   const [dragging, setDragging] = useState(false);
@@ -81,7 +89,9 @@ export function DotRows({ rows, y, lift = DOT_R + 2, room, range, step, describe
     const top = lastMoved?.row === row.id ? lastMoved.index : undefined;
     const levels = row.levels ?? stackLevels(row.values, top);
     const highest = Math.max(1, ...levels);
-    const gap = Math.min(STACK_GAP, Math.max(4, (room - lift - DOT_R) / highest));
+    const r = radiusOf(row);
+    const lift = givenLift ?? r + 2;
+    const gap = Math.min(row.marks ? MARK_GAP : STACK_GAP, Math.max(4, (room - lift - r) / highest));
     return {
       row,
       dots: row.values.map((v, index) => ({
@@ -164,6 +174,7 @@ export function DotRows({ rows, y, lift = DOT_R + 2, room, range, step, describe
       {drawn.flatMap(({ row, dots }) =>
         dots.map((d) => {
           const color = cssVar(row.color ?? "point");
+          const r = radiusOf(row);
           const live = onMove !== undefined && d.isTop;
           const slider = live
             ? {
@@ -188,9 +199,15 @@ export function DotRows({ rows, y, lift = DOT_R + 2, room, range, step, describe
               style={{ ["--movable-point-color" as string]: color, ...(dragging ? { cursor: "grabbing" } : {}) }}
             >
               {onMove && <circle cx={d.x} cy={d.y} r={GRAB_R} style={{ fill: "transparent" }} />}
-              {live && <circle cx={d.x} cy={d.y} r={DOT_R + 5} style={{ fill: color, fillOpacity: 0.2 }} pointerEvents="none" />}
-              {live && <circle cx={d.x} cy={d.y} r={DOT_R + 8} className="mafs-movable-point-focus" pointerEvents="none" />}
-              <circle cx={d.x} cy={d.y} r={DOT_R} style={{ fill: color, stroke: "var(--mafs-bg)", strokeWidth: 1.5 }} pointerEvents="none" />
+              {live && <circle cx={d.x} cy={d.y} r={r + 5} style={{ fill: color, fillOpacity: 0.2 }} pointerEvents="none" />}
+              {live && <circle cx={d.x} cy={d.y} r={r + 8} className="mafs-movable-point-focus" pointerEvents="none" />}
+              {row.ring === d.index && <circle cx={d.x} cy={d.y} r={r + 3.5} style={{ fill: "none", stroke: cssVar("area"), strokeWidth: 3 }} pointerEvents="none" data-ring={d.index} />}
+              <circle cx={d.x} cy={d.y} r={r} style={{ fill: color, stroke: "var(--mafs-bg)", strokeWidth: 1.5 }} pointerEvents="none" />
+              {row.marks && (
+                <text x={d.x} y={d.y + 0.5} fontSize={12} fontWeight={600} textAnchor="middle" dominantBaseline="central" style={{ fill: "var(--mafs-bg)" }} pointerEvents="none">
+                  {row.marks[d.index]}
+                </text>
+              )}
             </g>
           );
         }),
