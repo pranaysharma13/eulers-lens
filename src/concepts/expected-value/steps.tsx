@@ -170,7 +170,7 @@ export const steps: readonly Step[] = [
     body: (
       <p>
         If money is the only reason to play, no: the game costs you 1/6 of a dollar each time, on average. A $6 prize would make it fair, and
-        anything above $6 would put the odds on your side. Of course you may still think that the fun is worth 17 cents. The expected value
+        with anything above $6 you would win on average. Of course you may still think that the fun is worth 17 cents. The expected value
         doesn&rsquo;t tell you what to do. It tells you the price.
       </p>
     ),
