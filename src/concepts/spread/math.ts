@@ -1,6 +1,7 @@
 // Pure math for the spread page. No React, so Node can check it.
 // Trips are whole minutes, so sums, variances and standard deviations are exact.
 
+import { fmt } from "@/lib/format";
 import { fraction, sqrtOfFraction, type Fraction, type FractionSqrt } from "@/lib/math/exact";
 
 export type Row = "A" | "B";
@@ -37,36 +38,60 @@ const round2 = (x: number) => Math.round(x * 100) / 100;
 /** Bus A's trips as drawn. */
 export const shownA = (s: SpreadState): number[] => s.a.map((x) => round2(PIVOT + s.stretch * (x - PIVOT) + s.shift));
 
-export interface Stats {
-  n: number;
-  /** Exact, except while an animation runs (then `exact` is false and only the numbers are used). */
-  exact: boolean;
-  mean: Fraction;
-  variance: Fraction;
-  sd: FractionSqrt;
-  range: number;
-  /** The average distance from the mean, ignoring signs. */
-  average: Fraction;
+/** A number ready to show. `rel` goes with `decimal`; `moving` marks a value read in the middle of an animation. */
+export interface Shown {
+  value: number;
+  text: string;
+  decimal: string;
+  rel: "=" | "≈";
+  full: string;
+  moving?: true;
 }
 
-export function statsOf(xs: readonly number[]): Stats {
+interface StatsBase<F extends Shown, R extends Shown> {
+  n: number;
+  mean: F;
+  variance: F;
+  sd: R;
+  range: number;
+  /** The average distance from the mean, ignoring signs. */
+  average: F;
+}
+export type ExactStats = StatsBase<Fraction, FractionSqrt> & { exact: true };
+/** Whole minutes give exact statistics. Between them (only while an animation runs) they are rounded and say "≈". */
+export type Stats = ExactStats | (StatsBase<Shown, Shown> & { exact: false });
+
+const rangeOf = (xs: readonly number[]) => round2(Math.max(...xs) - Math.min(...xs));
+
+/** For whole minutes only. */
+export function exactStats(xs: readonly number[]): ExactStats {
   const n = xs.length;
-  const exact = xs.every(Number.isInteger);
-  // Between whole minutes (animation frames only) work with rounded values, so the numbers stay cheap.
-  const v = exact ? xs : xs.map(Math.round);
-  const S = v.reduce((p, x) => p + x, 0);
-  const Q = v.reduce((p, x) => p + x * x, 0);
+  const S = xs.reduce((p, x) => p + x, 0);
+  const Q = xs.reduce((p, x) => p + x * x, 0);
   // Variance = Q/n − (S/n)² = (nQ − S²)/n².
   const V = n * Q - S * S;
   return {
     n,
-    exact,
+    exact: true,
     mean: fraction(S, n)!,
     variance: fraction(V, n * n)!,
     sd: sqrtOfFraction(V, n * n),
-    range: Math.max(...v) - Math.min(...v),
-    average: fraction(v.reduce((p, x) => p + Math.abs(n * x - S), 0), n * n)!,
+    range: rangeOf(xs),
+    average: fraction(xs.reduce((p, x) => p + Math.abs(n * x - S), 0), n * n)!,
   };
+}
+
+function moving(value: number): Shown {
+  const { text } = fmt(value);
+  return { value, text: `≈ ${text}`, decimal: text, rel: "≈", full: `≈ ${text}`, moving: true };
+}
+
+export function statsOf(xs: readonly number[]): Stats {
+  if (xs.every(Number.isInteger)) return exactStats(xs);
+  const n = xs.length;
+  const { mean, sd } = shape(xs);
+  const average = xs.reduce((p, x) => p + Math.abs(x - mean), 0) / n;
+  return { n, exact: false, mean: moving(mean), variance: moving(sd * sd), sd: moving(sd), range: rangeOf(xs), average: moving(average) };
 }
 
 /** Mean and standard deviation as plain numbers, for drawing (also between whole minutes). */
@@ -75,15 +100,19 @@ export function shape(xs: readonly number[]): { mean: number; sd: number } {
   return { mean, sd: Math.sqrt(xs.reduce((p, x) => p + (x - mean) ** 2, 0) / xs.length) };
 }
 
-/** "= 5√2 ≈ 7.071", "= 2", "= 3/2 = 1.5". */
-export const eqFull = (f: { full: string }) => `= ${f.full}`;
+/** "= 5√2 ≈ 7.071", "= 2", "= 3/2 = 1.5"; "≈ 21.5" while the dots are moving. */
+export const eqFull = (f: Shown) => (f.moving ? f.full : `= ${f.full}`);
 
-/** The signed distance x − mean: "−2", "+1/3", "0". */
-export function signedText(x: number, mean: Fraction): string {
-  const d = fraction(x * mean.den - mean.num, mean.den)!;
-  return `${d.num > 0 ? "+" : ""}${d.text}`;
+/** The signed distance x − mean: "−2", "+1/3", "0"; "≈ +1.5" while the dots are moving. */
+export function distanceText(x: number, s: Stats): string {
+  const d = s.exact ? fraction(x * s.mean.den - s.mean.num, s.mean.den)! : moving(x - s.mean.value);
+  const sign = d.value > 0 && d.decimal !== "0" ? "+" : "";
+  return s.exact ? `${sign}${d.text}` : `≈ ${sign}${d.decimal}`;
 }
-export const squaredDistance = (x: number, mean: Fraction): Fraction => fraction((x * mean.den - mean.num) ** 2, mean.den ** 2)!;
+/** The area of the square on that distance: "4", "1/9"; "≈ 2.25" while the dots are moving. */
+export function areaText(x: number, s: Stats): string {
+  return s.exact ? fraction((x * s.mean.den - s.mean.num) ** 2, s.mean.den ** 2)!.text : moving((x - s.mean.value) ** 2).text;
+}
 
 export function normalize(next: SpreadState): SpreadState {
   const trips = (xs: readonly number[]) => {

@@ -1,7 +1,7 @@
 import { Formula } from "@/components/Formula";
 import { Predict } from "@/components/story/Predict";
 import type { GuidedStep } from "@/lib/concepts/types";
-import { BUS_A, BUS_B, BUS_C, eqFull, shownA, signedText, squaredDistance, statsOf, type SpreadControl, type SpreadState } from "./math";
+import { BUS_A, BUS_B, BUS_C, areaText, distanceText, eqFull, shownA, statsOf, type SpreadControl, type SpreadState } from "./math";
 
 type Step = GuidedStep<SpreadState, SpreadControl, keyof SpreadState>;
 
@@ -78,8 +78,8 @@ export const steps: readonly Step[] = [
       const st = A(s);
       return (
         <span data-testid="notice-live">
-          Distances: {inOrder(shownA(s)).map((x) => signedText(x, st.mean)).join(", ")}, which add to 0. Areas:{" "}
-          {inOrder(shownA(s)).map((x) => squaredDistance(x, st.mean).text).join(", ")}.
+          Distances: {inOrder(shownA(s)).map((x) => distanceText(x, st)).join(", ")}, which add to 0. Areas:{" "}
+          {inOrder(shownA(s)).map((x) => areaText(x, st)).join(", ")}.
         </span>
       );
     },
@@ -174,7 +174,7 @@ export const steps: readonly Step[] = [
     title: "Back to the question",
     body: (
       <p>
-        Measured by standard deviation, bus B is exactly 5 times less predictable: 5√2 against √2 minutes. And the number means
+        Measured by standard deviation, bus B is exactly 5 times as spread out as bus A: 5√2 against √2 minutes. And the number means
         something. Bus A&rsquo;s trips typically land within a minute or two of 20, and bus B&rsquo;s are often 5 or 10 minutes off. For the
         train, the average was never the problem. Next: when you can&rsquo;t know what will happen, how do you say how likely it is?
       </p>

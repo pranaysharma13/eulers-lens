@@ -7,7 +7,7 @@ import { DotRows, LineAxis } from "@/components/NumberLineDots";
 import { PlaneLabels, type PlaneLabel } from "@/components/PlaneLabels";
 import type { ConceptViewProps } from "@/lib/concepts/types";
 import { cssVar } from "@/lib/palette";
-import { RANGE, VIEW_RATIO, eqFull, shape, shownA, signedText, squaredDistance, statsOf, viewFor, type SpreadControl, type SpreadState, type View } from "./math";
+import { RANGE, VIEW_RATIO, areaText, distanceText, eqFull, shape, shownA, statsOf, viewFor, type SpreadControl, type SpreadState, type View } from "./math";
 
 type Vec = [number, number];
 type Props = ConceptViewProps<SpreadState, SpreadControl>;
@@ -55,12 +55,12 @@ function Picture({ state, update, isEnabled, view, hold }: Props & { view: View;
       const crowded = spots.some((x, i) => i > 0 && (x - spots[i - 1]) * unit < 32);
       spots.forEach((x, i) => {
         const h = 12 + 18 * r.xs.filter((w) => w === x).length + (crowded && i % 2 === 1 ? 17 : 0);
-        free.push({ at: [x, plane(s * h)], text: signedText(x, r.stats.mean), color: "area", attach, gap: 2, size: 14, optional: true });
+        free.push({ at: [x, plane(s * h)], text: distanceText(x, r.stats), color: "area", attach, gap: 2, size: 14, optional: true });
       });
     }
     // The mean goes above (or below) the tallest stack when nothing else is drawn there.
     if (!state.showSquares && !state.showDistances && !state.showRange && !state.showSd)
-      free.push({ at: [r.mean, plane(s * Math.max(42, 18 * stack + 8))], text: `mean ${r.stats.mean.rel === "≈" && r.stats.mean.den !== 1 ? "≈" : "="} ${r.stats.mean.decimal}`, color: "output", attach, gap: 3, size: 15 });
+      free.push({ at: [r.mean, plane(s * Math.max(42, 18 * stack + 8))], text: `mean ${r.stats.mean.rel} ${r.stats.mean.decimal}`, color: "output", attach, gap: 3, size: 15 });
   }
 
   const width = view.x[1] - view.x[0];
@@ -100,14 +100,14 @@ function Picture({ state, update, isEnabled, view, hold }: Props & { view: View;
           r.stats.exact
             ? [...new Set(r.xs)].map((x) => {
                 const d = x - r.mean;
-                const area = squaredDistance(x, r.stats.mean);
+                const area = areaText(x, r.stats);
                 // With the distances on, a small square's area would run into them and read as one number (−1 and 1 as −11).
                 const clear = state.showDistances ? 18 * r.xs.filter((w) => w === x).length + 68 : 30;
-                if (Math.abs(d) * unit < clear || area.text.length * 8 + 14 > Math.abs(d) * unit) return null;
+                if (Math.abs(d) * unit < clear || area.length * 8 + 14 > Math.abs(d) * unit) return null;
                 const [cx, cy] = px([x, r.side * Math.abs(d)]);
                 return (
                   <text key={`${r.id}${x}`} x={cx - Math.sign(d) * 6} y={cy + r.side * 12} fontSize={13} textAnchor={d > 0 ? "end" : "start"} dominantBaseline="central" className="mafs-shadow" style={{ fill: cssVar("area") }} pointerEvents="none" data-square={r.id}>
-                    {area.text}
+                    {area}
                   </text>
                 );
               })

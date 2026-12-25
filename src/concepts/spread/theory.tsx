@@ -8,7 +8,7 @@ import type { SpreadState } from "./math";
 export const theory: ConceptTheory<SpreadState> = {
   answer: (
     <p>
-      <strong>Exactly 5 times</strong>, measured by standard deviation: 5√2 ≈ 7.071 minutes for bus B and √2 ≈ 1.414 minutes for bus A.
+      <strong>Its standard deviation is exactly 5 times as big</strong>: 5√2 ≈ 7.071 minutes for bus B and √2 ≈ 1.414 minutes for bus A.
       The range (20 and 4) and the average distance from the mean (6 and 1.2) also give 5 here, because every distance is 5 times as
       big. The variance (50 and 2) gives 25, because it measures areas.
     </p>

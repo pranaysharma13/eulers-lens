@@ -77,7 +77,7 @@ export const steps: readonly Step[] = [
     body: (
       <p>
         Now let the transformation from the question act. It sends î to (2, 1) and ĵ to (−1, 1). Write those two landing spots
-        side by side, each as a column, and you have a <em>matrix</em>: A = <SmallMatrix r1={[2, -1]} r2={[1, 1]} />, listed row by row. That is all a
+        side by side, each as a column, and you have a <em>matrix</em>: A = <SmallMatrix r1={[2, -1]} r2={[1, 1]} />. That is all a
         2×2 matrix is, a note of where the two arrows land. Column 1 is A·î and column 2 is A·ĵ.
       </p>
     ),

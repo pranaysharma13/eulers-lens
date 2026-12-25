@@ -13,7 +13,7 @@ Books are reference only, used for accuracy, topic order and which theory to inc
 - The dots on a number line do their own dragging and pick the nearest dot. Mafs points grab everything within 30 px, and the bus trips sit 15 px apart on a phone.
 - The dice page has one picture: the 36 squares of the grid slide into 11 columns, one per total, and become the bar chart.
 - Mean and median starts Explore from $10, $20, $30, $40 and $100. The spec's "move two dots" challenge has no solution from nine friends at $20 and one at $200.
-- "Exactly 5 times less predictable" is said of the standard deviation. The range and the average distance also give 5, and the variance gives 25.
+- "Exactly 5 times" is said of the standard deviation. The range and the average distance also give 5, and the variance gives 25.
 - The square with the average area is drawn from the mean, over the other squares, not beside them, so the picture fits a phone. Its side is labeled along the edge of the picture.
 - Text about simulated rolls is worked out from the run on screen. It never promises that 7 comes out on top.
 
