@@ -5,6 +5,7 @@
 import { createElement, type ReactElement } from "react";
 import { LensGlyph } from "@/components/glyph/LensGlyph";
 import type { GlyphComponent } from "@/components/glyph/kit";
+import { Glyph as binomial } from "@/concepts/binomial/glyph";
 import { Glyph as conditionalProbability } from "@/concepts/conditional-probability/glyph";
 import { Glyph as continuity } from "@/concepts/continuity/glyph";
 import { Glyph as coordinatePlane } from "@/concepts/coordinate-plane/glyph";
@@ -21,6 +22,7 @@ import { Glyph as limits } from "@/concepts/limits/glyph";
 import { Glyph as matrixMultiplication } from "@/concepts/matrix-multiplication/glyph";
 import { Glyph as matrixTransformation } from "@/concepts/matrix-transformation/glyph";
 import { Glyph as meanMedian } from "@/concepts/mean-median/glyph";
+import { Glyph as normalDistribution } from "@/concepts/normal-distribution/glyph";
 import { Glyph as probability } from "@/concepts/probability/glyph";
 import { Glyph as pythagoreanTheorem } from "@/concepts/pythagorean-theorem/glyph";
 import { Glyph as quadratics } from "@/concepts/quadratics/glyph";
@@ -53,6 +55,8 @@ const GLYPHS: Readonly<Record<string, GlyphComponent>> = {
   counting,
   "conditional-probability": conditionalProbability,
   "expected-value": expectedValue,
+  binomial,
+  "normal-distribution": normalDistribution,
 };
 
 /** The concept's glyph as an element (the lens glyph when it has none). */

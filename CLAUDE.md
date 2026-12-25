@@ -150,5 +150,5 @@ Full spec: `teaching-format-spec.md` (project files). Guiding principle: visitor
 - [x] Phase 1: framework + Derivative + Matrix-as-transformation (`docs/phases/phase-1.md`)
 - [x] Phase 2: rest of calculus + linear algebra
 - [x] Phase 3: foundations, algebra, trig
-- [ ] Phase 4: probability and statistics
+- [x] Phase 4: probability and statistics
 - [ ] Phase 5: advanced (complex numbers, Euler's formula, Fourier, gradient descent, slope fields)

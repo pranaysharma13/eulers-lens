@@ -25,6 +25,18 @@ Books are reference only, used for accuracy, topic order and which theory to inc
 - **Second test:** a town of 10,000, so every group is whole: 1080 flagged once, 81 sick and 99 healthy flagged twice, 81/180 = 45%. This needs the two tests' mistakes to be independent among the sick and, separately, among the healthy. The page says so.
 - **Challenges:** "a 10 that isn't next to the edge of the triangle" (a challenge can't check two answers in a row); "a test that flags 90% of the sick and still tells you nothing" (a story step already shows the coin-flip test); "a fair game whose standard deviation is exactly 1" (instead of comparing two games on one screen).
 
+## Changes made while building PR 4c
+
+- **Binomial, question:** two sentences instead of three.
+- **Binomial, picture:** pegs and bars side by side don't fit a phone, so they are separate pictures. The pegs (up to 10 flips) have the pile of dropped balls under them, with dashed outlines for the expected numbers. The bars stand alone and go up to 100 flips, not 50, so the 100-flip numbers can be checked in Explore.
+- **More flips:** "close to half gets more likely" is true in steps of 10 flips, not in steps of 1 (40% to 60% heads: 0.656 at 10 flips, 0.451 at 11). That step moves in tens.
+- **Standard deviation of the binomial:** linearity gives the mean only. The proof adds the missing step, that the cross terms vanish because the flips are independent.
+- **Normal curve, bounds:** they move in steps of 0.2 cm, because the 95% challenge has no solution at SD 10 in steps of 0.5 or 1 cm.
+- **Normal curve, "≈":** half the area on each side of the mean, the total and a range of width 0 are exact and say "=". Every other area says "≈".
+- **Normal curve, extra step:** how much rarer 200 and 210 cm are than 190 cm, drawn as one marked dot in a crowd of 44, 741 and 31,574.
+- **Challenges:** "standard deviation exactly 2" asks for an unfair coin, because 16 fair flips already solve the first challenge. "Below 1/5" also asks to select the matching number of heads.
+- **Shared code:** each page draws its own bars, so the `Bars` component and the dice page are unchanged. `usePixelFrame` takes an optional x-range, and `src/lib/share.ts` writes a chance as text ("=" only when exact).
+
 ---
 
 ## Delivery
