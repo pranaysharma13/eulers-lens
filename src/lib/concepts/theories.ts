@@ -16,6 +16,7 @@ import { theory as dotProduct } from "@/concepts/dot-product/theory";
 import { theory as eigenvectors } from "@/concepts/eigenvectors/theory";
 import { theory as eulersFormula } from "@/concepts/eulers-formula/theory";
 import { theory as expectedValue } from "@/concepts/expected-value/theory";
+import { theory as fourierSeries } from "@/concepts/fourier-series/theory";
 import { theory as functions } from "@/concepts/functions/theory";
 import { theory as fundamentalTheorem } from "@/concepts/fundamental-theorem/theory";
 import { theory as integralAsArea } from "@/concepts/integral-as-area/theory";
@@ -29,6 +30,7 @@ import { theory as pythagoreanTheorem } from "@/concepts/pythagorean-theorem/the
 import { theory as quadratics } from "@/concepts/quadratics/theory";
 import { theory as sineWaves } from "@/concepts/sine-waves/theory";
 import { theory as slope } from "@/concepts/slope/theory";
+import { theory as slopeFields } from "@/concepts/slope-fields/theory";
 import { theory as spread } from "@/concepts/spread/theory";
 import { theory as unitCircle } from "@/concepts/unit-circle/theory";
 import { theory as vectors } from "@/concepts/vectors/theory";
@@ -80,4 +82,6 @@ export const THEORIES: Partial<Record<RegisteredSlug, ConceptTheory<unknown>>> =
   "sine-waves": sineWaves,
   "complex-numbers": complexNumbers,
   "eulers-formula": eulersFormula,
+  "fourier-series": fourierSeries,
+  "slope-fields": slopeFields,
 };

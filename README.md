@@ -48,6 +48,8 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 | Probability & statistics | The normal curve | `/concepts/normal-distribution` |
 | Advanced | Complex numbers: turning with arithmetic | `/concepts/complex-numbers` |
 | Advanced | Euler's formula: a walk around the circle | `/concepts/eulers-formula` |
+| Advanced | Fourier series: building waves from sine waves | `/concepts/fourier-series` |
+| Advanced | Slope fields: following the arrows of change | `/concepts/slope-fields` |
 
 The home page (`/`) introduces the site with a helix you can turn: one object that is a circle, a sine wave and a cosine wave depending on where you look from. The library (`/learn`) lists every concept by level, with a search box.
 

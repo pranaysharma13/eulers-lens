@@ -1,7 +1,6 @@
 /** Titles for referenced concepts that aren't built yet (shown as "coming soon"). */
 export const PLANNED_TITLES: Readonly<Record<string, string>> = {
-  "fourier-series": "Fourier series",
-  "slope-fields": "Slope fields",
+  gradient: "Partial derivatives and the gradient",
 };
 
 /** "integral-as-area" → "Integral as area" */
