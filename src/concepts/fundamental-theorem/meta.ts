@@ -13,6 +13,6 @@ export const meta = {
   // Two stacked panels can't fit half a phone screen, so phones use the one-card stepper.
   phoneStory: "stepper",
   prerequisites: ["derivative", "integral-as-area"],
-  next: [],
+  next: ["slope-fields"],
   tags: ["calculus", "fundamental theorem", "FTC", "antiderivative", "accumulation", "integral", "derivative", "area"],
 } as const satisfies ConceptMeta;

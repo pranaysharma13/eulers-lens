@@ -27,6 +27,20 @@ Books are reference only, used for accuracy, topic order and which theory to inc
 
 ---
 
+## Changes made while building PR 5b
+
+The build plan for PR 5b was approved on 2026-12-25 with these changes to the spec below. Where the two differ, this list is right.
+
+- **Tea question.** "Each minute its temperature falls by a tenth of its difference from the room", read word for word, gives 44.41 °C, which is the answer of Euler's method. The page now says that the tea cools "at every moment at a rate of one tenth of the gap to the room per minute", which gives 20 + 70/e ≈ 45.75 °C. The difference between the two readings is part of the story.
+- **Fourier question.** A light that is on or off is a wave between 0 and 1, but every number in the spec is for a wave between −1 and 1. The question now uses a signal that jumps between −1 and 1.
+- **Fourier title.** "Building waves from sine waves" instead of "building any wave": sine waves alone don't build every wave. Theory says which waves are covered and that others need cosines too.
+- **"Multiply and average"** gives half the amount, because sin² averages 1/2 (for sin 5x: 2/(5π), not 4/(5π)). The page doubles the average and shows why.
+- **Bars** go from k = 1 to 20, because ten waves of the square wave reach sin 19x. Longer sums use a row from 1 to 100.
+- **Second slope field challenge.** "Start where Euler's method lands closest" had the same answer as the first challenge (20 °C). The new one: start at t = 0 and pass exactly through (2, 3) for y′ = t.
+- **Why the cooling curve is an exponential.** Differentiating the formula needs the chain rule, which no page teaches yet. Theory uses the limit from the page on Euler's formula and the derivative of eˣ at 0 instead.
+- **A fourth field**, y′ = t − y, in Explore: in all fields of the spec, the slope depends on only one of the two variables.
+- **`ode.ts`** holds only Euler's method. All four fields have an exact formula, so no fine-step reference solution is needed.
+
 ## Delivery
 
 Three PRs, built one after the other, each from the latest `main`. Branch names say what the PR does (the owner's rule from 2026-12-25), for example `phase-5a-waves-complex-euler`, `phase-5b-fourier-slope-fields` and `phase-5c-gradient-descent`.

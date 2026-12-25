@@ -16,6 +16,7 @@ import { meta as dotProduct } from "@/concepts/dot-product/meta";
 import { meta as eigenvectors } from "@/concepts/eigenvectors/meta";
 import { meta as eulersFormula } from "@/concepts/eulers-formula/meta";
 import { meta as expectedValue } from "@/concepts/expected-value/meta";
+import { meta as fourierSeries } from "@/concepts/fourier-series/meta";
 import { meta as functions } from "@/concepts/functions/meta";
 import { meta as fundamentalTheorem } from "@/concepts/fundamental-theorem/meta";
 import { meta as integralAsArea } from "@/concepts/integral-as-area/meta";
@@ -29,6 +30,7 @@ import { meta as pythagoreanTheorem } from "@/concepts/pythagorean-theorem/meta"
 import { meta as quadratics } from "@/concepts/quadratics/meta";
 import { meta as sineWaves } from "@/concepts/sine-waves/meta";
 import { meta as slope } from "@/concepts/slope/meta";
+import { meta as slopeFields } from "@/concepts/slope-fields/meta";
 import { meta as spread } from "@/concepts/spread/meta";
 import { meta as unitCircle } from "@/concepts/unit-circle/meta";
 import { meta as vectors } from "@/concepts/vectors/meta";
@@ -67,6 +69,8 @@ export const CONCEPT_METAS = [
   normalDistribution,
   complexNumbers,
   eulersFormula,
+  fourierSeries,
+  slopeFields,
 ] as const;
 
 export type RegisteredSlug = (typeof CONCEPT_METAS)[number]["slug"];

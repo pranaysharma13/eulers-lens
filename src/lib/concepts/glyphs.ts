@@ -17,6 +17,7 @@ import { Glyph as dotProduct } from "@/concepts/dot-product/glyph";
 import { Glyph as eigenvectors } from "@/concepts/eigenvectors/glyph";
 import { Glyph as eulersFormula } from "@/concepts/eulers-formula/glyph";
 import { Glyph as expectedValue } from "@/concepts/expected-value/glyph";
+import { Glyph as fourierSeries } from "@/concepts/fourier-series/glyph";
 import { Glyph as functions } from "@/concepts/functions/glyph";
 import { Glyph as fundamentalTheorem } from "@/concepts/fundamental-theorem/glyph";
 import { Glyph as integralAsArea } from "@/concepts/integral-as-area/glyph";
@@ -30,6 +31,7 @@ import { Glyph as pythagoreanTheorem } from "@/concepts/pythagorean-theorem/glyp
 import { Glyph as quadratics } from "@/concepts/quadratics/glyph";
 import { Glyph as sineWaves } from "@/concepts/sine-waves/glyph";
 import { Glyph as slope } from "@/concepts/slope/glyph";
+import { Glyph as slopeFields } from "@/concepts/slope-fields/glyph";
 import { Glyph as spread } from "@/concepts/spread/glyph";
 import { Glyph as unitCircle } from "@/concepts/unit-circle/glyph";
 import { Glyph as vectors } from "@/concepts/vectors/glyph";
@@ -63,6 +65,8 @@ const GLYPHS: Readonly<Record<string, GlyphComponent>> = {
   "sine-waves": sineWaves,
   "complex-numbers": complexNumbers,
   "eulers-formula": eulersFormula,
+  "fourier-series": fourierSeries,
+  "slope-fields": slopeFields,
 };
 
 /** The concept's glyph as an element (the lens glyph when it has none). */
