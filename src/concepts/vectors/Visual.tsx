@@ -28,7 +28,7 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<VectorsSta
   const labels: PlaneLabel[] = [];
   const points: Vec[] = [u];
   const segments: [Vec, Vec][] = [[O, u]];
-  const tip = (at: Vec, text: string, color: PlaneLabel["color"], optional = false) => labels.push({ at, text, color, attach: tipAttach(at), gap: 11, size: 15, optional });
+  const tip = (at: Vec, text: string, color: PlaneLabel["color"], optional = false, attach = tipAttach(at)) => labels.push({ at, text, color, attach, gap: 11, size: 15, optional });
   if (state.showCombo) points.push(target);
   if (showV) {
     points.push(v);
@@ -43,7 +43,8 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<VectorsSta
     segments.push([O, su], [su, p], [O, p]);
   }
   tip(u, "u", "basisI");
-  if (showV) tip(v, "v", "basisJ");
+  // On the y-axis near the top edge there is no room above the tip, so the label goes beside it.
+  if (showV) tip(v, "v", "basisJ", false, v[1] >= 4 && Math.abs(v[0]) <= 0.3 ? "w" : undefined);
   if (state.showSum) tip(sum, "u + v", "vector");
   if (state.showCombo) {
     const hit = reaches(state);

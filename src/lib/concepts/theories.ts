@@ -16,9 +16,12 @@ import { theory as integralAsArea } from "@/concepts/integral-as-area/theory";
 import { theory as limits } from "@/concepts/limits/theory";
 import { theory as matrixMultiplication } from "@/concepts/matrix-multiplication/theory";
 import { theory as matrixTransformation } from "@/concepts/matrix-transformation/theory";
+import { theory as meanMedian } from "@/concepts/mean-median/theory";
+import { theory as probability } from "@/concepts/probability/theory";
 import { theory as pythagoreanTheorem } from "@/concepts/pythagorean-theorem/theory";
 import { theory as quadratics } from "@/concepts/quadratics/theory";
 import { theory as slope } from "@/concepts/slope/theory";
+import { theory as spread } from "@/concepts/spread/theory";
 import { theory as unitCircle } from "@/concepts/unit-circle/theory";
 import { theory as vectors } from "@/concepts/vectors/theory";
 import type { RegisteredSlug } from "./registry";
@@ -50,4 +53,9 @@ export const THEORIES: Partial<Record<RegisteredSlug, ConceptTheory<unknown>>> =
   "matrix-transformation": matrixTransformation,
   determinant,
   eigenvectors,
+
+  // Phase 4a
+  "mean-median": meanMedian,
+  spread,
+  probability,
 };

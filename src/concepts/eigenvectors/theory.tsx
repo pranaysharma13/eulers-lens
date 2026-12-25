@@ -2,6 +2,7 @@
 // Every "=" here is exact (≈ marks rounded values), and each number is checked by the T3b math script.
 
 import { Formula } from "@/components/Formula";
+import { SmallMatrix } from "@/components/SmallMatrix";
 import type { ConceptTheory } from "@/lib/concepts/types";
 import type { EigenState } from "./math";
 
@@ -10,7 +11,7 @@ const SHOW = { sweeping: false, showLine: true, showEigenLines: true, showGrid: 
 export const theory: ConceptTheory<EigenState> = {
   answer: (
     <p>
-      <strong>No.</strong> A quarter turn moves every arrow off its line. Other matrices keep some: [[2, 1], [1, 2]] keeps exactly
+      <strong>No.</strong> A quarter turn moves every arrow off its line. Other matrices keep some: <SmallMatrix r1={[2, 1]} r2={[1, 2]} /> keeps exactly
       two lines, stretched by 3 and by 1.
     </p>
   ),
@@ -51,7 +52,7 @@ export const theory: ConceptTheory<EigenState> = {
   examples: [
     {
       title: "Two lines that aren’t at a right angle",
-      problem: <p>Find the eigenvalues and eigenvectors of [[3, 1], [0, 2]].</p>,
+      problem: <p>Find the eigenvalues and eigenvectors of <SmallMatrix r1={[3, 1]} r2={[0, 2]} />.</p>,
       solution: (
         <p>
           The trace is 5 and the determinant 6, so λ² − 5λ + 6 = (λ − 3)(λ − 2) = 0. For λ = 3: (1, 0) goes to (3, 0). For λ = 2:
@@ -62,7 +63,7 @@ export const theory: ConceptTheory<EigenState> = {
     },
     {
       title: "Five steps in one",
-      problem: <p>Apply A = [[2, 1], [1, 2]] five times to (1, 1). Where does it end up?</p>,
+      problem: <p>Apply A = <SmallMatrix r1={[2, 1]} r2={[1, 2]} /> five times to (1, 1). Where does it end up?</p>,
       solution: (
         <p>
           (1, 1) is an eigenvector with λ = 3, so each step just multiplies by 3. After five steps it is 3⁵·(1, 1) = (243, 243). No
@@ -73,7 +74,7 @@ export const theory: ConceptTheory<EigenState> = {
     },
     {
       title: "The golden ratio in a matrix",
-      problem: <p>Find the eigenvalues of [[1, 1], [1, 0]].</p>,
+      problem: <p>Find the eigenvalues of <SmallMatrix r1={[1, 1]} r2={[1, 0]} />.</p>,
       solution: (
         <p>
           The trace is 1 and the determinant −1, so λ² − λ − 1 = 0 and λ = (1 ± √5)/2. That is ≈ 1.618, the golden ratio, and
@@ -101,7 +102,7 @@ export const theory: ConceptTheory<EigenState> = {
 
   check: [
     {
-      question: <>What are the eigenvalues of [[4, 1], [2, 3]]?</>,
+      question: <>What are the eigenvalues of <SmallMatrix r1={[4, 1]} r2={[2, 3]} />?</>,
       answer: <>The trace is 7 and the determinant 12 − 2 = 10. So λ² − 7λ + 10 = (λ − 5)(λ − 2) = 0, and λ = 5 or 2.</>,
     },
     {

@@ -1,3 +1,4 @@
+import { SmallMatrix } from "@/components/SmallMatrix";
 import { Predict } from "@/components/story/Predict";
 import type { GuidedStep } from "@/lib/concepts/types";
 import { fmt, rel } from "@/lib/format";
@@ -55,7 +56,7 @@ export const steps: readonly Step[] = [
     body: (
       <p>
         Start with something you can measure: the square between î and ĵ. It is 1 by 1, so its area is 1. Now let the matrix
-        [[2, 1], [1, 2]] act. The two arrows land on (2, 1) and (1, 2), and the square becomes the slanted shape between them.
+        <SmallMatrix r1={[2, 1]} r2={[1, 2]} /> act. The two arrows land on (2, 1) and (1, 2), and the square becomes the slanted shape between them.
         Its area is now exactly 3. One matrix, one square, three times the area. Where does the 3 come from?
       </p>
     ),
@@ -127,7 +128,7 @@ export const steps: readonly Step[] = [
       <>
         <p>
           The 1 by 1 square grew from 1 to 5. Here is a different shape: a 2 by 1 rectangle, with area 2, away from the origin. The
-          same matrix [[3, 1], [1, 2]] is about to act on it. What will its new area be?
+          same matrix <SmallMatrix r1={[3, 1]} r2={[1, 2]} /> is about to act on it. What will its new area be?
         </p>
         <Predict options={["7", "10", "20"]} testId="predict-area" />
       </>

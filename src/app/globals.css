@@ -94,6 +94,18 @@
   outline-color: var(--el-focus);
 }
 
+/* A square or column you can select inside a picture (an SVG checkbox). */
+.el-cell {
+  touch-action: manipulation;
+}
+.el-cell:focus {
+  outline: none;
+}
+.el-cell:focus-visible rect {
+  stroke: var(--el-focus) !important;
+  stroke-width: 3 !important;
+}
+
 @theme inline {
   --color-bg: var(--el-bg);
   --color-surface: var(--el-surface);

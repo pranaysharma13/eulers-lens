@@ -50,14 +50,15 @@ export function sameMatrix(x: Mat, y: Mat): boolean {
 
 export type PresetId = "symmetric" | "triangular" | "reflection" | "shear" | "rotation" | "scalar" | "fibonacci";
 
-export const PRESETS: readonly { id: PresetId; label: string; m: Mat }[] = [
-  { id: "symmetric", label: "[[2, 1], [1, 2]]", m: { a: 2, b: 1, c: 1, d: 2 } },
-  { id: "triangular", label: "[[3, 1], [0, 2]]", m: { a: 3, b: 1, c: 0, d: 2 } },
+/** typeset: the button shows the matrix itself, and `label` is what a screen reader says. */
+export const PRESETS: readonly { id: PresetId; label: string; m: Mat; typeset?: boolean }[] = [
+  { id: "symmetric", label: "Rows (2, 1) and (1, 2)", typeset: true, m: { a: 2, b: 1, c: 1, d: 2 } },
+  { id: "triangular", label: "Rows (3, 1) and (0, 2)", typeset: true, m: { a: 3, b: 1, c: 0, d: 2 } },
   { id: "reflection", label: "Reflect (x-axis)", m: { a: 1, b: 0, c: 0, d: -1 } },
   { id: "shear", label: "Shear", m: { a: 1, b: 1, c: 0, d: 1 } },
   { id: "rotation", label: "Rotate 90°", m: { a: 0, b: -1, c: 1, d: 0 } },
   { id: "scalar", label: "2I (scale by 2)", m: { a: 2, b: 0, c: 0, d: 2 } },
-  { id: "fibonacci", label: "[[1, 1], [1, 0]]", m: { a: 1, b: 1, c: 1, d: 0 } },
+  { id: "fibonacci", label: "Rows (1, 1) and (1, 0)", typeset: true, m: { a: 1, b: 1, c: 1, d: 0 } },
 ];
 
 /** Av ∥ v (Av = λv for some real λ), with a relative tolerance. Av = 0 counts (λ = 0). */

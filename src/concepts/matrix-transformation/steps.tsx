@@ -1,3 +1,4 @@
+import { SmallMatrix } from "@/components/SmallMatrix";
 import { Predict } from "@/components/story/Predict";
 import type { GuidedStep } from "@/lib/concepts/types";
 import { fmt, rel } from "@/lib/format";
@@ -76,7 +77,7 @@ export const steps: readonly Step[] = [
     body: (
       <p>
         Now let the transformation from the question act. It sends î to (2, 1) and ĵ to (−1, 1). Write those two landing spots
-        side by side, each as a column, and you have a <em>matrix</em>: A = [[2, −1], [1, 1]], listed row by row. That is all a
+        side by side, each as a column, and you have a <em>matrix</em>: A = <SmallMatrix r1={[2, -1]} r2={[1, 1]} />, listed row by row. That is all a
         2×2 matrix is, a note of where the two arrows land. Column 1 is A·î and column 2 is A·ĵ.
       </p>
     ),
@@ -151,7 +152,7 @@ export const steps: readonly Step[] = [
     title: "Read a matrix at a glance",
     body: (
       <p>
-        What does [[0, −1], [1, 0]] do? Don&rsquo;t calculate. Read the columns: î goes to (0, 1), straight up, and ĵ goes to
+        What does <SmallMatrix r1={[0, -1]} r2={[1, 0]} /> do? Don&rsquo;t calculate. Read the columns: î goes to (0, 1), straight up, and ĵ goes to
         (−1, 0), straight left. Both arrows made a quarter turn, so the whole plane did. Try the others the same way. A shear
         leaves î alone and tips ĵ over. A reflection turns one arrow around.
       </p>
@@ -204,7 +205,7 @@ export const steps: readonly Step[] = [
         the determinant, measures by how much.
       </p>
     ),
-    instruction: "Drag v anywhere, or move an arrow, and check the recipe.",
+    instruction: "v starts exactly on top of A·î, at (2, 1). Drag v away first, then move the arrows too, and check the recipe.",
     notice: (s) => <span data-testid="notice-live">The amounts come from v, the ingredients from the columns: A·v = {recipe(s)}.</span>,
     enter: [{ to: base({ ...A, showTransformedGrid: true, showSample: true, snap: true }) }],
     controls: ["dragSample", "dragBasis"],

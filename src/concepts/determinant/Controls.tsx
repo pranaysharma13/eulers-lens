@@ -1,9 +1,11 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Button } from "@/components/controls/Button";
 import { NumberField } from "@/components/controls/NumberField";
 import { Select } from "@/components/controls/Select";
 import { Toggle } from "@/components/controls/Toggle";
+import { SmallMatrix } from "@/components/SmallMatrix";
 import type { ConceptViewProps } from "@/lib/concepts/types";
 import { cssVar, type PaletteName } from "@/lib/palette";
 import { ENTRY_LIMIT, PRESETS, SHAPES, sameMatrix, type DetControl, type DetState, type ShapeId } from "./math";
@@ -24,11 +26,11 @@ const SHAPE_OPTIONS: readonly { value: ShapeId; label: string }[] = [
 
 type ToggleKey = "showGrid" | "showUnitSquare" | "showOrientation" | "showBox" | "snap";
 
-const TOGGLES: readonly (readonly [DetControl, ToggleKey, string])[] = [
+const TOGGLES: readonly (readonly [DetControl, ToggleKey, ReactNode])[] = [
   ["grid", "showGrid", "Transformed grid"],
   ["unitSquare", "showUnitSquare", "Unit square"],
   ["orientation", "showOrientation", "Orientation arrow (î → ĵ)"],
-  ["box", "showBox", "Box picture (for [[3, 1], [1, 2]])"],
+  ["box", "showBox", <>Box picture (for <SmallMatrix r1={[3, 1]} r2={[1, 2]} />)</>],
   ["snap", "snap", "Snap to 0.5"],
 ];
 

@@ -2,6 +2,7 @@
 // Every number here is exact, and each one is checked by the T3b math script.
 
 import { Formula } from "@/components/Formula";
+import { SmallMatrix } from "@/components/SmallMatrix";
 import type { ConceptTheory } from "@/lib/concepts/types";
 import type { MatrixState } from "./math";
 
@@ -59,7 +60,7 @@ export const theory: ConceptTheory<MatrixState> = {
       problem: <p>Turn the plane 90° counter-clockwise. Where does (3, 1) land?</p>,
       solution: (
         <p>
-          î turns to (0, 1) and ĵ turns to (−1, 0), so A = [[0, −1], [1, 0]]. Then 3·(0, 1) + 1·(−1, 0) = (−1, 3).
+          î turns to (0, 1) and ĵ turns to (−1, 0), so A = <SmallMatrix r1={[0, -1]} r2={[1, 0]} />. Then 3·(0, 1) + 1·(−1, 0) = (−1, 3).
         </p>
       ),
       sandbox: { a: 0, b: -1, c: 1, d: 0, sample: [3, 1], ...SHOW },
@@ -69,7 +70,7 @@ export const theory: ConceptTheory<MatrixState> = {
       problem: <p>Which matrix swaps î and ĵ, and what does it do to the plane?</p>,
       solution: (
         <p>
-          Column 1 is ĵ and column 2 is î: A = [[0, 1], [1, 0]]. It sends (x, y) to (y, x), for example (3, 1) to (1, 3). That is
+          Column 1 is ĵ and column 2 is î: A = <SmallMatrix r1={[0, 1]} r2={[1, 0]} />. It sends (x, y) to (y, x), for example (3, 1) to (1, 3). That is
           a mirror image across the line y = x.
         </p>
       ),
@@ -77,7 +78,7 @@ export const theory: ConceptTheory<MatrixState> = {
     },
     {
       title: "Landing on zero",
-      problem: <p>Where does A = [[1, 2], [1/2, 1]] send (2, −1)?</p>,
+      problem: <p>Where does A = <SmallMatrix r1={[1, 2]} r2={["1/2", 1]} /> send (2, −1)?</p>,
       solution: (
         <p>
           2·(1, 1/2) − 1·(2, 1) = (2 − 2, 1 − 1) = (0, 0). A nonzero vector is sent to zero, because column 2 is twice column 1.
@@ -110,7 +111,7 @@ export const theory: ConceptTheory<MatrixState> = {
     },
     {
       question: <>Which matrix sends î to (0, 2) and ĵ to (3, 0)?</>,
-      answer: <>The landing spots are the columns: [[0, 3], [2, 0]].</>,
+      answer: <>The landing spots are the columns: <SmallMatrix r1={[0, 3]} r2={[2, 0]} />.</>,
     },
     {
       question: <>Two linear transformations both send (1, 0) to (4, 0) and (0, 1) to (0, 4). Can they differ somewhere else?</>,
