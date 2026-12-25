@@ -133,7 +133,11 @@ export function timeText(t: number): string {
   if (sec === 0) return `${min} min`;
   return min === 0 ? `${sec} s` : `${min} min ${sec} s`;
 }
-export const num = (x: number) => fmt(x).text;
+/** "20", or "≈ 11.54" while a value is moving. */
+export const num = (x: number) => {
+  const f = fmt(x);
+  return f.approx ? `≈ ${f.text}` : f.text;
+};
 /** "1/8 of a turn per minute" as "1/8 = 0.125". A moving period gives a rounded number. */
 export function frequencyText(T: number): string {
   if (!Number.isInteger(T)) return `≈ ${fmt(1 / T).text}`;

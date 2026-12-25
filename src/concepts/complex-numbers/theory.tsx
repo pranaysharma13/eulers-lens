@@ -131,7 +131,7 @@ export const theory: ConceptTheory<ComplexState> = {
     },
     {
       question: <>Which number turns by 45° without stretching?</>,
-      answer: <>1 + i turns by 45° but has length √2. Divide by it: (1 + i)/√2 ≈ 0.7071 + 0.7071i.</>,
+      answer: <>1 + i turns by 45° but has length √2. Divide it by √2: (1 + i)/√2 ≈ 0.7071 + 0.7071i.</>,
     },
   ],
 };

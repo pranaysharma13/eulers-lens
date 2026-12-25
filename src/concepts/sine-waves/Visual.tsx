@@ -149,7 +149,8 @@ function Picture({ state, update, isEnabled }: Props) {
                 <circle cx={hub[0]} cy={hub[1]} r={A * s} style={{ fill: "none", stroke: cssVar("curve"), strokeWidth: 2.5 }} />
                 {second === "compare" && w2.A !== A && <circle cx={hub[0]} cy={hub[1]} r={w2.A * s} style={{ fill: "none", stroke: cssVar("curve"), strokeWidth: 1.5 }} />}
                 <line x1={hub[0]} y1={hub[1]} x2={p1[0]} y2={p1[1]} style={{ stroke: cssVar("vector"), strokeWidth: 3 }} />
-                {A * s > 34 && mark(hub, p1, `${num(A)} m`, "vector", Math.cos(angleRad(w1, t)) >= 0 ? -1 : 1)}
+                {/* A moving radius needs more room: "≈ 14.6 m". */}
+                {A * s > (Number.isInteger(A) ? 34 : 70) && mark(hub, p1, `${fmtTick(A)} m`, "vector", Math.cos(angleRad(w1, t)) >= 0 ? -1 : 1)}
                 <line x1={p1[0]} y1={p1[1]} x2={X(t)} y2={p1[1]} style={{ stroke: cssVar("output"), strokeWidth: 1.5, strokeDasharray: "5 4" }} />
                 {second === "compare" && (
                   <>
@@ -204,8 +205,9 @@ function Picture({ state, update, isEnabled }: Props) {
             ))}
             {state.quarter && (
               <>
+                {/* Its label sits under the first hump, where no curve crosses it. */}
                 <line x1={hub[0] - A * s} x2={gr} y1={Y(c - A / 2)} y2={Y(c - A / 2)} style={{ stroke: cssVar("area"), strokeWidth: 1.75, strokeDasharray: "7 5" }} />
-                <Txt x={gr - 2} y={Y(c - A / 2) - 10} anchor="end" size={12} color="area">
+                <Txt x={X(state.t0 + state.T / 4)} y={Y(c - A / 2) - 10} size={12} color="area">
                   {fmtTick(c - A / 2)} m
                 </Txt>
               </>
@@ -238,7 +240,11 @@ function Picture({ state, update, isEnabled }: Props) {
   );
 }
 
-const fmtTick = (h: number) => num(Math.round(h * 10) / 10);
+/** One decimal, so the numbers stay narrow while the wave changes size: "≈ 11.5". */
+const fmtTick = (h: number) => {
+  const r = Math.round(h * 10) / 10;
+  return Math.abs(h - r) > 1e-9 ? `≈ ${num(r)}` : num(r);
+};
 
 function labelFor(s: SineState): string {
   const wave = (w: Wave) => `amplitude ${num(w.A)} meters, period ${num(w.T)} minutes`;

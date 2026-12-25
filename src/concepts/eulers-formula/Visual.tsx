@@ -110,6 +110,8 @@ function PlaneView({ state }: Props) {
   const end = pts[n];
   const u = unit(deg);
   const theta = rad(deg);
+  // The start and the target have labels of their own, so the axis number there would say it twice.
+  const taken = (p: Complex) => [[1, 0], ...(target ? [u] : [])].some((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 1e-9);
   const labels: PlaneLabel[] = [];
   const segments: [Complex, Complex][] = [];
   const points: Complex[] = [[1, 0]];
@@ -128,7 +130,7 @@ function PlaneView({ state }: Props) {
   if (plusOne && target) labels.push({ at: [u[0] + 0.5, u[1]], text: "+ 1", color: "input", attach: u[1] >= -1e-9 ? "n" : "s", gap: 7 });
   return (
     <>
-      <Coordinates.Cartesian subdivisions={false} xAxis={{ lines: every, labels: (v) => (v === 0 ? "" : real(v)) }} yAxis={{ lines: every, labels: (v) => (v === 0 ? "" : imaginary(v)) }} />
+      <Coordinates.Cartesian subdivisions={false} xAxis={{ lines: every, labels: (v) => (v === 0 || taken([v, 0]) ? "" : real(v)) }} yAxis={{ lines: every, labels: (v) => (v === 0 || taken([0, v]) ? "" : imaginary(v)) }} />
       <Plot.Parametric xy={(t) => [Math.cos(t), Math.sin(t)]} domain={[0, 2 * Math.PI]} color={cssVar("curve")} weight={1.5} opacity={0.8} />
       {chain && <Chain pts={pts} walked={walked} />}
       {legs && target && (

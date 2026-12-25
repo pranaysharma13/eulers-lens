@@ -138,7 +138,7 @@ export const steps: readonly Step[] = [
       <p>
         Now add two waves of the same speed. Each one is the height of a turning arrow, so put the arrows tip to tail. Both turn equally fast,
         so together they turn like one stiff triangle, and its long side is a single arrow. Its height is a single wave. Here both amplitudes
-        are 10, but the sum has 10√2 ≈ 14.14, not 20, because the two waves peak at different times.
+        are 10, but the sum has amplitude 10√2 ≈ 14.14, not 20, because the two waves peak at different times.
       </p>
     ),
     instruction: "Watch the triangle turn. Then change the second shift and see the triangle bend.",
