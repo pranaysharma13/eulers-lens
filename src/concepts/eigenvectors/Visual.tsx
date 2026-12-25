@@ -1,10 +1,11 @@
 "use client";
 
-import { Circle, Coordinates, Line, MovablePoint, Text, Vector } from "mafs";
+import { Circle, Coordinates, Line, MovablePoint, Vector } from "mafs";
 import { MafsFrame } from "@/components/MafsFrame";
+import { PlaneLabels, tipAttach, type Attach, type PlaneLabel } from "@/components/PlaneLabels";
 import { TransformedGrid } from "@/components/TransformedGrid";
 import type { ConceptViewProps } from "@/lib/concepts/types";
-import { fmt } from "@/lib/format";
+import { fmt, rel } from "@/lib/format";
 import { cssVar } from "@/lib/palette";
 import {
   apply,
@@ -18,9 +19,13 @@ import {
   type Vec,
 } from "./math";
 
-const VIEW = 3.6;
+const R = 3.6;
+const VIEW: { x: [number, number]; y: [number, number] } = { x: [-R, R], y: [-R, R] };
 /** Eigen-line labels sit this far out along the line. */
 const LABEL_R = 2.9;
+
+/** The side of a line through the origin where a label clears it. */
+const besideLine = ([x, y]: Vec): Attach => (Math.abs(y) < 0.1 ? "n" : Math.abs(x) < 0.1 ? "e" : x * y > 0 ? "se" : "ne");
 
 export function Visual({ state, update, isEnabled }: ConceptViewProps<EigenState, EigenControl>) {
   const v = unitAt(state.theta);
@@ -31,9 +36,26 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<EigenState
   const c1: Vec = [state.a, state.c];
   const c2: Vec = [state.b, state.d];
 
+  const O: Vec = [0, 0];
+  const far = (d: Vec): [Vec, Vec] => [[-2 * R * d[0], -2 * R * d[1]], [2 * R * d[0], 2 * R * d[1]]];
+  // v and Av first: they are the subject, and the λ labels can sit anywhere along their lines.
+  const labels: PlaneLabel[] = [
+    { at: v, text: "v", color: "vector", attach: onLine ? besideLine(v) : tipAttach(v), gap: 11, size: 15 },
+    { at: Av, text: onLine ? "Av = λv" : "Av", color: "output", attach: onLine ? besideLine(v) : tipAttach(Av), gap: 11, size: 15 },
+  ];
+  const segments: [Vec, Vec][] = [[O, v], [O, Av]];
+  if (state.showLine) segments.push(far(v));
+  if (state.showEigenLines)
+    lines.forEach((l, i) => {
+      // One label on each half of the picture, so the two never meet.
+      const k = (i === 0 ? 1 : -1) * LABEL_R;
+      segments.push(far(l.dir));
+      labels.push({ at: [k * l.dir[0], k * l.dir[1]], text: `λ ${rel(l.value)} ${fmt(l.value).text}`, color: "eigen", attach: besideLine(l.dir) });
+    });
+
   return (
     <MafsFrame
-      viewBox={{ x: [-VIEW, VIEW], y: [-VIEW, VIEW] }}
+      viewBox={VIEW}
       ratio={1}
       maxHeight={560}
       preserveAspectRatio="contain"
@@ -45,19 +67,7 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<EigenState
       <Circle center={[0, 0]} radius={1} color={cssVar("grid")} fillOpacity={0} weight={1.5} strokeStyle="dashed" />
 
       {state.showEigenLines &&
-        lines.map((l, i) => {
-          // Put each label on the side of the line that is inside the view and away from the other label.
-          const s = i === 0 ? 1 : -1;
-          const at: Vec = [s * LABEL_R * l.dir[0], s * LABEL_R * l.dir[1]];
-          return (
-            <g key={i}>
-              <Line.ThroughPoints point1={[0, 0]} point2={l.dir} color={cssVar("eigen")} weight={3} opacity={0.85} />
-              <Text x={at[0]} y={at[1]} attach={at[1] >= 0 ? "se" : "ne"} attachDistance={8} color={cssVar("eigen")} size={14}>
-                {`λ ${fmt(l.value).approx ? "≈" : "="} ${fmt(l.value).text}`}
-              </Text>
-            </g>
-          );
-        })}
+        lines.map((l, i) => <Line.ThroughPoints key={i} point1={[0, 0]} point2={l.dir} color={cssVar("eigen")} weight={3} opacity={0.85} />)}
 
       {state.showLine && (
         <Line.ThroughPoints point1={[0, 0]} point2={v} color={cssVar("vector")} weight={1.5} opacity={0.45} style="dashed" />
@@ -65,12 +75,7 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<EigenState
 
       <Vector tip={Av} color={cssVar("output")} weight={onLine ? 5 : 3.5} />
       <Vector tip={v} color={cssVar("vector")} weight={3.5} />
-      <Text x={Av[0]} y={Av[1]} attach="ne" attachDistance={16} color={cssVar("output")} size={15}>
-        {onLine ? "Av = λv" : "Av"}
-      </Text>
-      <Text x={v[0]} y={v[1]} attach="sw" attachDistance={20} color={cssVar("vector")} size={15}>
-        v
-      </Text>
+      <PlaneLabels items={labels} view={VIEW} ticks={{ x: 1, y: 1 }} points={[v, Av]} segments={segments} />
 
       {isEnabled("dragV") && (
         <MovablePoint

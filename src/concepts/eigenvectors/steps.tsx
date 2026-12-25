@@ -1,8 +1,8 @@
 import { Formula } from "@/components/Formula";
+import { Predict } from "@/components/story/Predict";
 import type { GuidedStep } from "@/lib/concepts/types";
 import { fmt, rel } from "@/lib/format";
-import { caseNote, eigenVectorsText } from "./Readouts";
-import { apply, eigen2x2, isEigenDirection, stretchOf, turnDeg, unitAt, type EigenControl, type EigenState } from "./math";
+import { isEigenDirection, stretchOf, turnDeg, unitAt, type EigenControl, type EigenState } from "./math";
 
 type Step = GuidedStep<EigenState, EigenControl, keyof EigenState>;
 
@@ -24,8 +24,6 @@ const base = (over: Partial<EigenState>): EigenState => ({
   ...over,
 });
 
-const SYM = { a: 2, b: 1, c: 1, d: 2 };
-
 /** Live line: "Av = λv with λ = 3" on an eigen-line, otherwise how far Av turns from v. */
 function status(s: EigenState) {
   const v = unitAt(s.theta);
@@ -37,10 +35,10 @@ function status(s: EigenState) {
       </>
     );
   }
-  const turn = turnDeg(s, v);
+  const turn = Math.abs(turnDeg(s, v));
   return (
     <>
-      Right now Av turns {rel(turn)} {n(turn)}° away from v&rsquo;s line.
+      Right now Av points {rel(turn)} {n(turn)}° away from v.
     </>
   );
 }
@@ -48,24 +46,31 @@ function status(s: EigenState) {
 export const steps: readonly Step[] = [
   {
     id: "most-turn",
-    title: "Most vectors get knocked off their line",
+    title: "Most arrows get turned",
     body: (
       <p>
-        Here A = [[2, 1], [1, 2]]. The unit vector v sits on the circle, and the dashed line is v&rsquo;s own line through the
-        origin. Compare v with its image Av.
+        The matrix here is A = [[2, 1], [1, 2]]. Pick any arrow v of length 1, so its tip sits on the dashed circle. The matrix
+        sends it to a new arrow, Av. The thin dashed line is v&rsquo;s own line, and Av has left it: the matrix has turned v as
+        well as stretched it. Move v and Av swings around too, usually somewhere off the line.
       </p>
     ),
-    instruction: "Drag v around the circle.",
-    notice: (s) => <span data-testid="notice-live">Av usually points off v&rsquo;s line. {status(s)}</span>,
+    instruction: "Drag v around the circle and compare Av with v’s line.",
+    notice: (s) => <span data-testid="notice-live">Almost everywhere, Av leaves v&rsquo;s line. {status(s)}</span>,
     enter: [{ to: base({}) }],
     controls: ["dragV"],
   },
   {
     id: "along-1-1",
-    title: "Along (1, 1): stretched by 3",
-    body: <p>Point v along (1, 1). Then Av = A(1, 1)/√2 = (3, 3)/√2 = 3v.</p>,
-    instruction: "Watch v turn to 45°, then drag it away and back.",
-    notice: (s) => <span data-testid="notice-live">Along (1, 1), Av stays on v&rsquo;s line, stretched by 3. {status(s)}</span>,
+    title: "One that doesn’t turn",
+    body: (
+      <p>
+        Now point v along (1, 1). The matrix sends (1, 1) to 1·(2, 1) + 1·(1, 2) = (3, 3), which is just 3·(1, 1). So Av is three
+        times as long as v, and it points the same way. An arrow that stays on its own line is called an <em>eigenvector</em>, and
+        its stretch factor is its <em>eigenvalue</em>, written λ (&ldquo;lambda&rdquo;). Here λ = 3.
+      </p>
+    ),
+    instruction: "Watch v turn to 45°. Then drag it a little to each side.",
+    notice: (s) => <span data-testid="notice-live">Along (1, 1) the matrix only stretches. {status(s)}</span>,
     enter: [
       { to: base({}), holdMs: 300 },
       { to: { theta: Math.PI / 4 }, durationMs: 1200 },
@@ -73,101 +78,106 @@ export const steps: readonly Step[] = [
     controls: ["dragV"],
   },
   {
-    id: "along-1-m1",
-    title: "Along (1, −1): λ = 1",
-    body: <p>Now point v along (1, −1). Then Av = (2 − 1, 1 − 2)/√2 = (1, −1)/√2 = v.</p>,
-    instruction: "Watch v turn clockwise to −45°, then drag it.",
-    notice: (s) => (
-      <span data-testid="notice-live">λ = 1 means Av = 1·v: this direction doesn&rsquo;t change at all. {status(s)}</span>
-    ),
-    enter: [
-      { to: base({ theta: Math.PI / 4 }), holdMs: 300 },
-      { to: { theta: -Math.PI / 4 }, durationMs: 1200 },
-    ],
-    controls: ["dragV"],
-  },
-  {
-    id: "finding",
-    title: "Finding eigenvalues",
+    id: "predict",
+    title: "Guess first: how many lines?",
     body: (
       <>
         <p>
-          Av = λv means (A − λI)v = 0 for some v ≠ 0. That happens exactly when A − λI squashes the plane, so its determinant is 0:
+          The line through (1, 1) stays put: every arrow on it lands on the same line. Are there more lines like that? Imagine v
+          going once around the circle, with this same matrix. How many lines through the origin does the matrix keep?
         </p>
-        <Formula display tex="\det(A - \lambda I) = (2 - \lambda)^2 - 1 = \lambda^2 - 4\lambda + 3 = 0" />
-        <p>
-          So λ = 3 or λ = 1. Each λ has an eigen-line: the directions v with Av = λv.
-        </p>
+        <Predict options={["One", "Two", "Every line"]} testId="predict-lines" />
       </>
     ),
-    instruction: "Drag v, or press Sweep, and watch Av line up with v on the eigen-lines (labelled λ).",
-    notice: (s) => {
-      const e = eigen2x2(s);
-      return (
-        <span data-testid="notice-live">
-          λ² − 4λ + 3 = 0 ⇒ λ = 3, 1. The eigen-lines: {eigenVectorsText(e).join("; ")}. {status(s)}
-        </span>
-      );
-    },
-    enter: [{ to: base({ ...SYM, showEigenLines: true }) }],
+    instruction: "Pick an answer, then go on to watch v turn.",
+    notice: "One line is certain: the one through (1, 1), stretched by 3.",
+    enter: [{ to: base({ theta: Math.PI / 4 }) }],
+    controls: [],
+  },
+  {
+    id: "along-1-m1",
+    title: "A second line, not stretched at all",
+    body: (
+      <p>
+        There are exactly two. The other goes through (1, −1). The matrix sends (1, −1) to (2, 1) − (1, 2) = (1, −1), so nothing
+        happens to it at all: λ = 1. These two lines are the skeleton of the matrix. Along one it stretches by 3, along the other
+        by 1, and every other arrow is a mix of the two, pulled towards the stronger one.
+      </p>
+    ),
+    instruction: "Press Sweep and count: Av lines up four times, twice on each line.",
+    notice: (s) => <span data-testid="notice-live">Two lines are kept, one with λ = 3 and one with λ = 1. {status(s)}</span>,
+    enter: [
+      { to: base({ theta: Math.PI / 4 }), holdMs: 300 },
+      { to: { theta: -Math.PI / 4 }, durationMs: 1800 },
+      { to: { showEigenLines: true }, durationMs: 0 },
+    ],
     controls: ["dragV", "sweep"],
   },
   {
-    id: "reflection",
-    title: "Reflection: λ = −1",
+    id: "finding",
+    title: "Find them without looking",
+    body: (
+      <>
+        <p>
+          You want Av = λv. Move everything to one side: (A − λI)v = 0, where I is the matrix that changes nothing. So A − λI must
+          send a nonzero arrow to zero. Only a matrix that flattens the plane does that, so its determinant is 0:
+        </p>
+        <Formula
+          display
+          tex={(k) =>
+            `(2 - ${k("eigen", "\\lambda")})^2 - 1 = ${k("eigen", "\\lambda")}^2 - 4${k("eigen", "\\lambda")} + 3 = (${k("eigen", "\\lambda")} - 3)(${k("eigen", "\\lambda")} - 1) = 0`
+          }
+        />
+        <p>That gives λ = 3 and λ = 1, the two you saw. And a quadratic has at most two solutions.</p>
+      </>
+    ),
+    instruction: "Drag v onto each solid line and check its λ.",
+    notice: (s) => <span data-testid="notice-live">First find λ from the determinant, then the line that belongs to it. {status(s)}</span>,
+    enter: [{ to: base({ showEigenLines: true }) }],
+    controls: ["dragV", "sweep"],
+  },
+  {
+    id: "flipped",
+    title: "Flipped still counts",
     body: (
       <p>
-        A = [[1, 0], [0, −1]] mirrors the plane in the x-axis. Vectors along the x-axis stay put (λ = 1). Vectors along the y-axis
-        are flipped to point the other way (λ = −1).
+        Take the mirror [[1, 0], [0, −1]], which turns the picture upside down across the x-axis. An arrow along the x-axis is left
+        alone, so λ = 1. An arrow along the y-axis ends up pointing the opposite way. Was it turned? It is still on its own line,
+        just backwards, so it counts: Av = −1·v, and λ = −1. A negative eigenvalue means a flip along the line.
       </p>
     ),
-    instruction: "Drag v to the x-axis and to the y-axis.",
-    notice: (s) => (
-      <span data-testid="notice-live">
-        λ = −1 flips v but keeps it on its line, so it still counts as an eigenvector. {status(s)}
-      </span>
-    ),
+    instruction: "Drag v from the y-axis to the x-axis.",
+    notice: (s) => <span data-testid="notice-live">What matters is the line, not which way the arrow points. {status(s)}</span>,
     enter: [{ to: base({ a: 1, b: 0, c: 0, d: -1, theta: Math.PI / 2, showEigenLines: true }) }],
     controls: ["dragV"],
   },
   {
     id: "shear",
-    title: "Shear: only one eigen-direction",
+    title: "Down to one line",
     body: (
       <p>
-        A = [[1, 1], [0, 1]] slides points sideways. Its characteristic equation is (1 − λ)² = 0, so λ = 1 is repeated, but only
-        one line keeps its direction.
+        Must there always be two lines? Try the shear [[1, 1], [0, 1]], which slides everything sideways: the higher up, the
+        further. Only arrows with no height stay on their line, and those lie along the x-axis. The equation agrees:
+        (1 − λ)² = 0 has just one solution, λ = 1. One line is left. Can a matrix lose that one too?
       </p>
     ),
-    instruction: "Press Sweep and watch for the moments when Av lines up with v.",
-    notice: (s) => (
-      <span data-testid="notice-live">
-        Only one eigen-direction: the x-axis, with λ = 1. Every other v is pushed off its line. {status(s)}
-      </span>
-    ),
+    instruction: "Press Sweep and watch for Av lining up with v.",
+    notice: (s) => <span data-testid="notice-live">Only the x-axis is kept, with λ = 1. {status(s)}</span>,
     enter: [{ to: base({ a: 1, b: 1, c: 0, d: 1, theta: Math.PI / 3, showEigenLines: true }) }],
     controls: ["dragV", "sweep"],
   },
   {
-    id: "rotation",
-    title: "Rotation: no real eigenvectors",
+    id: "answer",
+    title: "Back to the question",
     body: (
       <p>
-        A = [[0, −1], [1, 0]] rotates every vector by 90°. Its characteristic equation is λ² + 1 = 0, which has no real solution:
-        λ = ±i.
+        No, not every matrix keeps an arrow on its line. The quarter turn [[0, −1], [1, 0]] moves every arrow 90° away. The
+        equation knows it as well: λ² + 1 = 0 has no real solution, because a square is never −1. So a matrix can keep two lines,
+        one line or none. If it only scales, like 2I, it keeps every line. Those kept lines tell you what a matrix really does.
       </p>
     ),
-    instruction: "Watch v sweep once around the circle.",
-    notice: (s) => {
-      const e = eigen2x2(s);
-      const Av = apply(s, unitAt(s.theta));
-      return (
-        <span data-testid="notice-live">
-          Every vector turns, so there are no real eigenvectors (λ² + 1 = 0). {caseNote(e)}{" "}
-          {Av[0] === 0 && Av[1] === 0 ? "" : status(s)}
-        </span>
-      );
-    },
+    instruction: "Watch v go once around. Av never catches its line.",
+    notice: (s) => <span data-testid="notice-live">Every arrow turns by 90°, so there are no real eigenvectors. {status(s)}</span>,
     enter: [
       { to: base({ a: 0, b: -1, c: 1, d: 0, theta: 0, showEigenLines: true }), holdMs: 300 },
       { to: { theta: 2 * Math.PI, sweeping: true }, durationMs: 8000 },

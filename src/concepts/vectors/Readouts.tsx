@@ -3,7 +3,7 @@ import { fmt, rel, relOf, texNum, texRel } from "@/lib/format";
 import { scaledText, toScaled } from "@/lib/math/exact";
 import { add, scale } from "@/lib/math/linear2d";
 import type { PaletteName } from "@/lib/palette";
-import { ST_RANGE, combo, lengthOf, reaches, solve, type Vec, type VectorsState } from "./math";
+import { ST_RANGE, combo, lengthOf, reaches, solve, vShown, type Vec, type VectorsState } from "./math";
 
 const n = (x: number) => fmt(x).text;
 /** A value that is a whole number of 10⁻⁴ (a product or cross product of hundredths), shown exactly. */
@@ -33,7 +33,7 @@ export function lengthText(w: Vec): string {
 
 export function Readouts({ state }: { state: VectorsState }) {
   const { u, v, c } = state;
-  const showV = state.showSum || state.showCombo || state.showSpan;
+  const showV = vShown(state);
   const cu = scale(c, u);
   const sum = add(u, v);
   const p = combo(state);

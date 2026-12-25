@@ -7,6 +7,7 @@ export const meta = {
   order: 4,
   intuition:
     "The determinant of a matrix is the factor by which it scales every area, and its sign tells you whether the plane got flipped.",
+  hook: "A matrix sends (1, 0) to (3, 1) and (0, 1) to (1, 2), carrying a puddle of area 2 along with it. What is the puddle’s new area, and does its shape matter?",
   summary:
     "Watch shapes stretch under a matrix: every area is multiplied by |det A|, a negative det flips the plane, and det = 0 squashes it flat.",
   prerequisites: ["matrix-transformation"],

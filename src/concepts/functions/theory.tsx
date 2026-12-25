@@ -66,7 +66,7 @@ export const theory: ConceptTheory<FnState> = {
           nothing when y = 0.
         </p>
       ),
-      sandbox: { fn: "reciprocal", x: 0.5, traceLo: 0.5, traceHi: 0.5, showGraph: true, showTrace: true, showVLine: false },
+      sandbox: { fn: "reciprocal", x: 0.5, traceLo: 0.5, traceHi: 0.5, showGraph: true, showTrace: true, showVLine: false, showTwin: false },
     },
     {
       title: "Order matters when you chain machines",
@@ -87,7 +87,7 @@ export const theory: ConceptTheory<FnState> = {
           3. The inverse undoes the last step first: take away 1, then halve.
         </p>
       ),
-      sandbox: { fn: "linear", x: 3, traceLo: 3, traceHi: 3, showGraph: true, showTrace: true, showVLine: false },
+      sandbox: { fn: "linear", x: 3, traceLo: 3, traceHi: 3, showGraph: true, showTrace: true, showVLine: false, showTwin: false },
     },
   ],
 

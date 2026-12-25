@@ -62,9 +62,15 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<FnState, F
   const dots = state.showTrace
     ? dotXs(state.traceLo, state.traceHi).flatMap((dx) => outputsOf(state.fn, dx).filter(inView).map((dy) => [dx, dy] as [number, number]))
     : [];
+  // The twin input −x of x², with the same output (drawn at the same height).
+  const twin = state.showTwin && state.fn === "square" && x !== 0 ? { x: -x, y: ys[0] } : null;
+  const outText = outputOf(state.fn, x);
   const canDrag = isEnabled("x");
   const labels: PlaneLabel[] = [
     ...(state.showVLine ? [{ at: [x, yHi - 0.06 * (yHi - yLo)], text: `vertical line x = ${fmt(x).text}`, color: "secant", attach: x > 1 ? "w" : "e", size: 13 } as PlaneLabel] : []),
+    ...(twin && outText.kind !== "none"
+      ? [x, twin.x].map((px): PlaneLabel => ({ at: [px, twin.y], text: `(${fmt(px).text}, ${outText.text})`, color: "output", attach: px > 0 ? "e" : "w", size: 13 }))
+      : []),
     ...(ys.length === 0 ? [{ at: [x, 0], text: "no output", color: "output", attach: x > 2 || x < 0 ? "nw" : "ne", size: 13, gap: 14 } as PlaneLabel] : []),
   ];
 
@@ -93,6 +99,15 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<FnState, F
           <Point key={`${dx},${dy}`} x={dx} y={dy} color={cssVar("point")} opacity={0.75} svgCircleProps={{ r: 4 }} />
         ))}
 
+        {twin && (
+          <>
+            <Line.Segment point1={[x, twin.y]} point2={[twin.x, twin.y]} color={cssVar("output")} weight={1.5} style="dashed" />
+            <Line.Segment point1={[twin.x, 0]} point2={[twin.x, twin.y]} color={cssVar("output")} weight={3} />
+            <Point x={twin.x} y={twin.y} color={cssVar("output")} />
+            <Point x={twin.x} y={0} color={cssVar("input")} />
+          </>
+        )}
+
         {ys.filter(inView).map((y, i) => (
           <g key={i}>
             {y !== 0 && <Line.Segment point1={[x, 0]} point2={[x, y]} color={cssVar("output")} weight={3} />}
@@ -100,7 +115,7 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<FnState, F
           </g>
         ))}
 
-        <PlaneLabels items={labels} view={c.viewBox} ticks={{ x: 1, y: c.yStep }} points={[[x, 0]]} segments={state.showVLine ? [[[x, yLo], [x, yHi]]] : []} />
+        <PlaneLabels items={labels} view={c.viewBox} ticks={{ x: 1, y: c.yStep }} points={twin ? [[x, 0], [x, twin.y], [twin.x, 0], [twin.x, twin.y]] : [[x, 0]]} segments={state.showVLine ? [[[x, yLo], [x, yHi]]] : []} />
 
         {canDrag ? (
           <MovablePoint point={[x, 0]} color={cssVar("input")} constrain={([px]) => [snapX(px), 0]} onMove={([px]) => update({ x: snapX(px) })} />

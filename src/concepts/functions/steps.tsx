@@ -23,6 +23,7 @@ const base = (over: Partial<FnState>): FnState => ({
   showTrace: false,
   showGraph: false,
   showVLine: false,
+  showTwin: false,
   ...over,
 });
 
@@ -133,6 +134,7 @@ export const steps: readonly Step[] = [
     enter: [
       { to: base({ fn: "square", x: -2, traceLo: -2, traceHi: -2, showGraph: true }), holdMs: 500 },
       { to: { x: 2 }, durationMs: 1500 },
+      { to: { showTwin: true }, durationMs: 0 },
     ],
     controls: ["x"],
   },

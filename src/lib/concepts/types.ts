@@ -28,9 +28,9 @@ export interface ConceptMeta {
   tags: readonly string[];
   /**
    * The opening question (plain text, 1–2 short sentences, ending in "?"). Concrete and
-   * answered by the end of the story. Optional until every concept is retrofitted.
+   * answered by the end of the story.
    */
-  hook?: string;
+  hook: string;
   /**
    * Story layout on phones (below 1024 px). "sticky" (default): the visual stays pinned
    * while the beats scroll. "stepper": one beat at a time with Back/Next, for visuals too
