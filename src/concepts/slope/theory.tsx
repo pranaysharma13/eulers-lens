@@ -21,7 +21,7 @@ export const theory: ConceptTheory<SlopeState> = {
         If x₁ = x₂ the line is vertical and its slope is undefined. A line with slope m through (x₁, y₁) is the set of points
         (x, y) with
       </p>
-      <Formula display tex={(c) => `y - y_1 = ${c("slope", "m")}\\,(x - x_1), \\qquad\\text{or}\\qquad y = ${c("slope", "m")}x + ${c("output", "b")},\\quad ${c("output", "b")} = y_1 - ${c("slope", "m")}x_1.`} />
+      <Formula display tex={(c) => `\\begin{gathered} y - y_1 = ${c("slope", "m")}\\,(x - x_1), \\\\[4pt] \\text{or}\\quad y = ${c("slope", "m")}x + ${c("output", "b")},\\quad ${c("output", "b")} = y_1 - ${c("slope", "m")}x_1. \\end{gathered}`} />
       <p>
         When both axes use the same unit, m = tan θ, where θ is the angle from the positive x-axis up to the line, because rise
         and run are the two legs of a right triangle with that angle. Two lines with slopes are parallel (or the same line)

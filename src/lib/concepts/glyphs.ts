@@ -6,6 +6,7 @@ import { createElement, type ReactElement } from "react";
 import { LensGlyph } from "@/components/glyph/LensGlyph";
 import type { GlyphComponent } from "@/components/glyph/kit";
 import { Glyph as binomial } from "@/concepts/binomial/glyph";
+import { Glyph as complexNumbers } from "@/concepts/complex-numbers/glyph";
 import { Glyph as conditionalProbability } from "@/concepts/conditional-probability/glyph";
 import { Glyph as continuity } from "@/concepts/continuity/glyph";
 import { Glyph as coordinatePlane } from "@/concepts/coordinate-plane/glyph";
@@ -14,6 +15,7 @@ import { Glyph as derivative } from "@/concepts/derivative/glyph";
 import { Glyph as determinant } from "@/concepts/determinant/glyph";
 import { Glyph as dotProduct } from "@/concepts/dot-product/glyph";
 import { Glyph as eigenvectors } from "@/concepts/eigenvectors/glyph";
+import { Glyph as eulersFormula } from "@/concepts/eulers-formula/glyph";
 import { Glyph as expectedValue } from "@/concepts/expected-value/glyph";
 import { Glyph as functions } from "@/concepts/functions/glyph";
 import { Glyph as fundamentalTheorem } from "@/concepts/fundamental-theorem/glyph";
@@ -26,6 +28,7 @@ import { Glyph as normalDistribution } from "@/concepts/normal-distribution/glyp
 import { Glyph as probability } from "@/concepts/probability/glyph";
 import { Glyph as pythagoreanTheorem } from "@/concepts/pythagorean-theorem/glyph";
 import { Glyph as quadratics } from "@/concepts/quadratics/glyph";
+import { Glyph as sineWaves } from "@/concepts/sine-waves/glyph";
 import { Glyph as slope } from "@/concepts/slope/glyph";
 import { Glyph as spread } from "@/concepts/spread/glyph";
 import { Glyph as unitCircle } from "@/concepts/unit-circle/glyph";
@@ -57,6 +60,9 @@ const GLYPHS: Readonly<Record<string, GlyphComponent>> = {
   "expected-value": expectedValue,
   binomial,
   "normal-distribution": normalDistribution,
+  "sine-waves": sineWaves,
+  "complex-numbers": complexNumbers,
+  "eulers-formula": eulersFormula,
 };
 
 /** The concept's glyph as an element (the lens glyph when it has none). */

@@ -66,7 +66,7 @@ export const theory: ConceptTheory<BinState> = {
       problem: <p>You roll a die 4 times. What is the chance of at least one six?</p>,
       solution: (
         <p>
-          Adding P(1) to P(4) works, but the opposite is quicker. No six at all has chance (5/6)⁴ = 625/1296, so the answer is 671/1296 ≈
+          Adding P(1) through P(4) works, but the opposite is quicker. No six at all has chance (5/6)⁴ = 625/1296, so the answer is 671/1296 ≈
           51.77%.
         </p>
       ),

@@ -37,7 +37,7 @@ export const theory: ConceptTheory<PyState> = {
           two acute angles of the triangle, which add up to 90°, so the corner is 180° − 90° = 90°. It is a square, with
           area c². Counting the big square&rsquo;s area two ways:
         </p>
-        <Formula display tex={(c) => `(a+b)^2 = 4\\cdot\\frac{ab}{2} + ${c("area", "c^2")} \\quad\\Longrightarrow\\quad a^2 + 2ab + b^2 = 2ab + ${c("area", "c^2")}.`} />
+        <Formula display tex={(c) => `\\begin{gathered} (a+b)^2 = 4\\cdot\\frac{ab}{2} + ${c("area", "c^2")} \\\\[4pt] \\Longrightarrow\\quad a^2 + 2ab + b^2 = 2ab + ${c("area", "c^2")}. \\end{gathered}`} />
         <p>
           Subtract 2ab from both sides: a² + b² = c². The story&rsquo;s sliding picture is the same count: the four
           triangles can also be packed into two a × b rectangles, which leaves an a × a and a b × b square uncovered.
@@ -68,7 +68,7 @@ export const theory: ConceptTheory<PyState> = {
             Put the corner C at the origin, one side along the x-axis to (a, 0), and the other at angle C, ending at (b cos
             C, b sin C) (cosine and sine as coordinates, from the unit-circle page). The distance formula gives
           </p>
-          <Formula display tex="c^2 = (a - b\cos C)^2 + (b\sin C)^2 = a^2 + b^2 - 2ab\cos C," />
+          <Formula display tex="\begin{aligned} c^2 &= (a - b\cos C)^2 + (b\sin C)^2 \\[4pt] &= a^2 + b^2 - 2ab\cos C, \end{aligned}" />
           <p>
             using cos²C + sin²C = 1. With cos 120° = −1/2: c² = 9 + 25 + 15 = 49, so c = 7. At C = 90°, cos C = 0 and
             this is the Pythagorean theorem.

@@ -20,6 +20,7 @@ export const CONCEPT_COMPONENTS: Record<RegisteredSlug, ComponentType> = {
   quadratics: dynamic(() => import("@/concepts/quadratics")),
   "pythagorean-theorem": dynamic(() => import("@/concepts/pythagorean-theorem")),
   "unit-circle": dynamic(() => import("@/concepts/unit-circle")),
+  "sine-waves": dynamic(() => import("@/concepts/sine-waves")),
 
   limits: dynamic(() => import("@/concepts/limits")),
   continuity: dynamic(() => import("@/concepts/continuity")),
@@ -40,4 +41,6 @@ export const CONCEPT_COMPONENTS: Record<RegisteredSlug, ComponentType> = {
   "expected-value": dynamic(() => import("@/concepts/expected-value")),
   binomial: dynamic(() => import("@/concepts/binomial")),
   "normal-distribution": dynamic(() => import("@/concepts/normal-distribution")),
+  "complex-numbers": dynamic(() => import("@/concepts/complex-numbers")),
+  "eulers-formula": dynamic(() => import("@/concepts/eulers-formula")),
 };

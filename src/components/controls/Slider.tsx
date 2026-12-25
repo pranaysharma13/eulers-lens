@@ -12,14 +12,16 @@ interface SliderProps {
   onChange: (v: number) => void;
   /** Text for screen readers, e.g. "h = 0.5". Defaults to the formatted value. */
   valueText?: string;
+  /** What the page shows for the value, when a plain number is not the best form ("2 min 40 s", "π/2"). */
+  display?: string;
   disabled?: boolean;
   testId?: string;
 }
 
-export function Slider({ label, value, min, max, step, onChange, valueText, disabled, testId }: SliderProps) {
+export function Slider({ label, value, min, max, step, onChange, valueText, display, disabled, testId }: SliderProps) {
   const id = useId();
   const f = fmt(value);
-  const shown = f.approx ? `≈ ${f.text}` : f.text;
+  const shown = display ?? (f.approx ? `≈ ${f.text}` : f.text);
   return (
     <div className="flex flex-col gap-1">
       <div className="flex items-baseline justify-between text-sm">

@@ -1,6 +1,7 @@
 /** Titles for referenced concepts that aren't built yet (shown as "coming soon"). */
 export const PLANNED_TITLES: Readonly<Record<string, string>> = {
-  "sine-waves": "Sine waves",
+  "fourier-series": "Fourier series",
+  "slope-fields": "Slope fields",
 };
 
 /** "integral-as-area" → "Integral as area" */

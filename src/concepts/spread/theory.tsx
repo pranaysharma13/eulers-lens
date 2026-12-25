@@ -40,7 +40,7 @@ export const theory: ConceptTheory<SpreadState> = {
           <strong>The shortcut.</strong> Multiply out each square and average the three parts. The average of the xᵢ is μ, so the middle
           part averages to 2μ · μ:
         </p>
-        <Formula display tex={(c) => `\\frac1n\\sum (x_i - ${c("output", "\\mu")})^2 = \\frac1n\\sum x_i^2 - 2${c("output", "\\mu")}\\cdot${c("output", "\\mu")} + ${c("output", "\\mu")}^2 = \\frac1n\\sum x_i^2 - ${c("output", "\\mu")}^2.`} />
+        <Formula display tex={(c) => `\\begin{aligned} \\frac1n\\sum &(x_i - ${c("output", "\\mu")})^2 \\\\[4pt] &= \\frac1n\\sum x_i^2 - 2${c("output", "\\mu")}\\cdot${c("output", "\\mu")} + ${c("output", "\\mu")}^2 \\\\[4pt] &= \\frac1n\\sum x_i^2 - ${c("output", "\\mu")}^2. \\end{aligned}`} />
         <p>In words: the variance is the mean of the squares minus the square of the mean.</p>
         <p>
           <strong>Shift.</strong> If every value becomes xᵢ + c, the mean becomes μ + c. Each distance is (xᵢ + c) − (μ + c) = xᵢ − μ, the

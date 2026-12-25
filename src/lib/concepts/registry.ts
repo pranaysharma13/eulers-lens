@@ -5,6 +5,7 @@
  * compiler checks that the two lists match.
  */
 import { meta as binomial } from "@/concepts/binomial/meta";
+import { meta as complexNumbers } from "@/concepts/complex-numbers/meta";
 import { meta as conditionalProbability } from "@/concepts/conditional-probability/meta";
 import { meta as continuity } from "@/concepts/continuity/meta";
 import { meta as coordinatePlane } from "@/concepts/coordinate-plane/meta";
@@ -13,6 +14,7 @@ import { meta as derivative } from "@/concepts/derivative/meta";
 import { meta as determinant } from "@/concepts/determinant/meta";
 import { meta as dotProduct } from "@/concepts/dot-product/meta";
 import { meta as eigenvectors } from "@/concepts/eigenvectors/meta";
+import { meta as eulersFormula } from "@/concepts/eulers-formula/meta";
 import { meta as expectedValue } from "@/concepts/expected-value/meta";
 import { meta as functions } from "@/concepts/functions/meta";
 import { meta as fundamentalTheorem } from "@/concepts/fundamental-theorem/meta";
@@ -25,6 +27,7 @@ import { meta as normalDistribution } from "@/concepts/normal-distribution/meta"
 import { meta as probability } from "@/concepts/probability/meta";
 import { meta as pythagoreanTheorem } from "@/concepts/pythagorean-theorem/meta";
 import { meta as quadratics } from "@/concepts/quadratics/meta";
+import { meta as sineWaves } from "@/concepts/sine-waves/meta";
 import { meta as slope } from "@/concepts/slope/meta";
 import { meta as spread } from "@/concepts/spread/meta";
 import { meta as unitCircle } from "@/concepts/unit-circle/meta";
@@ -40,6 +43,7 @@ export const CONCEPT_METAS = [
   quadratics,
   pythagoreanTheorem,
   unitCircle,
+  sineWaves,
 
   limits,
   continuity,
@@ -61,6 +65,8 @@ export const CONCEPT_METAS = [
   expectedValue,
   binomial,
   normalDistribution,
+  complexNumbers,
+  eulersFormula,
 ] as const;
 
 export type RegisteredSlug = (typeof CONCEPT_METAS)[number]["slug"];

@@ -26,6 +26,7 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 | Algebra | Parabolas: the shape of x² | `/concepts/quadratics` |
 | Geometry & trigonometry | The Pythagorean theorem | `/concepts/pythagorean-theorem` |
 | Geometry & trigonometry | The unit circle: where sine and cosine come from | `/concepts/unit-circle` |
+| Geometry & trigonometry | Sine waves: height, speed and timing | `/concepts/sine-waves` |
 | Calculus | Limits: where a function is heading | `/concepts/limits` |
 | Calculus | Continuity: no breaks, no jumps | `/concepts/continuity` |
 | Calculus | The derivative: slope at a point | `/concepts/derivative` |
@@ -45,6 +46,8 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 | Probability & statistics | Expected value: the average you play for | `/concepts/expected-value` |
 | Probability & statistics | Coin flips and the binomial | `/concepts/binomial` |
 | Probability & statistics | The normal curve | `/concepts/normal-distribution` |
+| Advanced | Complex numbers: turning with arithmetic | `/concepts/complex-numbers` |
+| Advanced | Euler's formula: a walk around the circle | `/concepts/eulers-formula` |
 
 The home page (`/`) introduces the site with a helix you can turn: one object that is a circle, a sine wave and a cosine wave depending on where you look from. The library (`/learn`) lists every concept by level, with a search box.
 
@@ -78,7 +81,6 @@ Versions are the ones in `package.json`.
 - [Mafs](https://mafs.dev) 0.21.0 for interactive 2D math (planes, plots, draggable points, vectors)
 - [KaTeX](https://katex.org) 0.19.1 for formulas
 - [Lenis](https://github.com/darkroomengineering/lenis) 1.3.32 for smooth mouse-wheel and trackpad scrolling (laptops only; off under reduced motion)
-- [three](https://threejs.org) 0.187, [@react-three/fiber](https://r3f.docs.pmnd.rs) 9.8 and [@react-three/drei](https://drei.docs.pmnd.rs) 10.7 for 3D (installed for later phases; not used yet)
 - ESLint 10 with `eslint-config-next`
 
 ## Project structure

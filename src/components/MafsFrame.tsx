@@ -19,6 +19,8 @@ interface MafsFrameProps {
    * stacked frames splits the cap, e.g. 0.65 + 0.35. Has no effect outside the story stage.
    */
   stageShare?: number;
+  /** Only the frame: the children are drawn as they are, not on a Mafs plane. */
+  plain?: boolean;
 }
 
 /**
@@ -36,6 +38,7 @@ export function MafsFrame({
   children,
   testId,
   stageShare = 1,
+  plain = false,
 }: MafsFrameProps) {
   const [sizeRef, size] = useElementSize<HTMLDivElement>();
   const boxRef = useRef<HTMLDivElement | null>(null);
@@ -86,7 +89,8 @@ export function MafsFrame({
         marginInline: "auto",
       }}
     >
-      {size.height > 0 && (
+      {plain && children}
+      {!plain && size.height > 0 && (
         <Mafs
           width="auto"
           height={size.height}
