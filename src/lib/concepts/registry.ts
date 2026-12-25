@@ -8,11 +8,13 @@ import { meta as continuity } from "@/concepts/continuity/meta";
 import { meta as coordinatePlane } from "@/concepts/coordinate-plane/meta";
 import { meta as derivative } from "@/concepts/derivative/meta";
 import { meta as determinant } from "@/concepts/determinant/meta";
+import { meta as dotProduct } from "@/concepts/dot-product/meta";
 import { meta as eigenvectors } from "@/concepts/eigenvectors/meta";
 import { meta as functions } from "@/concepts/functions/meta";
 import { meta as fundamentalTheorem } from "@/concepts/fundamental-theorem/meta";
 import { meta as integralAsArea } from "@/concepts/integral-as-area/meta";
 import { meta as limits } from "@/concepts/limits/meta";
+import { meta as matrixMultiplication } from "@/concepts/matrix-multiplication/meta";
 import { meta as matrixTransformation } from "@/concepts/matrix-transformation/meta";
 import { meta as pythagoreanTheorem } from "@/concepts/pythagorean-theorem/meta";
 import { meta as quadratics } from "@/concepts/quadratics/meta";
@@ -37,8 +39,10 @@ export const CONCEPT_METAS = [
   integralAsArea,
   fundamentalTheorem,
   vectors,
+  dotProduct,
   matrixTransformation,
   determinant,
+  matrixMultiplication,
   eigenvectors,
 ] as const;
 

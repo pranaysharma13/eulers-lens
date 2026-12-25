@@ -27,7 +27,9 @@ export const CONCEPT_COMPONENTS: Record<RegisteredSlug, ComponentType> = {
   "integral-as-area": dynamic(() => import("@/concepts/integral-as-area")),
   "fundamental-theorem": dynamic(() => import("@/concepts/fundamental-theorem")),
   vectors: dynamic(() => import("@/concepts/vectors")),
+  "dot-product": dynamic(() => import("@/concepts/dot-product")),
   "matrix-transformation": dynamic(() => import("@/concepts/matrix-transformation")),
   determinant: dynamic(() => import("@/concepts/determinant")),
+  "matrix-multiplication": dynamic(() => import("@/concepts/matrix-multiplication")),
   eigenvectors: dynamic(() => import("@/concepts/eigenvectors")),
 };

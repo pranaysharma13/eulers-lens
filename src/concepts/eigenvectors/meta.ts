@@ -4,7 +4,7 @@ export const meta = {
   slug: "eigenvectors",
   title: "Eigenvectors: directions that don't turn",
   level: "linear-algebra",
-  order: 4,
+  order: 6,
   intuition:
     "Most vectors get knocked off their line by a matrix, but eigenvectors stay on their own line and only get stretched, by a factor called the eigenvalue.",
   summary:

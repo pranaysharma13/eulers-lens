@@ -20,6 +20,9 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 
 | Level | Concept | Page |
 |---|---|---|
+| Foundations | The coordinate plane: an address for every point | `/concepts/coordinate-plane` |
+| Foundations | Functions: one input, one output | `/concepts/functions` |
+| Algebra | Slope: rise over run | `/concepts/slope` |
 | Algebra | Parabolas: the shape of x² | `/concepts/quadratics` |
 | Geometry & trigonometry | The Pythagorean theorem | `/concepts/pythagorean-theorem` |
 | Geometry & trigonometry | The unit circle: where sine and cosine come from | `/concepts/unit-circle` |
@@ -29,8 +32,10 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 | Calculus | The integral as area | `/concepts/integral-as-area` |
 | Calculus | The fundamental theorem of calculus | `/concepts/fundamental-theorem` |
 | Linear algebra | Vectors: arrows you can add and stretch | `/concepts/vectors` |
+| Linear algebra | The dot product: how much two arrows agree | `/concepts/dot-product` |
 | Linear algebra | A matrix transforms space | `/concepts/matrix-transformation` |
 | Linear algebra | The determinant: how much area scales | `/concepts/determinant` |
+| Linear algebra | Matrix multiplication: one transformation after another | `/concepts/matrix-multiplication` |
 | Linear algebra | Eigenvectors: directions that don't turn | `/concepts/eigenvectors` |
 
 The home page (`/`) introduces the site with a helix you can turn: one object that is a circle, a sine wave and a cosine wave depending on where you look from. The library (`/learn`) lists every concept by level, with a search box.
@@ -118,6 +123,6 @@ Use colors only through the names in `src/lib/palette.ts`, and show live numbers
 | 0 | Project setup (Next.js and libraries) | Done |
 | 1 | Framework, the derivative, a matrix as a transformation | Done |
 | 2 | The rest of calculus (limits, integral, fundamental theorem) and linear algebra (vectors, determinant, eigenvectors) | Done |
-| 3 | Foundations, algebra, trigonometry | Planned |
+| 3 | Foundations, algebra, trigonometry, plus the dot product and matrix multiplication | Done |
 | 4 | Probability and statistics | Planned |
 | 5 | Advanced: complex numbers, Euler's formula, Fourier series, gradient descent, slope fields | Planned |
