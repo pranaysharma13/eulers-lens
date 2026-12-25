@@ -10,6 +10,6 @@ export const meta = {
   summary:
     "Drag arrows to see length, scaling and tip-to-tail addition, then mix two vectors with s·u + t·v to reach any point they span.",
   prerequisites: ["coordinate-plane", "pythagorean-theorem"],
-  next: ["matrix-transformation"],
+  next: ["dot-product", "matrix-transformation"],
   tags: ["linear algebra", "vector", "length", "magnitude", "scalar multiplication", "vector addition", "linear combination", "span"],
 } as const satisfies ConceptMeta;

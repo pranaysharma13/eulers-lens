@@ -9,11 +9,13 @@ import { Glyph as continuity } from "@/concepts/continuity/glyph";
 import { Glyph as coordinatePlane } from "@/concepts/coordinate-plane/glyph";
 import { Glyph as derivative } from "@/concepts/derivative/glyph";
 import { Glyph as determinant } from "@/concepts/determinant/glyph";
+import { Glyph as dotProduct } from "@/concepts/dot-product/glyph";
 import { Glyph as eigenvectors } from "@/concepts/eigenvectors/glyph";
 import { Glyph as functions } from "@/concepts/functions/glyph";
 import { Glyph as fundamentalTheorem } from "@/concepts/fundamental-theorem/glyph";
 import { Glyph as integralAsArea } from "@/concepts/integral-as-area/glyph";
 import { Glyph as limits } from "@/concepts/limits/glyph";
+import { Glyph as matrixMultiplication } from "@/concepts/matrix-multiplication/glyph";
 import { Glyph as matrixTransformation } from "@/concepts/matrix-transformation/glyph";
 import { Glyph as pythagoreanTheorem } from "@/concepts/pythagorean-theorem/glyph";
 import { Glyph as quadratics } from "@/concepts/quadratics/glyph";
@@ -34,8 +36,10 @@ const GLYPHS: Readonly<Record<string, GlyphComponent>> = {
   "integral-as-area": integralAsArea,
   "fundamental-theorem": fundamentalTheorem,
   vectors,
+  "dot-product": dotProduct,
   "matrix-transformation": matrixTransformation,
   determinant,
+  "matrix-multiplication": matrixMultiplication,
   eigenvectors,
 };
 
