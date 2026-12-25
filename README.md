@@ -37,6 +37,9 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 | Linear algebra | The determinant: how much area scales | `/concepts/determinant` |
 | Linear algebra | Matrix multiplication: one transformation after another | `/concepts/matrix-multiplication` |
 | Linear algebra | Eigenvectors: directions that don't turn | `/concepts/eigenvectors` |
+| Probability & statistics | Center: mean and median | `/concepts/mean-median` |
+| Probability & statistics | Spread: how far from the middle | `/concepts/spread` |
+| Probability & statistics | Probability: counting equally likely outcomes | `/concepts/probability` |
 
 The home page (`/`) introduces the site with a helix you can turn: one object that is a circle, a sine wave and a cosine wave depending on where you look from. The library (`/learn`) lists every concept by level, with a search box.
 
@@ -97,7 +100,7 @@ src/
   components/                   # shared UI: page shell, story and Explore, Theory, Formula (KaTeX), controls, landing, library
   lib/
     concepts/                   # shared types, the registry, per-concept code loading, search
-    math/                       # shared math: 2D linear algebra, function catalog, exact arithmetic
+    math/                       # shared math: 2D linear algebra, function catalog, exact arithmetic, seeded randomness, the normal curve
     format.ts                   # number formatting and the = / ≈ rule
     palette.ts                  # semantic color names (values live in src/app/globals.css)
 docs/phases/                    # the spec for each build phase
@@ -124,5 +127,5 @@ Use colors only through the names in `src/lib/palette.ts`, and show live numbers
 | 1 | Framework, the derivative, a matrix as a transformation | Done |
 | 2 | The rest of calculus (limits, integral, fundamental theorem) and linear algebra (vectors, determinant, eigenvectors) | Done |
 | 3 | Foundations, algebra, trigonometry, plus the dot product and matrix multiplication | Done |
-| 4 | Probability and statistics | Planned |
+| 4 | Probability and statistics: mean and median, spread and probability are done; counting, conditional probability, expected value, the binomial and the normal curve are next | In progress |
 | 5 | Advanced: complex numbers, Euler's formula, Fourier series, gradient descent, slope fields | Planned |

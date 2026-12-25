@@ -1,5 +1,6 @@
 import { Formula, type ColorFn } from "@/components/Formula";
 import { Readout } from "@/components/Readout";
+import { SmallMatrix } from "@/components/SmallMatrix";
 import { texNum, texRel } from "@/lib/format";
 import { BOX_MATRIX, SHAPES, boxPieces, det, imageOf, sameMatrix, shoelace, type DetState } from "./math";
 
@@ -89,7 +90,7 @@ export function Readouts({ state }: { state: DetState }) {
       )}
       {state.showBox && !boxShown && (
         <p className="text-xs text-muted" data-testid="ro-box-hidden">
-          The box picture is drawn only for A = [[3, 1], [1, 2]] (the &ldquo;Box picture&rdquo; preset).
+          The box picture is drawn only for A = <SmallMatrix r1={[3, 1]} r2={[1, 2]} /> (the &ldquo;Box picture&rdquo; preset).
         </p>
       )}
       <p className="text-xs text-muted">≈ marks a value rounded to 4 significant figures.</p>

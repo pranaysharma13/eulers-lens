@@ -32,4 +32,7 @@ export const CONCEPT_COMPONENTS: Record<RegisteredSlug, ComponentType> = {
   determinant: dynamic(() => import("@/concepts/determinant")),
   "matrix-multiplication": dynamic(() => import("@/concepts/matrix-multiplication")),
   eigenvectors: dynamic(() => import("@/concepts/eigenvectors")),
+  "mean-median": dynamic(() => import("@/concepts/mean-median")),
+  spread: dynamic(() => import("@/concepts/spread")),
+  probability: dynamic(() => import("@/concepts/probability")),
 };

@@ -2,6 +2,7 @@
 // Every number here is exact, and each one is checked by the T3b math script.
 
 import { Formula } from "@/components/Formula";
+import { SmallMatrix } from "@/components/SmallMatrix";
 import type { ConceptTheory } from "@/lib/concepts/types";
 import type { DetState } from "./math";
 
@@ -68,10 +69,10 @@ export const theory: ConceptTheory<DetState> = {
     },
     {
       title: "Undoing a matrix",
-      problem: <p>Find the inverse of A = [[3, 1], [1, 2]] and its determinant.</p>,
+      problem: <p>Find the inverse of A = <SmallMatrix r1={[3, 1]} r2={[1, 2]} /> and its determinant.</p>,
       solution: (
         <p>
-          Swap a and d, change the signs of b and c, and divide by the determinant: A⁻¹ = (1/5)·[[2, −1], [−1, 3]]. Check: A sends
+          Swap a and d, change the signs of b and c, and divide by the determinant: A⁻¹ = (1/5)·<SmallMatrix r1={[2, -1]} r2={[-1, 3]} />. Check: A sends
           (1, 0) to (3, 1), and A⁻¹ sends (3, 1) to (1/5)·(6 − 1, −3 + 3) = (1, 0). Its determinant is (2·3 − 1·1)/25 = 1/5. Areas
           grew 5 times, so undoing shrinks them 5 times.
         </p>
@@ -83,7 +84,7 @@ export const theory: ConceptTheory<DetState> = {
       problem: <p>What happens to the determinant if the two columns trade places?</p>,
       solution: (
         <p>
-          det [[b, a], [d, c]] = bc − ad = −(ad − bc). The parallelogram is the same, but it is traced the other way round, so only
+          det <SmallMatrix r1={["b", "a"]} r2={["d", "c"]} /> = bc − ad = −(ad − bc). The parallelogram is the same, but it is traced the other way round, so only
           the sign changes. Turning rows into columns changes nothing at all: ad − cb is the same number.
         </p>
       ),
@@ -108,11 +109,11 @@ export const theory: ConceptTheory<DetState> = {
 
   check: [
     {
-      question: <>What is det [[2, 3], [4, 1]], and what does its sign say?</>,
+      question: <>What is det <SmallMatrix r1={[2, 3]} r2={[4, 1]} />, and what does its sign say?</>,
       answer: <>2·1 − 3·4 = −10. Areas are multiplied by 10, and the plane is mirrored.</>,
     },
     {
-      question: <>For which k does [[1, k], [2, 6]] flatten the plane?</>,
+      question: <>For which k does <SmallMatrix r1={[1, "k"]} r2={[2, 6]} /> flatten the plane?</>,
       answer: <>1·6 − k·2 = 0 gives k = 3. Then column 2 is (3, 6), three times column 1.</>,
     },
     {

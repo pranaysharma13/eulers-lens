@@ -2,12 +2,11 @@
 // Every number here is exact, and each one is checked by the 3c math script.
 
 import { Formula } from "@/components/Formula";
+import { SmallMatrix } from "@/components/SmallMatrix";
 import type { ConceptTheory } from "@/lib/concepts/types";
 import type { MMState } from "./math";
 
 const R = { a: 0, b: -1, c: 1, d: 0 };
-/** A small inline matrix for running text. */
-const sm = (r1: string, r2: string) => <Formula tex={`\\left[\\begin{smallmatrix} ${r1} \\\\ ${r2} \\end{smallmatrix}\\right]`} />;
 const m = (r1: string, r2: string) => `\\begin{bmatrix} ${r1} \\\\ ${r2} \\end{bmatrix}`;
 
 export const theory: ConceptTheory<MMState> = {
@@ -36,7 +35,7 @@ export const theory: ConceptTheory<MMState> = {
         }
       />
       <p>
-        The identity I = {sm("1 & 0", "0 & 1")} changes nothing: IA = AI = A. A matrix A has an <em>inverse</em> A⁻¹, with A⁻¹A =
+        The identity I = <SmallMatrix r1={[1, 0]} r2={[0, 1]} /> changes nothing: IA = AI = A. A matrix A has an <em>inverse</em> A⁻¹, with A⁻¹A =
         AA⁻¹ = I, exactly when det A = ad − bc ≠ 0, and then
       </p>
       <Formula display tex={(c) => `A^{-1} = \\frac{1}{${c("area", "ad - bc")}}${m("d & -b", "-c & a")}.`} />
@@ -60,7 +59,7 @@ export const theory: ConceptTheory<MMState> = {
           also check this by expanding both sides with the formula above; it holds for square matrices of every size.
         </p>
         <p>
-          Multiplying out {sm("d & -b", "-c & a")}·A gives (ad − bc)·I, so when ad − bc ≠ 0, dividing by it gives the inverse. When
+          Multiplying out <SmallMatrix r1={["d", "-b"]} r2={["-c", "a"]} />·A gives (ad − bc)·I, so when ad − bc ≠ 0, dividing by it gives the inverse. When
           det A = 0 there can be no inverse: det(A⁻¹A) would be det A⁻¹ · 0 = 0, but det I = 1.
         </p>
       </>
@@ -70,7 +69,7 @@ export const theory: ConceptTheory<MMState> = {
   examples: [
     {
       title: "Swapping columns, swapping rows",
-      problem: <p>Multiply A = {sm("1 & 2", "3 & 1")} by B = {sm("0 & 1", "1 & 0")} in both orders.</p>,
+      problem: <p>Multiply A = <SmallMatrix r1={[1, 2]} r2={[3, 1]} /> by B = <SmallMatrix r1={[0, 1]} r2={[1, 0]} /> in both orders.</p>,
       solution: (
         <>
           <Formula display tex={`AB = ${m("2 & 1", "1 & 3")},\\qquad BA = ${m("3 & 1", "1 & 2")}.`} />
@@ -81,7 +80,7 @@ export const theory: ConceptTheory<MMState> = {
     },
     {
       title: "Two quarter turns",
-      problem: <p>What is A·A for the quarter turn A = {sm("0 & -1", "1 & 0")}?</p>,
+      problem: <p>What is A·A for the quarter turn A = <SmallMatrix r1={[0, -1]} r2={[1, 0]} />?</p>,
       solution: (
         <>
           <Formula display tex={`A^2 = ${m("0 & -1", "1 & 0")}${m("0 & -1", "1 & 0")} = ${m("-1 & 0", "0 & -1")}.`} />
@@ -92,7 +91,7 @@ export const theory: ConceptTheory<MMState> = {
     },
     {
       title: "An inverse",
-      problem: <p>Find the inverse of B = {sm("3 & 2", "1 & 1")}.</p>,
+      problem: <p>Find the inverse of B = <SmallMatrix r1={[3, 2]} r2={[1, 1]} />.</p>,
       solution: (
         <>
           <p>det B = 3·1 − 2·1 = 1, so</p>
@@ -117,7 +116,7 @@ export const theory: ConceptTheory<MMState> = {
       mistake: <>Multiplying entry by entry.</>,
       fix: (
         <>
-          That is not the matrix product. For the shear S = {sm("1 & 1", "0 & 1")}, entry by entry gives S back, but S·S = {sm("1 & 2", "0 & 1")}
+          That is not the matrix product. For the shear S = <SmallMatrix r1={[1, 1]} r2={[0, 1]} />, entry by entry gives S back, but S·S = <SmallMatrix r1={[1, 2]} r2={[0, 1]} />
           (a shear twice as strong).
         </>
       ),
@@ -130,15 +129,15 @@ export const theory: ConceptTheory<MMState> = {
 
   check: [
     {
-      question: <>What is S·S for the shear S = {sm("1 & 1", "0 & 1")}?</>,
-      answer: <>{sm("1 & 2", "0 & 1")}: row 1 · column 2 is 1·1 + 1·1 = 2, and the other entries stay as in S.</>,
+      question: <>What is S·S for the shear S = <SmallMatrix r1={[1, 1]} r2={[0, 1]} />?</>,
+      answer: <><SmallMatrix r1={[1, 2]} r2={[0, 1]} />: row 1 · column 2 is 1·1 + 1·1 = 2, and the other entries stay as in S.</>,
     },
     {
       question: <>det A = 2 and det B = −3. What does AB do to areas?</>,
       answer: <>det(AB) = 2 · (−3) = −6: every area is multiplied by 6, and the plane is flipped.</>,
     },
     {
-      question: <>Does 2I = {sm("2 & 0", "0 & 2")} give the same product in both orders with every 2×2 matrix M?</>,
+      question: <>Does 2I = <SmallMatrix r1={[2, 0]} r2={[0, 2]} /> give the same product in both orders with every 2×2 matrix M?</>,
       answer: <>Yes. (2I)M = 2M and M(2I) = 2M, because 2I just doubles every arrow.</>,
     },
   ],

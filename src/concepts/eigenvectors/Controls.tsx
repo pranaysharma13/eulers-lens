@@ -3,6 +3,7 @@
 import { Button } from "@/components/controls/Button";
 import { NumberField } from "@/components/controls/NumberField";
 import { Toggle } from "@/components/controls/Toggle";
+import { SmallMatrix } from "@/components/SmallMatrix";
 import type { ConceptViewProps, StepKeyframe } from "@/lib/concepts/types";
 import { cssVar, type PaletteName } from "@/lib/palette";
 import { ENTRY_LIMIT, MAGNET_DEG, PRESETS, sameMatrix, type EigenControl, type EigenState } from "./math";
@@ -55,9 +56,10 @@ export function Controls({ state, update, isEnabled, play }: ConceptViewProps<Ei
                 key={p.id}
                 aria-pressed={sameMatrix(state, p.m)}
                 onClick={() => update({ ...p.m })}
+                aria-label={p.typeset ? p.label : undefined}
                 data-testid={`preset-${p.id}`}
               >
-                {p.label}
+                {p.typeset ? <span className="text-lg leading-none"><SmallMatrix r1={[p.m.a, p.m.b]} r2={[p.m.c, p.m.d]} /></span> : p.label}
               </Button>
             ))}
           </div>

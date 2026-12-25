@@ -17,9 +17,12 @@ import { Glyph as integralAsArea } from "@/concepts/integral-as-area/glyph";
 import { Glyph as limits } from "@/concepts/limits/glyph";
 import { Glyph as matrixMultiplication } from "@/concepts/matrix-multiplication/glyph";
 import { Glyph as matrixTransformation } from "@/concepts/matrix-transformation/glyph";
+import { Glyph as meanMedian } from "@/concepts/mean-median/glyph";
+import { Glyph as probability } from "@/concepts/probability/glyph";
 import { Glyph as pythagoreanTheorem } from "@/concepts/pythagorean-theorem/glyph";
 import { Glyph as quadratics } from "@/concepts/quadratics/glyph";
 import { Glyph as slope } from "@/concepts/slope/glyph";
+import { Glyph as spread } from "@/concepts/spread/glyph";
 import { Glyph as unitCircle } from "@/concepts/unit-circle/glyph";
 import { Glyph as vectors } from "@/concepts/vectors/glyph";
 
@@ -41,6 +44,9 @@ const GLYPHS: Readonly<Record<string, GlyphComponent>> = {
   determinant,
   "matrix-multiplication": matrixMultiplication,
   eigenvectors,
+  "mean-median": meanMedian,
+  spread,
+  probability,
 };
 
 /** The concept's glyph as an element (the lens glyph when it has none). */

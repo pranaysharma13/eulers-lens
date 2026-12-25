@@ -1,4 +1,5 @@
 import { Formula } from "@/components/Formula";
+import { SmallMatrix } from "@/components/SmallMatrix";
 import { Predict } from "@/components/story/Predict";
 import type { GuidedStep } from "@/lib/concepts/types";
 import { PRESETS, TWO_STAGES, areaAtStop, type MMControl, type MMState } from "./math";
@@ -23,8 +24,6 @@ const base = (over: Partial<MMState>): MMState => ({
 /** Run both stages from the start. */
 const stages = TWO_STAGES.slice(1);
 
-/** A small inline matrix, e.g. sm("0 & -1", "1 & 1"). */
-const sm = (r1: string, r2: string) => <Formula tex={`\\left[\\begin{smallmatrix} ${r1} \\\\ ${r2} \\end{smallmatrix}\\right]`} />;
 
 const Product = ({ s, box }: { s: MMState; box?: MMState["entry"] }) => (
   <div className="overflow-x-auto">
@@ -47,7 +46,7 @@ export const steps: readonly Step[] = [
     instruction: "Watch both stages, then replay them or drag the stage slider.",
     notice: (s) => (
       <div data-testid="notice-live">
-        <p>Shear first, then turn: AB = {sm("0 & -1", "1 & 1")}. Right now:</p>
+        <p>Shear first, then turn: AB = <SmallMatrix r1={[0, -1]} r2={[1, 1]} />. Right now:</p>
         <Product s={s} />
       </div>
     ),
@@ -133,7 +132,7 @@ export const steps: readonly Step[] = [
     instruction: "Watch the grid warp and come back. Then choose “Squash onto a line” for B.",
     notice: (s) => (
       <div data-testid="notice-live">
-        <p>{sm("1 & -1", "-1 & 2")}{sm("2 & 1", "1 & 1")} = I. Right now:</p>
+        <p><SmallMatrix r1={[1, -1]} r2={[-1, 2]} /><SmallMatrix r1={[2, 1]} r2={[1, 1]} /> = I. Right now:</p>
         <Product s={s} />
       </div>
     ),
@@ -164,13 +163,13 @@ export const steps: readonly Step[] = [
       <p>
         Turning first sends î to (0, 1), and the shear then slides it to (1, 1). So turn-then-shear, written BA, sends î to
         (1, 1), while shear-then-turn, AB, sent it to (0, 1) (dashed). The answer to the question is no: the two orders
-        put points in different places. The products show it too: BA = {sm("1 & -1", "1 & 0")}, but AB = {sm("0 & -1", "1 & 1")}.
+        put points in different places. The products show it too: BA = <SmallMatrix r1={[1, -1]} r2={[1, 0]} />, but AB = <SmallMatrix r1={[0, -1]} r2={[1, 1]} />.
       </p>
     ),
     instruction: "Watch the turn and then the shear. Flip the order with the switch to compare.",
     notice: (s) => (
       <div data-testid="notice-live">
-        <p>BA = {sm("1 & -1", "1 & 0")} ≠ AB = {sm("0 & -1", "1 & 1")}. Right now:</p>
+        <p>BA = <SmallMatrix r1={[1, -1]} r2={[1, 0]} /> ≠ AB = <SmallMatrix r1={[0, -1]} r2={[1, 1]} />. Right now:</p>
         <Product s={s} />
       </div>
     ),

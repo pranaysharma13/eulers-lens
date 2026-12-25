@@ -16,9 +16,12 @@ import { meta as integralAsArea } from "@/concepts/integral-as-area/meta";
 import { meta as limits } from "@/concepts/limits/meta";
 import { meta as matrixMultiplication } from "@/concepts/matrix-multiplication/meta";
 import { meta as matrixTransformation } from "@/concepts/matrix-transformation/meta";
+import { meta as meanMedian } from "@/concepts/mean-median/meta";
+import { meta as probability } from "@/concepts/probability/meta";
 import { meta as pythagoreanTheorem } from "@/concepts/pythagorean-theorem/meta";
 import { meta as quadratics } from "@/concepts/quadratics/meta";
 import { meta as slope } from "@/concepts/slope/meta";
+import { meta as spread } from "@/concepts/spread/meta";
 import { meta as unitCircle } from "@/concepts/unit-circle/meta";
 import { meta as vectors } from "@/concepts/vectors/meta";
 import { PLANNED_TITLES, humanizeSlug } from "./planned";
@@ -44,6 +47,10 @@ export const CONCEPT_METAS = [
   determinant,
   matrixMultiplication,
   eigenvectors,
+
+  meanMedian,
+  spread,
+  probability,
 ] as const;
 
 export type RegisteredSlug = (typeof CONCEPT_METAS)[number]["slug"];

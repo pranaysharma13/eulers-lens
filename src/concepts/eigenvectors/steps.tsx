@@ -1,4 +1,5 @@
 import { Formula } from "@/components/Formula";
+import { SmallMatrix } from "@/components/SmallMatrix";
 import { Predict } from "@/components/story/Predict";
 import type { GuidedStep } from "@/lib/concepts/types";
 import { fmt, rel } from "@/lib/format";
@@ -49,7 +50,7 @@ export const steps: readonly Step[] = [
     title: "Most arrows get turned",
     body: (
       <p>
-        The matrix here is A = [[2, 1], [1, 2]]. Pick any arrow v of length 1, so its tip sits on the dashed circle. The matrix
+        The matrix here is A = <SmallMatrix r1={[2, 1]} r2={[1, 2]} />. Pick any arrow v of length 1, so its tip sits on the dashed circle. The matrix
         sends it to a new arrow, Av. The thin dashed line is v&rsquo;s own line, and Av has left it: the matrix has turned v as
         well as stretched it. Move v and Av swings around too, usually somewhere off the line.
       </p>
@@ -141,7 +142,7 @@ export const steps: readonly Step[] = [
     title: "Flipped still counts",
     body: (
       <p>
-        Take the mirror [[1, 0], [0, −1]], which turns the picture upside down across the x-axis. An arrow along the x-axis is left
+        Take the mirror <SmallMatrix r1={[1, 0]} r2={[0, -1]} />, which turns the picture upside down across the x-axis. An arrow along the x-axis is left
         alone, so λ = 1. An arrow along the y-axis ends up pointing the opposite way. Was it turned? It is still on its own line,
         just backwards, so it counts: Av = −1·v, and λ = −1. A negative eigenvalue means a flip along the line.
       </p>
@@ -156,7 +157,7 @@ export const steps: readonly Step[] = [
     title: "Down to one line",
     body: (
       <p>
-        Must there always be two lines? Try the shear [[1, 1], [0, 1]], which slides everything sideways: the higher up, the
+        Must there always be two lines? Try the shear <SmallMatrix r1={[1, 1]} r2={[0, 1]} />, which slides everything sideways: the higher up, the
         further. Only arrows with no height stay on their line, and those lie along the x-axis. The equation agrees:
         (1 − λ)² = 0 has just one solution, λ = 1. One line is left. Can a matrix lose that one too?
       </p>
@@ -171,7 +172,7 @@ export const steps: readonly Step[] = [
     title: "Back to the question",
     body: (
       <p>
-        No, not every matrix keeps an arrow on its line. The quarter turn [[0, −1], [1, 0]] moves every arrow 90° away. The
+        No, not every matrix keeps an arrow on its line. The quarter turn <SmallMatrix r1={[0, -1]} r2={[1, 0]} /> moves every arrow 90° away. The
         equation knows it as well: λ² + 1 = 0 has no real solution, because a square is never −1. So a matrix can keep two lines,
         one line or none. If it only scales, like 2I, it keeps every line. Those kept lines tell you what a matrix really does.
       </p>
