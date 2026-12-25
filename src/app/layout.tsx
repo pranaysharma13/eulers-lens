@@ -9,6 +9,7 @@ import "./motion.css";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,11 +30,16 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    template: "%s · Euler's Lens",
-    default: "Euler's Lens",
+    template: `%s · ${SITE_NAME}`,
+    default: SITE_NAME,
   },
-  description: "See and play with math concepts, from slopes to matrices.",
+  description: SITE_DESCRIPTION,
+  // Link previews. Each page's own title and description fill in og:title, og:description and the
+  // twitter tags, and "./" is the page's own address. Images come from the opengraph-image files.
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US", url: "./" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
