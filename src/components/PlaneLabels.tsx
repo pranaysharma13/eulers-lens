@@ -46,6 +46,8 @@ export interface PlaneLabel {
   opacity?: number;
   /** Leave the label out when no side is free, instead of drawing it over another label. */
   optional?: boolean;
+  /** Put a patch of the page's paper behind the text, for pictures full of lines or arrows. */
+  solid?: boolean;
 }
 
 interface Box {
@@ -186,6 +188,7 @@ export function PlaneLabels({ items, view, points = [], segments = [], ticks }: 
 
   return (
     <>
+      {drawn.map(({ l, box }, i) => l.solid && <rect key={`${i}-patch`} x={box.x0 - 2} y={box.y0} width={box.x1 - box.x0 + 4} height={box.y1 - box.y0} rx={4} style={{ fill: "var(--el-surface)", fillOpacity: 0.86, stroke: "none" }} pointerEvents="none" />)}
       {drawn.map(({ l, size, x, y, dir }, i) => (
         <text
           key={`${i}-${l.text}`}

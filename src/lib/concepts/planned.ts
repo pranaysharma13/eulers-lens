@@ -1,7 +1,5 @@
 /** Titles for referenced concepts that aren't built yet (shown as "coming soon"). */
-export const PLANNED_TITLES: Readonly<Record<string, string>> = {
-  gradient: "Partial derivatives and the gradient",
-};
+export const PLANNED_TITLES: Readonly<Record<string, string>> = {};
 
 /** "integral-as-area" → "Integral as area" */
 export function humanizeSlug(slug: string): string {
