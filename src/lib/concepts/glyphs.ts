@@ -20,6 +20,8 @@ import { Glyph as expectedValue } from "@/concepts/expected-value/glyph";
 import { Glyph as fourierSeries } from "@/concepts/fourier-series/glyph";
 import { Glyph as functions } from "@/concepts/functions/glyph";
 import { Glyph as fundamentalTheorem } from "@/concepts/fundamental-theorem/glyph";
+import { Glyph as gradient } from "@/concepts/gradient/glyph";
+import { Glyph as gradientDescent } from "@/concepts/gradient-descent/glyph";
 import { Glyph as integralAsArea } from "@/concepts/integral-as-area/glyph";
 import { Glyph as limits } from "@/concepts/limits/glyph";
 import { Glyph as matrixMultiplication } from "@/concepts/matrix-multiplication/glyph";
@@ -67,6 +69,8 @@ const GLYPHS: Readonly<Record<string, GlyphComponent>> = {
   "eulers-formula": eulersFormula,
   "fourier-series": fourierSeries,
   "slope-fields": slopeFields,
+  gradient,
+  "gradient-descent": gradientDescent,
 };
 
 /** The concept's glyph as an element (the lens glyph when it has none). */

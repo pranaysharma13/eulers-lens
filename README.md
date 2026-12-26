@@ -50,6 +50,8 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 | Advanced | Euler's formula: a walk around the circle | `/concepts/eulers-formula` |
 | Advanced | Fourier series: building waves from sine waves | `/concepts/fourier-series` |
 | Advanced | Slope fields: following the arrows of change | `/concepts/slope-fields` |
+| Advanced | Partial derivatives and the gradient | `/concepts/gradient` |
+| Advanced | Gradient descent: walking downhill in fog | `/concepts/gradient-descent` |
 
 The home page (`/`) introduces the site with a helix you can turn: one object that is a circle, a sine wave and a cosine wave depending on where you look from. The library (`/learn`) lists every concept by level, with a search box.
 
@@ -137,4 +139,4 @@ Use colors only through the names in `src/lib/palette.ts`, and show live numbers
 | 2 | The rest of calculus (limits, integral, fundamental theorem) and linear algebra (vectors, determinant, eigenvectors) | Done |
 | 3 | Foundations, algebra, trigonometry, plus the dot product and matrix multiplication | Done |
 | 4 | Probability and statistics: mean and median, spread, probability, counting, conditional probability, expected value, the binomial and the normal curve | Done |
-| 5 | Advanced: complex numbers, Euler's formula, Fourier series, gradient descent, slope fields | Planned |
+| 5 | Advanced: sine waves, complex numbers, Euler's formula, Fourier series, slope fields, the gradient, gradient descent | Done |

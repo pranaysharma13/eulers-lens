@@ -30,7 +30,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         {await OgBrand({ size: 40 })}
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div style={{ fontSize: 26, color: hex("muted") }}>{LEVELS.find((l) => l.id === meta.level)?.name}</div>
-          <div style={{ fontFamily: "Serif", fontSize: meta.title.length > 40 ? 64 : 76, lineHeight: 1, letterSpacing: -1.5 }}>{meta.title}</div>
+          <div style={{ fontFamily: "Serif", fontSize: meta.title.length > 40 ? 64 : 76, lineHeight: 1, letterSpacing: -1.5 }}>{meta.title.replaceAll("'", "’")}</div>
         </div>
       </div>
       <div

@@ -11,6 +11,6 @@ export const meta = {
     "Multiply matching parts and add: u·v. Swing one arrow around to see it agree, vanish at right angles and go negative, then use it to find exact angles and shadows.",
   hook: "Two arrows leave the origin, one to the point (3, 1) and one to (1, 2). Can you find the exact angle between them without measuring it?",
   prerequisites: ["vectors", "unit-circle"],
-  next: ["matrix-multiplication"],
+  next: ["matrix-multiplication", "gradient"],
   tags: ["linear algebra", "dot product", "scalar product", "inner product", "angle", "perpendicular", "orthogonal", "projection", "cosine", "vector"],
 } as const satisfies ConceptMeta;

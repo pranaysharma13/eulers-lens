@@ -41,6 +41,24 @@ The build plan for PR 5b was approved on 2026-12-25 with these changes to the sp
 - **A fourth field**, y′ = t − y, in Explore: in all fields of the spec, the slope depends on only one of the two variables.
 - **`ode.ts`** holds only Euler's method. All four fields have an exact formula, so no fine-step reference solution is needed.
 
+---
+
+## Changes made while building PR 5c
+
+The build plan for PR 5c was approved on 2026-12-26 with these changes to the spec below. Where the two differ, this list is right.
+
+- **Hill question** without the formula: "You stand halfway up an oval hill and can see the summit. Is walking straight toward it the steepest way up?" The start (2, 1) is at 6 of 12 m.
+- **Units.** One square of the map is 10 m wide, and slopes are in meters up per square. With x and y in meters, a slope of 5.657 would be a cliff of about 80°. The pictures from the side draw heights 3 times too tall and say so.
+- **Order of the steps.** The guess comes before the gradient arrow, because the arrow gives the answer away.
+- **Second hill challenge:** steepest slope exactly 5 with both partial derivatives not 0. "Exactly 4" had only answers that also solve the first challenge.
+- **Third hill challenge:** a direction exactly half as steep as the steepest one. Step 7 already shows the direction with slope 0.
+- **Fog question** without the formula: "Can you still end up higher than you started?" The best step size is step 7 of the story.
+- **"Fastest" is measured by height.** From (4, 1), a step size of 0.2 then beats every other fixed step size after any number of steps, and Theory proves it. Measured by the distance to the bottom that isn't true: for a single step, 0.3125 is best.
+- **First descent challenge:** below a height of 0.001 after 10 steps. Only 0.2 works on a slider with steps of 0.01. "Within 0.1 of the bottom" had seven answers.
+- **Fitting a line** is proved, not only shown. For seven points at x = −3 to 3, the mean squared error is exactly (b − 4)² + 4(m − 1)² + 9/14, the same valley as x² + 4y².
+- **First steps.** A page opens with step 1 in its end state, without animation. So the hill starts in 3D, and pressing Map tilts it.
+- **Labels** in pictures full of lines can have a patch of paper behind them (`solid` in `PlaneLabels`).
+
 ## Delivery
 
 Three PRs, built one after the other, each from the latest `main`. Branch names say what the PR does (the owner's rule from 2026-12-25), for example `phase-5a-waves-complex-euler`, `phase-5b-fourier-slope-fields` and `phase-5c-gradient-descent`.
