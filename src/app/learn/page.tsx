@@ -16,7 +16,7 @@ export default function LearnPage() {
           Pick a concept off the <em>shelf</em>.
         </h1>
         <p className="max-w-2xl text-lg leading-relaxed text-muted">
-          Every concept so far, from the coordinate plane up. Each one is a page you can play with.
+          Every concept so far, from negative numbers up. Each one is a page you can play with.
         </p>
       </header>
       <Library levels={getConceptsByLevel()} />

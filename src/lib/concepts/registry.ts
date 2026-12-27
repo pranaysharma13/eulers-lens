@@ -17,6 +17,7 @@ import { meta as eigenvectors } from "@/concepts/eigenvectors/meta";
 import { meta as eulersFormula } from "@/concepts/eulers-formula/meta";
 import { meta as expectedValue } from "@/concepts/expected-value/meta";
 import { meta as fourierSeries } from "@/concepts/fourier-series/meta";
+import { meta as fractions } from "@/concepts/fractions/meta";
 import { meta as functions } from "@/concepts/functions/meta";
 import { meta as fundamentalTheorem } from "@/concepts/fundamental-theorem/meta";
 import { meta as gradient } from "@/concepts/gradient/meta";
@@ -26,6 +27,7 @@ import { meta as limits } from "@/concepts/limits/meta";
 import { meta as matrixMultiplication } from "@/concepts/matrix-multiplication/meta";
 import { meta as matrixTransformation } from "@/concepts/matrix-transformation/meta";
 import { meta as meanMedian } from "@/concepts/mean-median/meta";
+import { meta as negativeNumbers } from "@/concepts/negative-numbers/meta";
 import { meta as normalDistribution } from "@/concepts/normal-distribution/meta";
 import { meta as probability } from "@/concepts/probability/meta";
 import { meta as pythagoreanTheorem } from "@/concepts/pythagorean-theorem/meta";
@@ -33,6 +35,7 @@ import { meta as quadratics } from "@/concepts/quadratics/meta";
 import { meta as sineWaves } from "@/concepts/sine-waves/meta";
 import { meta as slope } from "@/concepts/slope/meta";
 import { meta as slopeFields } from "@/concepts/slope-fields/meta";
+import { meta as solvingEquations } from "@/concepts/solving-equations/meta";
 import { meta as spread } from "@/concepts/spread/meta";
 import { meta as unitCircle } from "@/concepts/unit-circle/meta";
 import { meta as vectors } from "@/concepts/vectors/meta";
@@ -41,8 +44,11 @@ import { searchConcepts as searchIn } from "./search";
 import { LEVELS, type ConceptMeta, type Level } from "./types";
 
 export const CONCEPT_METAS = [
+  negativeNumbers,
+  fractions,
   coordinatePlane,
   functions,
+  solvingEquations,
   slope,
   quadratics,
   pythagoreanTheorem,

@@ -181,6 +181,19 @@ export function fraction(num: number, den: number): Fraction | null {
   };
 }
 
+/** A fraction given by its two whole numbers; den > 0, not necessarily reduced. */
+export type Ratio = Pick<Fraction, "num" | "den">;
+
+/** Exact sums, differences and products of fractions with whole numbers on top and bottom. */
+export const addFractions = (a: Ratio, b: Ratio): Fraction => fraction(a.num * b.den + b.num * a.den, a.den * b.den)!;
+export const subFractions = (a: Ratio, b: Ratio): Fraction => fraction(a.num * b.den - b.num * a.den, a.den * b.den)!;
+export const mulFractions = (a: Ratio, b: Ratio): Fraction => fraction(a.num * b.num, a.den * b.den)!;
+/** −1, 0 or 1: is a smaller than, equal to or bigger than b? */
+export const compareFractions = (a: Ratio, b: Ratio): number => Math.sign(a.num * b.den - b.num * a.den);
+
+/** Least common multiple of two positive whole numbers. */
+export const lcm = (a: number, b: number): number => (a / gcd(a, b)) * b;
+
 // ---------- exact trig values ----------
 
 export interface ExactValue {

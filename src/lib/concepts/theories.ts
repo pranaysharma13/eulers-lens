@@ -17,6 +17,7 @@ import { theory as eigenvectors } from "@/concepts/eigenvectors/theory";
 import { theory as eulersFormula } from "@/concepts/eulers-formula/theory";
 import { theory as expectedValue } from "@/concepts/expected-value/theory";
 import { theory as fourierSeries } from "@/concepts/fourier-series/theory";
+import { theory as fractions } from "@/concepts/fractions/theory";
 import { theory as functions } from "@/concepts/functions/theory";
 import { theory as fundamentalTheorem } from "@/concepts/fundamental-theorem/theory";
 import { theory as gradient } from "@/concepts/gradient/theory";
@@ -26,6 +27,7 @@ import { theory as limits } from "@/concepts/limits/theory";
 import { theory as matrixMultiplication } from "@/concepts/matrix-multiplication/theory";
 import { theory as matrixTransformation } from "@/concepts/matrix-transformation/theory";
 import { theory as meanMedian } from "@/concepts/mean-median/theory";
+import { theory as negativeNumbers } from "@/concepts/negative-numbers/theory";
 import { theory as normalDistribution } from "@/concepts/normal-distribution/theory";
 import { theory as probability } from "@/concepts/probability/theory";
 import { theory as pythagoreanTheorem } from "@/concepts/pythagorean-theorem/theory";
@@ -33,6 +35,7 @@ import { theory as quadratics } from "@/concepts/quadratics/theory";
 import { theory as sineWaves } from "@/concepts/sine-waves/theory";
 import { theory as slope } from "@/concepts/slope/theory";
 import { theory as slopeFields } from "@/concepts/slope-fields/theory";
+import { theory as solvingEquations } from "@/concepts/solving-equations/theory";
 import { theory as spread } from "@/concepts/spread/theory";
 import { theory as unitCircle } from "@/concepts/unit-circle/theory";
 import { theory as vectors } from "@/concepts/vectors/theory";
@@ -88,4 +91,9 @@ export const THEORIES: Partial<Record<RegisteredSlug, ConceptTheory<unknown>>> =
   "slope-fields": slopeFields,
   gradient,
   "gradient-descent": gradientDescent,
+
+  // Phase Fa
+  "negative-numbers": negativeNumbers,
+  fractions,
+  "solving-equations": solvingEquations,
 };

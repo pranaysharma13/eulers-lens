@@ -20,8 +20,11 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 
 | Level | Concept | Page |
 |---|---|---|
+| Foundations | Negative numbers: the line goes both ways | `/concepts/negative-numbers` |
+| Foundations | Fractions: the points between whole numbers | `/concepts/fractions` |
 | Foundations | The coordinate plane: an address for every point | `/concepts/coordinate-plane` |
 | Foundations | Functions: one input, one output | `/concepts/functions` |
+| Algebra | Solving equations: keep the balance | `/concepts/solving-equations` |
 | Algebra | Slope: rise over run | `/concepts/slope` |
 | Algebra | Parabolas: the shape of x² | `/concepts/quadratics` |
 | Geometry & trigonometry | The Pythagorean theorem | `/concepts/pythagorean-theorem` |
@@ -140,3 +143,4 @@ Use colors only through the names in `src/lib/palette.ts`, and show live numbers
 | 3 | Foundations, algebra, trigonometry, plus the dot product and matrix multiplication | Done |
 | 4 | Probability and statistics: mean and median, spread, probability, counting, conditional probability, expected value, the binomial and the normal curve | Done |
 | 5 | Advanced: sine waves, complex numbers, Euler's formula, Fourier series, slope fields, the gradient, gradient descent | Done |
+| F | More foundations and algebra: negative numbers, fractions and solving equations are done; exponential growth and logarithms come next | In progress |
