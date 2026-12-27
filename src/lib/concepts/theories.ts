@@ -19,6 +19,8 @@ import { theory as expectedValue } from "@/concepts/expected-value/theory";
 import { theory as fourierSeries } from "@/concepts/fourier-series/theory";
 import { theory as functions } from "@/concepts/functions/theory";
 import { theory as fundamentalTheorem } from "@/concepts/fundamental-theorem/theory";
+import { theory as gradient } from "@/concepts/gradient/theory";
+import { theory as gradientDescent } from "@/concepts/gradient-descent/theory";
 import { theory as integralAsArea } from "@/concepts/integral-as-area/theory";
 import { theory as limits } from "@/concepts/limits/theory";
 import { theory as matrixMultiplication } from "@/concepts/matrix-multiplication/theory";
@@ -84,4 +86,6 @@ export const THEORIES: Partial<Record<RegisteredSlug, ConceptTheory<unknown>>> =
   "eulers-formula": eulersFormula,
   "fourier-series": fourierSeries,
   "slope-fields": slopeFields,
+  gradient,
+  "gradient-descent": gradientDescent,
 };

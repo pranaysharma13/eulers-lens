@@ -163,7 +163,7 @@ function Picture({ state, update, isEnabled }: Props) {
   // Beside its bar, or on top of a bar too short for a line of text.
   halves.forEach(({ t, gap }) => {
     const short = gap * sy < 24;
-    labels.push({ at: at([t, ROOM + (short ? gap : gap / 2)]) as [number, number], text: num(gap), color: "area", attach: short ? "n" : "e", gap: short ? 10 : 6, size: 13 });
+    labels.push({ at: at([t, ROOM + (short ? gap : gap / 2)]) as [number, number], text: num(gap), color: "area", attach: short ? "n" : "e", gap: short ? 10 : 6, size: 13, solid: true });
   });
   if (field === "t" && state.pin) labels.push({ at: at([2, 3]) as [number, number], text: "(2, 3)", color: "input", attach: "w", gap: 10, size: 13 });
 

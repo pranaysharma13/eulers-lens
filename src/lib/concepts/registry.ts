@@ -19,6 +19,8 @@ import { meta as expectedValue } from "@/concepts/expected-value/meta";
 import { meta as fourierSeries } from "@/concepts/fourier-series/meta";
 import { meta as functions } from "@/concepts/functions/meta";
 import { meta as fundamentalTheorem } from "@/concepts/fundamental-theorem/meta";
+import { meta as gradient } from "@/concepts/gradient/meta";
+import { meta as gradientDescent } from "@/concepts/gradient-descent/meta";
 import { meta as integralAsArea } from "@/concepts/integral-as-area/meta";
 import { meta as limits } from "@/concepts/limits/meta";
 import { meta as matrixMultiplication } from "@/concepts/matrix-multiplication/meta";
@@ -71,6 +73,8 @@ export const CONCEPT_METAS = [
   eulersFormula,
   fourierSeries,
   slopeFields,
+  gradient,
+  gradientDescent,
 ] as const;
 
 export type RegisteredSlug = (typeof CONCEPT_METAS)[number]["slug"];

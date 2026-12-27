@@ -114,7 +114,7 @@ export const theory: ConceptTheory<FourierState> = {
     },
     {
       question: <>A signal jumps between 0 and 10 volts. About how high does a sum of many sine waves shoot?</>,
-      answer: <>The jump is 10 volts, and 9% of that is 0.9. So it reaches about 10.9 volts. (The constant 5 volts is added first.)</>,
+      answer: <>The signal is 5 V plus a square wave of height 5 V. The jump is 10 volts, and 9% of that is 0.9. So it reaches about 10.9 volts.</>,
     },
     {
       question: <>What is the average of 3 sin 2x · sin 2x over one period?</>,

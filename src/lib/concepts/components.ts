@@ -45,4 +45,6 @@ export const CONCEPT_COMPONENTS: Record<RegisteredSlug, ComponentType> = {
   "eulers-formula": dynamic(() => import("@/concepts/eulers-formula")),
   "fourier-series": dynamic(() => import("@/concepts/fourier-series")),
   "slope-fields": dynamic(() => import("@/concepts/slope-fields")),
+  gradient: dynamic(() => import("@/concepts/gradient")),
+  "gradient-descent": dynamic(() => import("@/concepts/gradient-descent")),
 };

@@ -152,4 +152,4 @@ Full spec: `teaching-format-spec.md` (project files). Guiding principle: visitor
 - [x] Phase 2: rest of calculus + linear algebra
 - [x] Phase 3: foundations, algebra, trig
 - [x] Phase 4: probability and statistics
-- [ ] Phase 5: advanced (complex numbers, Euler's formula, Fourier, gradient descent, slope fields)
+- [x] Phase 5: advanced (sine waves, complex numbers, Euler's formula, Fourier, slope fields, the gradient, gradient descent)
