@@ -107,7 +107,7 @@ export const steps: readonly Step[] = [
       </p>
     ),
     instruction: "Get rid of the balloon, then share.",
-    notice: (s) => live(`Now the scale says ${equation(s)}. ${s.a === 1 ? "Check it: 2 × 6 − 3 = 9." : s.b < 0 ? "The balloon makes the left pan 3 kg lighter than two boxes." : "The balloon is gone, and the scale is still level."}`),
+    notice: (s) => live(`Now the scale says ${equation(s)}. ${s.a === 1 ? "Check it: 2 × 6 − 3 = 9." : s.b < 0 ? `The balloon makes the left pan ${-s.b} kg lighter than two boxes.` : "The balloon is gone, and the scale is still level."}`),
     enter: [{ to: base({ a: 2, b: -3, c: 0, d: 9, x: 6 }), durationMs: 0 }],
     controls: ["balloon"],
   },

@@ -127,7 +127,7 @@ export const steps: readonly Step[] = [
     ),
     instruction: "Press “One more half turn”. Then try −2, which turns and stretches.",
     notice: (s) =>
-      live(s.times > 1 ? `After two half turns, ${num(s.b)} is back at ${num(s.b)}. So (−1) × (−1) = 1.` : `${statement("mul", s.a, s.b)}, and ${statement("mul", s.a, -s.b)}. A negative factor swaps the two sides of 0.`),
+      live(s.times === 2 ? `After two half turns, ${num(s.b)} is back at ${num(s.b)}. So (−1) × (−1) = 1.` : `${statement("mul", s.a, s.b)}, and ${statement("mul", s.a, -s.b)}. A negative factor swaps the two sides of 0.`),
     enter: [{ to: base({ op: "mul", a: -1, b: 3, times: 0, reach: 6 }), durationMs: 0 }, { to: { times: 1 }, durationMs: 2200 }],
     controls: ["factor", "again"],
   },
