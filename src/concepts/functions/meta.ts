@@ -4,7 +4,7 @@ export const meta = {
   slug: "functions",
   title: "Functions: one input, one output",
   level: "foundations",
-  order: 2,
+  order: 4,
   intuition: "A function is a rule that takes each input and gives back exactly one output.",
   hook: "A machine squares whatever number you put in, and 4 comes out. Can you say for certain what went in?",
   summary:
