@@ -23,6 +23,25 @@ The build plan for PR Fa (negative numbers, fractions, solving equations) was ap
 - **4x + 1 = 7** moved from the last step to a check-yourself question.
 - **Fraction helpers:** add, subtract, multiply, compare and the shared denominator. No page needs the mediant. `exactPow` and `exactLog` come with PR Fb.
 
+## Changes made while building PR Fb
+
+The build plan for PR Fb (exponential growth, logarithms) was approved on 2026-12-27 with these changes to the spec below. Where the two differ, this list is right.
+
+- **The race against $1000 a day.** On day 0 the cent is ahead too (1 cent against $0), so the page asks from which day on doubling *stays* ahead. That is day 22, counted from day 0: 22 doublings and 22 payments.
+- **5% a year.** 14.21 years is where the smooth curve crosses 2. With interest added once a year the money is ≈ 1.980 times the start after 14 years and ≈ 2.079 times after 15. The page gives both readings.
+- **Shrinking and half-life** have their own step. To stay at nine steps, "an exponent counts" and "the rules come from counting" are one step.
+- **Growth factor** from 0.1 to 4 in steps of 0.05, so the challenge answers 3 and 1/2 are not at the ends of the slider.
+- **81:** "multiply by the same factor 4 times", not "4 equal steps".
+- **Theory proves that the cent stays ahead** of the daily payment. 2ⁿ against n² is a check-yourself question.
+- **Pitfall:** 2³ + 2⁴ is not 2⁷, in place of (a + b)².
+- **e** has a short paragraph in Theory and a link to Euler's formula.
+- **Slide rule:** the lower ruler goes from 1 to 100 and the upper one from 1 to 10, so that every product fits, 3 × 4 = 12 included.
+- **Slide rule challenge:** "make exactly 10, with a number that isn't whole". The spec's version gave the answer away.
+- **Buttons ×2, ÷2, ×10 and ÷10** next to the slider for x, so that 32 and 1024 can be reached.
+- **The digits of 2¹⁰⁰** are only in Theory. The million dollars have their own step, and the last step only answers the question.
+- **Links:** logarithms leads to slope fields, not to the normal curve, which uses no logarithms. Exponential growth leads to the normal curve.
+- **`exactLog`** says "=" for whole results and "≈" otherwise. `exactPow` wasn't needed.
+
 ---
 
 ## Why this phase

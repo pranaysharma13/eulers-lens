@@ -27,6 +27,8 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 | Algebra | Solving equations: keep the balance | `/concepts/solving-equations` |
 | Algebra | Slope: rise over run | `/concepts/slope` |
 | Algebra | Parabolas: the shape of x² | `/concepts/quadratics` |
+| Algebra | Exponential growth: multiply, don't add | `/concepts/exponential-growth` |
+| Algebra | Logarithms: counting the multiplications | `/concepts/logarithms` |
 | Geometry & trigonometry | The Pythagorean theorem | `/concepts/pythagorean-theorem` |
 | Geometry & trigonometry | The unit circle: where sine and cosine come from | `/concepts/unit-circle` |
 | Geometry & trigonometry | Sine waves: height, speed and timing | `/concepts/sine-waves` |
@@ -143,4 +145,4 @@ Use colors only through the names in `src/lib/palette.ts`, and show live numbers
 | 3 | Foundations, algebra, trigonometry, plus the dot product and matrix multiplication | Done |
 | 4 | Probability and statistics: mean and median, spread, probability, counting, conditional probability, expected value, the binomial and the normal curve | Done |
 | 5 | Advanced: sine waves, complex numbers, Euler's formula, Fourier series, slope fields, the gradient, gradient descent | Done |
-| F | More foundations and algebra: negative numbers, fractions and solving equations are done; exponential growth and logarithms come next | In progress |
+| F | More foundations and algebra: negative numbers, fractions, solving equations, exponential growth, logarithms | Done |

@@ -16,6 +16,7 @@ import { theory as dotProduct } from "@/concepts/dot-product/theory";
 import { theory as eigenvectors } from "@/concepts/eigenvectors/theory";
 import { theory as eulersFormula } from "@/concepts/eulers-formula/theory";
 import { theory as expectedValue } from "@/concepts/expected-value/theory";
+import { theory as exponentialGrowth } from "@/concepts/exponential-growth/theory";
 import { theory as fourierSeries } from "@/concepts/fourier-series/theory";
 import { theory as fractions } from "@/concepts/fractions/theory";
 import { theory as functions } from "@/concepts/functions/theory";
@@ -24,6 +25,7 @@ import { theory as gradient } from "@/concepts/gradient/theory";
 import { theory as gradientDescent } from "@/concepts/gradient-descent/theory";
 import { theory as integralAsArea } from "@/concepts/integral-as-area/theory";
 import { theory as limits } from "@/concepts/limits/theory";
+import { theory as logarithms } from "@/concepts/logarithms/theory";
 import { theory as matrixMultiplication } from "@/concepts/matrix-multiplication/theory";
 import { theory as matrixTransformation } from "@/concepts/matrix-transformation/theory";
 import { theory as meanMedian } from "@/concepts/mean-median/theory";
@@ -96,4 +98,8 @@ export const THEORIES: Partial<Record<RegisteredSlug, ConceptTheory<unknown>>> =
   "negative-numbers": negativeNumbers,
   fractions,
   "solving-equations": solvingEquations,
+
+  // Phase Fb
+  "exponential-growth": exponentialGrowth,
+  logarithms,
 };

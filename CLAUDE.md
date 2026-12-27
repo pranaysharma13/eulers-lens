@@ -153,4 +153,4 @@ Full spec: `teaching-format-spec.md` (project files). Guiding principle: visitor
 - [x] Phase 3: foundations, algebra, trig
 - [x] Phase 4: probability and statistics
 - [x] Phase 5: advanced (sine waves, complex numbers, Euler's formula, Fourier, slope fields, the gradient, gradient descent)
-- [ ] Phase F: numbers, equations and growth (`docs/phases/phase-f.md`): negative numbers, fractions and solving equations are built; exponential growth and logarithms are the second PR
+- [x] Phase F: numbers, equations and growth (`docs/phases/phase-f.md`): negative numbers, fractions, solving equations, exponential growth, logarithms

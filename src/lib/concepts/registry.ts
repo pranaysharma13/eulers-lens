@@ -16,6 +16,7 @@ import { meta as dotProduct } from "@/concepts/dot-product/meta";
 import { meta as eigenvectors } from "@/concepts/eigenvectors/meta";
 import { meta as eulersFormula } from "@/concepts/eulers-formula/meta";
 import { meta as expectedValue } from "@/concepts/expected-value/meta";
+import { meta as exponentialGrowth } from "@/concepts/exponential-growth/meta";
 import { meta as fourierSeries } from "@/concepts/fourier-series/meta";
 import { meta as fractions } from "@/concepts/fractions/meta";
 import { meta as functions } from "@/concepts/functions/meta";
@@ -24,6 +25,7 @@ import { meta as gradient } from "@/concepts/gradient/meta";
 import { meta as gradientDescent } from "@/concepts/gradient-descent/meta";
 import { meta as integralAsArea } from "@/concepts/integral-as-area/meta";
 import { meta as limits } from "@/concepts/limits/meta";
+import { meta as logarithms } from "@/concepts/logarithms/meta";
 import { meta as matrixMultiplication } from "@/concepts/matrix-multiplication/meta";
 import { meta as matrixTransformation } from "@/concepts/matrix-transformation/meta";
 import { meta as meanMedian } from "@/concepts/mean-median/meta";
@@ -51,6 +53,8 @@ export const CONCEPT_METAS = [
   solvingEquations,
   slope,
   quadratics,
+  exponentialGrowth,
+  logarithms,
   pythagoreanTheorem,
   unitCircle,
   sineWaves,
