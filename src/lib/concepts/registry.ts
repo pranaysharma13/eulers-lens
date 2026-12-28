@@ -39,6 +39,7 @@ import { meta as slope } from "@/concepts/slope/meta";
 import { meta as slopeFields } from "@/concepts/slope-fields/meta";
 import { meta as solvingEquations } from "@/concepts/solving-equations/meta";
 import { meta as spread } from "@/concepts/spread/meta";
+import { meta as tangentPlane } from "@/concepts/tangent-plane/meta";
 import { meta as unitCircle } from "@/concepts/unit-circle/meta";
 import { meta as vectors } from "@/concepts/vectors/meta";
 import { PLANNED_TITLES, humanizeSlug } from "./planned";
@@ -85,6 +86,7 @@ export const CONCEPT_METAS = [
   slopeFields,
   gradient,
   gradientDescent,
+  tangentPlane,
 ] as const;
 
 export type RegisteredSlug = (typeof CONCEPT_METAS)[number]["slug"];

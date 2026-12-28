@@ -52,4 +52,5 @@ export const CONCEPT_COMPONENTS: Record<RegisteredSlug, ComponentType> = {
   "slope-fields": dynamic(() => import("@/concepts/slope-fields")),
   gradient: dynamic(() => import("@/concepts/gradient")),
   "gradient-descent": dynamic(() => import("@/concepts/gradient-descent")),
+  "tangent-plane": dynamic(() => import("@/concepts/tangent-plane")),
 };

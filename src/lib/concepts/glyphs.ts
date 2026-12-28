@@ -40,6 +40,7 @@ import { Glyph as slope } from "@/concepts/slope/glyph";
 import { Glyph as slopeFields } from "@/concepts/slope-fields/glyph";
 import { Glyph as solvingEquations } from "@/concepts/solving-equations/glyph";
 import { Glyph as spread } from "@/concepts/spread/glyph";
+import { Glyph as tangentPlane } from "@/concepts/tangent-plane/glyph";
 import { Glyph as unitCircle } from "@/concepts/unit-circle/glyph";
 import { Glyph as vectors } from "@/concepts/vectors/glyph";
 
@@ -81,6 +82,7 @@ const GLYPHS: Readonly<Record<string, GlyphComponent>> = {
   "slope-fields": slopeFields,
   gradient,
   "gradient-descent": gradientDescent,
+  "tangent-plane": tangentPlane,
 };
 
 /** The concept's glyph as an element (the lens glyph when it has none). */

@@ -39,6 +39,7 @@ import { theory as slope } from "@/concepts/slope/theory";
 import { theory as slopeFields } from "@/concepts/slope-fields/theory";
 import { theory as solvingEquations } from "@/concepts/solving-equations/theory";
 import { theory as spread } from "@/concepts/spread/theory";
+import { theory as tangentPlane } from "@/concepts/tangent-plane/theory";
 import { theory as unitCircle } from "@/concepts/unit-circle/theory";
 import { theory as vectors } from "@/concepts/vectors/theory";
 import type { RegisteredSlug } from "./registry";
@@ -102,4 +103,5 @@ export const THEORIES: Partial<Record<RegisteredSlug, ConceptTheory<unknown>>> =
   // Phase Fb
   "exponential-growth": exponentialGrowth,
   logarithms,
+  "tangent-plane": tangentPlane,
 };
