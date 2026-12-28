@@ -5,12 +5,13 @@ import { useMemo } from "react";
 import { MafsFrame } from "@/components/MafsFrame";
 import { PlaneLabels, type PlaneLabel } from "@/components/PlaneLabels";
 import { Arrow, AXIS, Caption, Compass, Dot, North, PAPER, TurnArea, Txt, boxOf, fit, isMap, path, stroke, type Px } from "@/components/surface/kit";
+import { PlanePatch } from "@/components/surface/PlanePatch";
 import { Surface3D } from "@/components/surface/Surface3D";
 import type { ConceptViewProps } from "@/lib/concepts/types";
 import { usePixelFrame, type PixelFrame } from "@/lib/hooks/usePixelFrame";
 import { change, num, plus } from "@/lib/math/terms";
 import { cssVar } from "@/lib/palette";
-import { COARSE, FINE, multiples, outlines, sample, surfaceOf, type Point } from "@/lib/surface";
+import { COARSE, FINE, multiples, surfaceOf, type Point } from "@/lib/surface";
 import { SURFACES, closer, estimateOf, gradientAt, heightAt, planeAt, planeText, pointText, sizeText, snapPoint, spacingOf, windowOf, type TangentControl, type TangentState } from "./math";
 
 type Props = ConceptViewProps<TangentState, TangentControl>;
@@ -130,7 +131,7 @@ function Land({ state, update, isEnabled, f }: Props & { f: PixelFrame }) {
   const corners = [rect.x0, rect.x1].flatMap((x) => [rect.y0, rect.y1].map((y) => [x, y] as const));
   // The hill's box is its foot, not the empty corners around it.
   const ground: Point[] = id === "hill" && zoom === 0 ? Array.from({ length: 24 }, (_, i) => [Math.sqrt(12) * Math.cos((i * Math.PI) / 12), Math.sqrt(6) * Math.sin((i * Math.PI) / 12)] as const) : corners;
-  const box = boxOf([...ground.map(([x, y]) => [x, y, base] as const), ...ground.map(([x, y]) => [x, y, Math.max(base, info.f(x, y))] as const), ...(id === "hill" && zoom === 0 ? [[0, 0, 12] as const] : [])], info.scale, camera);
+  const box = boxOf([...ground.map(([x, y]) => [x, y, base] as const), ...ground.map(([x, y]) => [x, y, Math.max(base, info.f(x, y))] as const), ...(id === "hill" && zoom === 0 ? [4, 8, 10, 11, 11.7].flatMap((z) => ground.map(([x, y]) => [x * Math.sqrt(1 - z / 12), y * Math.sqrt(1 - z / 12), z] as const)) : [])], info.scale, camera);
   const into = { left: f.left + (map ? 30 : 16), right: f.right - 16, top: f.top + 36, bottom: f.bottom - (map ? 46 : 34) };
   const { u, at } = fit(box, into, info.scale, camera);
   const ground3 = (x: number, y: number): Px => at(x, y, info.f(x, y));
@@ -140,9 +141,6 @@ function Land({ state, update, isEnabled, f }: Props & { f: PixelFrame }) {
   const r = info.patch / closer(zoom);
   const patch = { x0: Math.max(rect.x0, p[0] - r), x1: Math.min(rect.x1, p[0] + r), y0: Math.max(rect.y0, p[1] - r), y1: Math.min(rect.y1, p[1] + r) };
   const onPlane = (x: number, y: number): Px => at(x, y, flat!(x, y));
-  const whole = flat && path([onPlane(patch.x0, patch.y0), onPlane(patch.x1, patch.y0), onPlane(patch.x1, patch.y1), onPlane(patch.x0, patch.y1)], true);
-  // Where the plane lies above the surface it is in front of it; where it lies below, the surface hides it.
-  const above = flat && outlines(sample((x, y) => flat(x, y) - info.f(x, y), patch, 24), -1e-9 * Math.max(1, span)).map((loop) => path(loop.map(([x, y]) => onPlane(x, y)), true)).join("");
 
   // ---------- the step ----------
   const P = ground3(p[0], p[1]);
@@ -162,7 +160,7 @@ function Land({ state, update, isEnabled, f }: Props & { f: PixelFrame }) {
   const label = (s: Px, text: string, color: PlaneLabel["color"], attach: PlaneLabel["attach"], more: Partial<PlaneLabel> = {}) => labels.push({ at: toFrame(s), text, color, attach, gap: 11, size: 13, solid: true, ...more });
   label(P, id === "garden" ? `${sizeText(p)}: ${num(heightAt(id, p))} m²` : `${pointText(p)}, ${num(heightAt(id, p))} m`, "point", id === "garden" && !map ? "w" : "nw");
   if (step && zoom > 0) label(Q, `${num(heightAt(id, q))} ${info.unit}`, "input", dx >= 0 ? "e" : "w", { optional: true });
-  if (flat && !map && whole) label(onPlane(patch.x1, patch.y0), "tangent plane", "vector", "se", { gap: 6, optional: true });
+  if (flat && !map) label(onPlane(patch.x1, patch.y0), "tangent plane", "vector", "se", { gap: 6, optional: true });
 
   const grid = map && zoom === 0;
   const ticks = (a: number, b: number) => multiples(id === "garden" ? 2 : 1, a, b);
@@ -193,8 +191,7 @@ function Land({ state, update, isEnabled, f }: Props & { f: PixelFrame }) {
         )}
         {map && <North x={f.right - 16} y={f.top + 44} />}
         <Compass at={at} camera={camera} z={base} clampX={[f.left + 10, f.right - 10]} reach={[[mx + hx * far, my], [mx, my + hy * far], [mx - hx * far, my], [mx, my - hy * far]]} />
-        {whole && !map && <path d={whole} style={{ ...stroke("vector", 1.5, "3 4"), strokeOpacity: 0.7 }} />}
-        {above && !map && <path d={above} style={{ fill: cssVar("vector"), fillOpacity: 0.3, stroke: cssVar("vector"), strokeWidth: 1.75, strokeLinejoin: "round" }} data-testid="tp-plane" />}
+        {flat && !map && <PlanePatch plane={flat} f={info.f} rect={patch} at={at} tolerance={1e-9 * Math.max(1, span)} testId="tp-plane" />}
         {step && lifted && (
           <>
             <Arrow from={P} to={lifted} color="vector" width={2.5} head={8} />

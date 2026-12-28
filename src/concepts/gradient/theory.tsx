@@ -54,7 +54,7 @@ export const theory: ConceptTheory<GradientState> = {
           <strong>The right angle.</strong> Take a direction u at right angles to a gradient that isn&rsquo;t 0. Then the first part is 0, and the height changes by exactly −(a² + 2b²)t². That is negative for every t except 0. So the straight line in the direction u touches the
           contour line at one point and lies outside it everywhere else. It is the tangent.
         </p>
-        <p>The same steps work for every hill of this kind. For other smooth functions the three facts hold as well, but the proof needs a chain rule for several variables.</p>
+        <p>The same steps work for every hill of this kind. For other smooth functions the three facts hold as well. The proof uses the chain rule, and the page “The chain rule: height along a path” gives it.</p>
       </>
     ),
   },

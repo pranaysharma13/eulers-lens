@@ -73,6 +73,7 @@ src/
     story/                        # Story (sticky stage + beats), Explore (lazy), Predict
     theory/                       # TheorySection (server) + ShowInExplore (client island)
     HelixScene.tsx                # the helix with its three shadows, shared by the landing page and Euler's formula
+    surface/                      # Surface3D: any surface z = f(x, y) as level layers (3D block or contour map, lib/surface.ts), plus arrows, texts and the turn area
     PlaneLabels.tsx               # labels on a plane that keep off each other, the axis numbers and the picture
     Formula.tsx                   # KaTeX wrapper (display/inline, colored symbols)
     controls/                     # Slider, Toggle, Select, etc.
@@ -154,3 +155,4 @@ Full spec: `teaching-format-spec.md` (project files). Guiding principle: visitor
 - [x] Phase 4: probability and statistics
 - [x] Phase 5: advanced (sine waves, complex numbers, Euler's formula, Fourier, slope fields, the gradient, gradient descent)
 - [x] Phase F: numbers, equations and growth (`docs/phases/phase-f.md`): negative numbers, fractions, solving equations, exponential growth, logarithms
+- [ ] Phase 6: multivariable calculus (`docs/phases/phase-6.md`). 6a done: tangent planes, the chain rule, summits, valleys and passes, and the new level. Still to come: 6b (Lagrange multipliers, double integrals), 6c (vector fields, divergence and curl, Green's theorem)

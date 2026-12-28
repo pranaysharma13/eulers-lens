@@ -5,11 +5,13 @@
  */
 import "server-only";
 import { theory as binomial } from "@/concepts/binomial/theory";
+import { theory as chainRule } from "@/concepts/chain-rule/theory";
 import { theory as complexNumbers } from "@/concepts/complex-numbers/theory";
 import { theory as conditionalProbability } from "@/concepts/conditional-probability/theory";
 import { theory as continuity } from "@/concepts/continuity/theory";
 import { theory as coordinatePlane } from "@/concepts/coordinate-plane/theory";
 import { theory as counting } from "@/concepts/counting/theory";
+import { theory as criticalPoints } from "@/concepts/critical-points/theory";
 import { theory as derivative } from "@/concepts/derivative/theory";
 import { theory as determinant } from "@/concepts/determinant/theory";
 import { theory as dotProduct } from "@/concepts/dot-product/theory";
@@ -104,4 +106,6 @@ export const THEORIES: Partial<Record<RegisteredSlug, ConceptTheory<unknown>>> =
   "exponential-growth": exponentialGrowth,
   logarithms,
   "tangent-plane": tangentPlane,
+  "chain-rule": chainRule,
+  "critical-points": criticalPoints,
 };
