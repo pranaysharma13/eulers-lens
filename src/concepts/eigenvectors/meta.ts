@@ -11,6 +11,6 @@ export const meta = {
   summary:
     "Spin a unit vector and watch where A sends it: along an eigenvector Av = λv. See two, one, every or no real eigen-directions.",
   prerequisites: ["matrix-transformation", "determinant"],
-  next: [],
+  next: ["critical-points"],
   tags: ["linear algebra", "eigenvector", "eigenvalue", "characteristic equation", "trace", "determinant", "matrix"],
 } as const satisfies ConceptMeta;

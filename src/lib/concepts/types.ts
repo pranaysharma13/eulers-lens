@@ -8,6 +8,7 @@ export const LEVELS = [
   { id: "calculus", name: "Calculus" },
   { id: "linear-algebra", name: "Linear Algebra" },
   { id: "probability-stats", name: "Probability & Statistics" },
+  { id: "multivariable", name: "Multivariable Calculus" },
   { id: "advanced", name: "Advanced" },
 ] as const;
 

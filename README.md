@@ -51,11 +51,14 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 | Probability & statistics | Expected value: the average you play for | `/concepts/expected-value` |
 | Probability & statistics | Coin flips and the binomial | `/concepts/binomial` |
 | Probability & statistics | The normal curve | `/concepts/normal-distribution` |
+| Multivariable calculus | Partial derivatives and the gradient | `/concepts/gradient` |
+| Multivariable calculus | Tangent planes: flat up close | `/concepts/tangent-plane` |
+| Multivariable calculus | The chain rule: height along a path | `/concepts/chain-rule` |
+| Multivariable calculus | Summits, valleys and passes | `/concepts/critical-points` |
 | Advanced | Complex numbers: turning with arithmetic | `/concepts/complex-numbers` |
 | Advanced | Euler's formula: a walk around the circle | `/concepts/eulers-formula` |
 | Advanced | Fourier series: building waves from sine waves | `/concepts/fourier-series` |
 | Advanced | Slope fields: following the arrows of change | `/concepts/slope-fields` |
-| Advanced | Partial derivatives and the gradient | `/concepts/gradient` |
 | Advanced | Gradient descent: walking downhill in fog | `/concepts/gradient-descent` |
 
 The home page (`/`) introduces the site with a helix you can turn: one object that is a circle, a sine wave and a cosine wave depending on where you look from. The library (`/learn`) lists every concept by level, with a search box.
@@ -116,7 +119,7 @@ src/
   components/                   # shared UI: page shell, story and Explore, Theory, Formula (KaTeX), controls, landing, library
   lib/
     concepts/                   # shared types, the registry, per-concept code loading, search
-    math/                       # shared math: 2D linear algebra, function catalog, exact arithmetic, seeded randomness, the normal curve
+    math/                       # shared math: 2D linear algebra, function catalog, exact arithmetic, plain decimals, seeded randomness, the normal curve
     format.ts                   # number formatting and the = / ≈ rule
     palette.ts                  # semantic color names (values live in src/app/globals.css)
 docs/phases/                    # the spec for each build phase
@@ -146,3 +149,4 @@ Use colors only through the names in `src/lib/palette.ts`, and show live numbers
 | 4 | Probability and statistics: mean and median, spread, probability, counting, conditional probability, expected value, the binomial and the normal curve | Done |
 | 5 | Advanced: sine waves, complex numbers, Euler's formula, Fourier series, slope fields, the gradient, gradient descent | Done |
 | F | More foundations and algebra: negative numbers, fractions, solving equations, exponential growth, logarithms | Done |
+| 6 | Multivariable calculus: tangent planes, the chain rule, summits and passes (all done), then Lagrange multipliers, double integrals, vector fields, divergence and curl, Green's theorem | In progress |

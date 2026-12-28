@@ -5,11 +5,13 @@
  * compiler checks that the two lists match.
  */
 import { meta as binomial } from "@/concepts/binomial/meta";
+import { meta as chainRule } from "@/concepts/chain-rule/meta";
 import { meta as complexNumbers } from "@/concepts/complex-numbers/meta";
 import { meta as conditionalProbability } from "@/concepts/conditional-probability/meta";
 import { meta as continuity } from "@/concepts/continuity/meta";
 import { meta as coordinatePlane } from "@/concepts/coordinate-plane/meta";
 import { meta as counting } from "@/concepts/counting/meta";
+import { meta as criticalPoints } from "@/concepts/critical-points/meta";
 import { meta as derivative } from "@/concepts/derivative/meta";
 import { meta as determinant } from "@/concepts/determinant/meta";
 import { meta as dotProduct } from "@/concepts/dot-product/meta";
@@ -39,6 +41,7 @@ import { meta as slope } from "@/concepts/slope/meta";
 import { meta as slopeFields } from "@/concepts/slope-fields/meta";
 import { meta as solvingEquations } from "@/concepts/solving-equations/meta";
 import { meta as spread } from "@/concepts/spread/meta";
+import { meta as tangentPlane } from "@/concepts/tangent-plane/meta";
 import { meta as unitCircle } from "@/concepts/unit-circle/meta";
 import { meta as vectors } from "@/concepts/vectors/meta";
 import { PLANNED_TITLES, humanizeSlug } from "./planned";
@@ -83,8 +86,12 @@ export const CONCEPT_METAS = [
   eulersFormula,
   fourierSeries,
   slopeFields,
-  gradient,
   gradientDescent,
+
+  gradient,
+  tangentPlane,
+  chainRule,
+  criticalPoints,
 ] as const;
 
 export type RegisteredSlug = (typeof CONCEPT_METAS)[number]["slug"];

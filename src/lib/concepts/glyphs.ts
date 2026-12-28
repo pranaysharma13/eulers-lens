@@ -6,11 +6,13 @@ import { createElement, type ReactElement } from "react";
 import { LensGlyph } from "@/components/glyph/LensGlyph";
 import type { GlyphComponent } from "@/components/glyph/kit";
 import { Glyph as binomial } from "@/concepts/binomial/glyph";
+import { Glyph as chainRule } from "@/concepts/chain-rule/glyph";
 import { Glyph as complexNumbers } from "@/concepts/complex-numbers/glyph";
 import { Glyph as conditionalProbability } from "@/concepts/conditional-probability/glyph";
 import { Glyph as continuity } from "@/concepts/continuity/glyph";
 import { Glyph as coordinatePlane } from "@/concepts/coordinate-plane/glyph";
 import { Glyph as counting } from "@/concepts/counting/glyph";
+import { Glyph as criticalPoints } from "@/concepts/critical-points/glyph";
 import { Glyph as derivative } from "@/concepts/derivative/glyph";
 import { Glyph as determinant } from "@/concepts/determinant/glyph";
 import { Glyph as dotProduct } from "@/concepts/dot-product/glyph";
@@ -40,6 +42,7 @@ import { Glyph as slope } from "@/concepts/slope/glyph";
 import { Glyph as slopeFields } from "@/concepts/slope-fields/glyph";
 import { Glyph as solvingEquations } from "@/concepts/solving-equations/glyph";
 import { Glyph as spread } from "@/concepts/spread/glyph";
+import { Glyph as tangentPlane } from "@/concepts/tangent-plane/glyph";
 import { Glyph as unitCircle } from "@/concepts/unit-circle/glyph";
 import { Glyph as vectors } from "@/concepts/vectors/glyph";
 
@@ -81,6 +84,9 @@ const GLYPHS: Readonly<Record<string, GlyphComponent>> = {
   "slope-fields": slopeFields,
   gradient,
   "gradient-descent": gradientDescent,
+  "tangent-plane": tangentPlane,
+  "chain-rule": chainRule,
+  "critical-points": criticalPoints,
 };
 
 /** The concept's glyph as an element (the lens glyph when it has none). */

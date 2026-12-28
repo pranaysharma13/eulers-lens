@@ -5,11 +5,13 @@
  */
 import "server-only";
 import { theory as binomial } from "@/concepts/binomial/theory";
+import { theory as chainRule } from "@/concepts/chain-rule/theory";
 import { theory as complexNumbers } from "@/concepts/complex-numbers/theory";
 import { theory as conditionalProbability } from "@/concepts/conditional-probability/theory";
 import { theory as continuity } from "@/concepts/continuity/theory";
 import { theory as coordinatePlane } from "@/concepts/coordinate-plane/theory";
 import { theory as counting } from "@/concepts/counting/theory";
+import { theory as criticalPoints } from "@/concepts/critical-points/theory";
 import { theory as derivative } from "@/concepts/derivative/theory";
 import { theory as determinant } from "@/concepts/determinant/theory";
 import { theory as dotProduct } from "@/concepts/dot-product/theory";
@@ -39,6 +41,7 @@ import { theory as slope } from "@/concepts/slope/theory";
 import { theory as slopeFields } from "@/concepts/slope-fields/theory";
 import { theory as solvingEquations } from "@/concepts/solving-equations/theory";
 import { theory as spread } from "@/concepts/spread/theory";
+import { theory as tangentPlane } from "@/concepts/tangent-plane/theory";
 import { theory as unitCircle } from "@/concepts/unit-circle/theory";
 import { theory as vectors } from "@/concepts/vectors/theory";
 import type { RegisteredSlug } from "./registry";
@@ -102,4 +105,7 @@ export const THEORIES: Partial<Record<RegisteredSlug, ConceptTheory<unknown>>> =
   // Phase Fb
   "exponential-growth": exponentialGrowth,
   logarithms,
+  "tangent-plane": tangentPlane,
+  "chain-rule": chainRule,
+  "critical-points": criticalPoints,
 };
