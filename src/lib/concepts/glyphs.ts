@@ -17,6 +17,7 @@ import { Glyph as dotProduct } from "@/concepts/dot-product/glyph";
 import { Glyph as eigenvectors } from "@/concepts/eigenvectors/glyph";
 import { Glyph as eulersFormula } from "@/concepts/eulers-formula/glyph";
 import { Glyph as expectedValue } from "@/concepts/expected-value/glyph";
+import { Glyph as exponentialGrowth } from "@/concepts/exponential-growth/glyph";
 import { Glyph as fourierSeries } from "@/concepts/fourier-series/glyph";
 import { Glyph as fractions } from "@/concepts/fractions/glyph";
 import { Glyph as functions } from "@/concepts/functions/glyph";
@@ -25,6 +26,7 @@ import { Glyph as gradient } from "@/concepts/gradient/glyph";
 import { Glyph as gradientDescent } from "@/concepts/gradient-descent/glyph";
 import { Glyph as integralAsArea } from "@/concepts/integral-as-area/glyph";
 import { Glyph as limits } from "@/concepts/limits/glyph";
+import { Glyph as logarithms } from "@/concepts/logarithms/glyph";
 import { Glyph as matrixMultiplication } from "@/concepts/matrix-multiplication/glyph";
 import { Glyph as matrixTransformation } from "@/concepts/matrix-transformation/glyph";
 import { Glyph as meanMedian } from "@/concepts/mean-median/glyph";
@@ -49,6 +51,8 @@ const GLYPHS: Readonly<Record<string, GlyphComponent>> = {
   "solving-equations": solvingEquations,
   slope,
   quadratics,
+  "exponential-growth": exponentialGrowth,
+  logarithms,
   "pythagorean-theorem": pythagoreanTheorem,
   "unit-circle": unitCircle,
   limits,

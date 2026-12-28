@@ -10,6 +10,6 @@ export const meta = {
   summary:
     "Feed numbers into a function machine, watch the pairs (x, f(x)) build its graph, meet domains, and see why a circle fails the vertical line test.",
   prerequisites: ["coordinate-plane"],
-  next: ["slope", "quadratics", "limits"],
+  next: ["slope", "quadratics", "exponential-growth", "limits"],
   tags: ["foundations", "function", "input", "output", "graph", "domain", "square root", "reciprocal", "vertical line test", "relation"],
 } as const satisfies ConceptMeta;

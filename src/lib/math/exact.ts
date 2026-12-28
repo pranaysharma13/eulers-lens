@@ -431,3 +431,27 @@ export function percentOf(f: { num: number | bigint; den: number | bigint }): Pe
     fullTex: `${p.terminates ? "=" : "\\approx"} ${p.decimal.replace("−", "-")}\\%`,
   };
 }
+
+// ---------- logarithms ----------
+
+export interface ExactLog {
+  value: number;
+  /** The whole number, or the decimal at 4 significant figures (Unicode minus). */
+  text: string;
+  /** "=" for a whole result, else "≈". */
+  rel: "=" | "≈";
+}
+
+/**
+ * The log of num/den (positive whole numbers) to the base 2, 10 or e. For a fraction, log₂ and log₁₀ are either whole numbers or
+ * irrational, and ln is irrational except ln 1 = 0, so "=" is only ever right for whole results.
+ */
+export function exactLog(base: 2 | 10 | "e", num: number, den = 1): ExactLog {
+  const g = gcd(num, den);
+  const [p, q] = [num / g, den / g];
+  const value = base === "e" ? Math.log(p / q) : base === 2 ? Math.log2(p / q) : Math.log10(p / q);
+  const whole = Math.round(value);
+  const isWhole = base === "e" ? p === q : whole >= 0 ? q === 1 && p === base ** whole : p === 1 && q === base ** -whole;
+  if (isWhole) return { value: whole, text: whole < 0 ? `−${-whole}` : `${whole}`, rel: "=" };
+  return { value, text: decimal4(value).text, rel: "≈" };
+}
