@@ -43,6 +43,35 @@ The build plan for PR 6b (Lagrange multipliers, double integrals) was approved o
 - **The hill grows toward you.** Upright slices are added from the south or from the west, seen from the northeast, so the newest slice is always in front.
 - **Drawing:** cone, hill and dome are exact ovals painted by `Surface3D`. Boxes are sorted from far to near.
 
+## Changes made while building PR 6c
+
+The build plan for PR 6c (vector fields, divergence and curl, Green's theorem) was approved on 2026-12-28 with these changes to the spec below. Where the two differ, this list is right.
+
+**Vector fields**
+- **Question:** two sentences instead of three, with the same answer.
+- **A model for the push:** arrows of water speed are not a force. The page says that it uses a simple model: where the water flows at 1 m/s, it pushes a toy boat with 1 N. One square is 1 m, so totals are in joules. On the hill, totals are meters of height.
+- **Guess:** it moves to the bent route. Pulling its corner from (0, 1) out to (2.5, 1) leaves the work at exactly 2 J. For the three simple routes, the arrows give the answer away.
+- **Why only the height of the corner counts:** the work on a straight leg is twice the triangle between the leg and the middle. This prepares Green's theorem.
+- **A lap that doesn't close:** the work so far is drawn as a height above the lap. On the hill the curve closes, in the whirlpool it ends 2π higher.
+- **Challenges:** work exactly −3 J in the whirlpool, exactly 1 J in the shear flow (y, 0), and a start on the hill 4.5 m below the summit.
+
+**Divergence and curl**
+- **Question and guess:** the wheel in the stream is the question, so the guess comes in step 2, and curl comes before divergence.
+- **Drift along:** a new step shows the stream from the wheel. South of it the water runs ahead, north of it the water falls behind.
+- **The bathtub drain** gets its own step instead of a pitfall: the wheel goes around and always points the same way.
+- **Challenges:** "every wheel clockwise at 1 rad/s, no spreading" gets the condition that every drop flows straight, because (y, −x) was not the only answer. In the stream, the wheel should turn clockwise at 0.25 rad/s, because the story shows 0.5.
+- **Theory examples:** three of our own. The spec's are worked examples in a textbook.
+
+**Green's theorem**
+- **Question:** without the coordinates. They come in step 1.
+- **Guess:** a lap around a circle twice as wide gives 4 times as much, so the total grows like the area.
+- **The tower:** the point that the triangles are measured from can be moved, also outside the field. Then some triangles count negative, and the sum stays 18.5.
+- **The planimeter** is a working drawing. Its reading is worked out from the motion of the wheel. After the full lap it is the area.
+- **Challenges:** the walk that gives −18.5 took one click. In its place, the total should be 0 around real ground (a figure eight).
+- **Theory examples:** a triangle away from the tower, a running track, and a field with curl 7. The bathtub drain stays as a pitfall, and the oval gets one sentence.
+
+**Shared:** `components/field/` and `lib/field.ts` hold the arrows, routes, wheel and exact totals. Nothing moves on its own for ever: leaves, wheels and dye follow a time slider. Slope fields links to vector fields, and no page is "coming soon" any more.
+
 ---
 
 ## Why this phase, and what it builds on

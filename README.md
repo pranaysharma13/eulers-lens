@@ -57,6 +57,9 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 | Multivariable calculus | Summits, valleys and passes | `/concepts/critical-points` |
 | Multivariable calculus | Lagrange multipliers: the highest point on a trail | `/concepts/lagrange-multipliers` |
 | Multivariable calculus | Double integrals: volume by slices | `/concepts/double-integrals` |
+| Multivariable calculus | Vector fields: does the route matter? | `/concepts/vector-fields` |
+| Multivariable calculus | Divergence and curl: spreading and spinning | `/concepts/divergence-curl` |
+| Multivariable calculus | Green's theorem: the area from a walk around it | `/concepts/greens-theorem` |
 | Advanced | Complex numbers: turning with arithmetic | `/concepts/complex-numbers` |
 | Advanced | Euler's formula: a walk around the circle | `/concepts/eulers-formula` |
 | Advanced | Fourier series: building waves from sine waves | `/concepts/fourier-series` |
@@ -151,4 +154,4 @@ Use colors only through the names in `src/lib/palette.ts`, and show live numbers
 | 4 | Probability and statistics: mean and median, spread, probability, counting, conditional probability, expected value, the binomial and the normal curve | Done |
 | 5 | Advanced: sine waves, complex numbers, Euler's formula, Fourier series, slope fields, the gradient, gradient descent | Done |
 | F | More foundations and algebra: negative numbers, fractions, solving equations, exponential growth, logarithms | Done |
-| 6 | Multivariable calculus: tangent planes, the chain rule, summits and passes, Lagrange multipliers, double integrals (all done), then vector fields, divergence and curl, Green's theorem | In progress |
+| 6 | Multivariable calculus: tangent planes, the chain rule, summits and passes, Lagrange multipliers, double integrals, vector fields, divergence and curl, Green's theorem | Done |

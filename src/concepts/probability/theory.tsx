@@ -36,7 +36,7 @@ export const theory: ConceptTheory<ProbState> = {
           Take two events A and B, and count the outcomes that are in A or in B (or in both). Adding the two counts gets the outcomes in
           only one of them right, but it counts every outcome in both A and B twice. Take those away once:
         </p>
-        <Formula display tex="P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B)." />
+        <Formula display tex="P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B)" />
         <p>
           With A = &ldquo;the first die is a six&rdquo; and B = &ldquo;the second die is a six&rdquo;, the overlap is the double six: 6/36 +
           6/36 − 1/36 = 11/36. If A and B can&rsquo;t both happen, there is no overlap and the probabilities simply add.

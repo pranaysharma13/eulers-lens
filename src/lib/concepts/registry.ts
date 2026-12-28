@@ -14,6 +14,7 @@ import { meta as counting } from "@/concepts/counting/meta";
 import { meta as criticalPoints } from "@/concepts/critical-points/meta";
 import { meta as derivative } from "@/concepts/derivative/meta";
 import { meta as determinant } from "@/concepts/determinant/meta";
+import { meta as divergenceCurl } from "@/concepts/divergence-curl/meta";
 import { meta as dotProduct } from "@/concepts/dot-product/meta";
 import { meta as doubleIntegrals } from "@/concepts/double-integrals/meta";
 import { meta as eigenvectors } from "@/concepts/eigenvectors/meta";
@@ -26,6 +27,7 @@ import { meta as functions } from "@/concepts/functions/meta";
 import { meta as fundamentalTheorem } from "@/concepts/fundamental-theorem/meta";
 import { meta as gradient } from "@/concepts/gradient/meta";
 import { meta as gradientDescent } from "@/concepts/gradient-descent/meta";
+import { meta as greensTheorem } from "@/concepts/greens-theorem/meta";
 import { meta as integralAsArea } from "@/concepts/integral-as-area/meta";
 import { meta as lagrangeMultipliers } from "@/concepts/lagrange-multipliers/meta";
 import { meta as limits } from "@/concepts/limits/meta";
@@ -45,6 +47,7 @@ import { meta as solvingEquations } from "@/concepts/solving-equations/meta";
 import { meta as spread } from "@/concepts/spread/meta";
 import { meta as tangentPlane } from "@/concepts/tangent-plane/meta";
 import { meta as unitCircle } from "@/concepts/unit-circle/meta";
+import { meta as vectorFields } from "@/concepts/vector-fields/meta";
 import { meta as vectors } from "@/concepts/vectors/meta";
 import { PLANNED_TITLES, humanizeSlug } from "./planned";
 import { searchConcepts as searchIn } from "./search";
@@ -96,6 +99,9 @@ export const CONCEPT_METAS = [
   criticalPoints,
   lagrangeMultipliers,
   doubleIntegrals,
+  vectorFields,
+  divergenceCurl,
+  greensTheorem,
 ] as const;
 
 export type RegisteredSlug = (typeof CONCEPT_METAS)[number]["slug"];

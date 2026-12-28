@@ -74,6 +74,7 @@ src/
     theory/                       # TheorySection (server) + ShowInExplore (client island)
     HelixScene.tsx                # the helix with its three shadows, shared by the landing page and Euler's formula
     surface/                      # Surface3D: any surface z = f(x, y) as level layers (3D block or contour map, lib/surface.ts), plus arrows, texts and the turn area
+    field/                        # Vector fields: the map in its frame, arrows whose length counts, routes with direction marks, a paddle wheel, dots to drag (math in lib/field.ts)
     PlaneLabels.tsx               # labels on a plane that keep off each other, the axis numbers and the picture
     Formula.tsx                   # KaTeX wrapper (display/inline, colored symbols)
     controls/                     # Slider, Toggle, Select, etc.
@@ -155,4 +156,4 @@ Full spec: `teaching-format-spec.md` (project files). Guiding principle: visitor
 - [x] Phase 4: probability and statistics
 - [x] Phase 5: advanced (sine waves, complex numbers, Euler's formula, Fourier, slope fields, the gradient, gradient descent)
 - [x] Phase F: numbers, equations and growth (`docs/phases/phase-f.md`): negative numbers, fractions, solving equations, exponential growth, logarithms
-- [ ] Phase 6: multivariable calculus (`docs/phases/phase-6.md`). 6a done: tangent planes, the chain rule, summits, valleys and passes, and the new level. 6b done: Lagrange multipliers, double integrals. Still to come: 6c (vector fields, divergence and curl, Green's theorem)
+- [x] Phase 6: multivariable calculus (`docs/phases/phase-6.md`): tangent planes, the chain rule, summits, valleys and passes, Lagrange multipliers, double integrals, vector fields, divergence and curl, Green's theorem
