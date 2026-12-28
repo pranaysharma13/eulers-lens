@@ -55,4 +55,6 @@ export const CONCEPT_COMPONENTS: Record<RegisteredSlug, ComponentType> = {
   "tangent-plane": dynamic(() => import("@/concepts/tangent-plane")),
   "chain-rule": dynamic(() => import("@/concepts/chain-rule")),
   "critical-points": dynamic(() => import("@/concepts/critical-points")),
+  "lagrange-multipliers": dynamic(() => import("@/concepts/lagrange-multipliers")),
+  "double-integrals": dynamic(() => import("@/concepts/double-integrals")),
 };

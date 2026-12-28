@@ -2,7 +2,7 @@ import { Formula } from "@/components/Formula";
 import { Predict } from "@/components/story/Predict";
 import type { GuidedStep } from "@/lib/concepts/types";
 import { factor, change, num } from "@/lib/math/terms";
-import { THREE_D, closer, estimateOf, heightAt, initialState, planeText, sizeText, spacingOf, type TangentControl, type TangentState } from "./math";
+import { THREE_D, closer, estimateOf, initialState, planeText, sizeText, spacingOf, type TangentControl, type TangentState } from "./math";
 
 type Step = GuidedStep<TangentState, TangentControl, keyof TangentState>;
 
@@ -80,7 +80,7 @@ export const steps: readonly Step[] = [
     instruction: "Change the step. When does the corner get large?",
     notice: (s) => {
       const e = estimateOf(s);
-      return live(e.error === 0 ? "With only one change there is no corner, and the estimate is exact." : `The strips say ${change(e.estimate!)} m², and the area changes by ${change(e.exact)} m². The difference is the corner, ${factor(s.dx)} · ${factor(s.dy)} = ${num(e.error!)} m².`);
+      return live(s.dx === 0 && s.dy === 0 ? "Without a step, nothing changes yet." : e.error === 0 ? "Only one side changes, so there is no corner, and the estimate is exact." : `The strips say ${change(e.estimate!)} m², and the area changes by ${change(e.exact)} m². The difference is the corner, ${factor(s.dx)} · ${factor(s.dy)} = ${num(e.error!)} m².`);
     },
     enter: [{ to: base({ strips: true, corner: true }) }],
     controls: ["step"],
@@ -174,7 +174,7 @@ export const steps: readonly Step[] = [
       </>
     ),
     instruction: "Zoom in as far as you like, and turn the picture.",
-    notice: (s) => live(`${s.zoom === 0 ? "From far away" : `At ${num(Math.round(closer(s.zoom)))}×`} the tip is as sharp as at any other zoom. Heights at the origin: ${num(heightAt("crease", [0, 0]))} at the tip, and higher in every direction.`),
+    notice: (s) => live(`${s.zoom === 0 ? "From far away" : `At ${num(Math.round(closer(s.zoom)))}×`} the tip is as sharp as at any other zoom. The height is 0 at the tip and greater everywhere around it.`),
     enter: [
       { to: land({ surface: "crease", p: [0, 0], plane: true, ...THREE_D.crease }), durationMs: 0, holdMs: 900 },
       { to: { zoom: 2 }, durationMs: 4000 },

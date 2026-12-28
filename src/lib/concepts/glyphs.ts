@@ -16,6 +16,7 @@ import { Glyph as criticalPoints } from "@/concepts/critical-points/glyph";
 import { Glyph as derivative } from "@/concepts/derivative/glyph";
 import { Glyph as determinant } from "@/concepts/determinant/glyph";
 import { Glyph as dotProduct } from "@/concepts/dot-product/glyph";
+import { Glyph as doubleIntegrals } from "@/concepts/double-integrals/glyph";
 import { Glyph as eigenvectors } from "@/concepts/eigenvectors/glyph";
 import { Glyph as eulersFormula } from "@/concepts/eulers-formula/glyph";
 import { Glyph as expectedValue } from "@/concepts/expected-value/glyph";
@@ -27,6 +28,7 @@ import { Glyph as fundamentalTheorem } from "@/concepts/fundamental-theorem/glyp
 import { Glyph as gradient } from "@/concepts/gradient/glyph";
 import { Glyph as gradientDescent } from "@/concepts/gradient-descent/glyph";
 import { Glyph as integralAsArea } from "@/concepts/integral-as-area/glyph";
+import { Glyph as lagrangeMultipliers } from "@/concepts/lagrange-multipliers/glyph";
 import { Glyph as limits } from "@/concepts/limits/glyph";
 import { Glyph as logarithms } from "@/concepts/logarithms/glyph";
 import { Glyph as matrixMultiplication } from "@/concepts/matrix-multiplication/glyph";
@@ -87,6 +89,8 @@ const GLYPHS: Readonly<Record<string, GlyphComponent>> = {
   "tangent-plane": tangentPlane,
   "chain-rule": chainRule,
   "critical-points": criticalPoints,
+  "lagrange-multipliers": lagrangeMultipliers,
+  "double-integrals": doubleIntegrals,
 };
 
 /** The concept's glyph as an element (the lens glyph when it has none). */

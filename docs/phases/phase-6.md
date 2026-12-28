@@ -24,6 +24,25 @@ The build plan for PR 6a (tangent planes, the chain rule, summits, valleys and p
 - **A lake** in step 8 fills the valley of x³ − 3x + y² until it runs over the pass at 2 m.
 - **`Surface3D`** paints level layers from the bottom up instead of sorting the cells of a mesh. Higher ground always hides lower ground when you look from above, so nothing has to be sorted, and the edges of the layers are the contour lines. While the shape itself changes, the drawing is coarser, so that every frame stays short. The gradient page keeps its own drawing.
 
+## Changes made while building PR 6b
+
+The build plan for PR 6b (Lagrange multipliers, double integrals) was approved on 2026-12-28 with these changes to the spec below. Where the two differ, this list is right.
+
+- **Lagrange, question:** "closest" means closest on the map, and the trail doesn't go over the summit. Otherwise the answer could be yes.
+- **Lagrange, guess:** it comes in step 2, on the map alone. The graph of your height would give it away, so it appears in step 3.
+- **Crossing or touching:** you raise a contour line yourself until it only touches the trail.
+- **A round trail** is a new step. Around (1, 0) with radius 2, the arrows line up at four places: 11 m, 3 m and twice 2 m. The 3 m place is a small top. The equations only name candidates.
+- **Lagrange challenge:** find the radius for which λ = 0 at the highest point (1), in place of the highest point on a circle around the summit. The chain rule page already shows that one, and it is close to a textbook example.
+- **Lagrange theory examples:** the closest point by the same method, a second trail with a prediction, and a current that splits between two resistors. The spec's rectangle and can are textbook exercises.
+- **"To the east":** between x + y = 3 and x + y = 3.3 the trail moves 0.3 squares to the east, but only ≈ 0.21 at a right angle to itself.
+- **Blocks and tiles:** volume is counted in blocks (one square of the map, 1 m tall, 100 m³), and the area of an upright slice in tiles (one square wide, 1 m tall, 10 m²).
+- **Double integrals, guess:** it comes in step 2, before any number.
+- **A third, a half, two thirds:** a new step shows cone, hill and dome in the same can, each with the graph of its slice areas.
+- **The average height** is something you see: the hill sinks inside its can until it is level at 6 m.
+- **Explore** has the oval hill, a cone, a dome and the landscape xy. The grid challenge is on the dome, where grid 1/3 is the first within 1%. The third challenge asks for the level cut with a quarter of the hill above it.
+- **The hill grows toward you.** Upright slices are added from the south or from the west, seen from the northeast, so the newest slice is always in front.
+- **Drawing:** cone, hill and dome are exact ovals painted by `Surface3D`. Boxes are sorted from far to near.
+
 ---
 
 ## Why this phase, and what it builds on
