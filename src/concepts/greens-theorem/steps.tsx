@@ -102,7 +102,7 @@ export const steps: readonly Step[] = [
     instruction: "Move the south and the north side of the loop.",
     notice: (s) => {
       const w = loopSides(s);
-      return live(`South side ${num(w.south)}, north side ${num(w.north)}, together ${num(loopTotal(s))}. The curl inside adds up to 3 · (${num(s.high)}² − ${factor(s.low)}²) = ${num(loopTotal(s))}.`);
+      return live(`South side ${num(w.south)}, north side ${num(w.north)}, together ${num(loopTotal(s))}. The curl inside adds up to 3 · (${factor(s.high)}² − ${factor(s.low)}²) = ${num(loopTotal(s))}.`);
     },
     enter: [{ to: base({ mode: "stream", low: 0, high: 1 }), durationMs: 0, holdMs: 1500 }, { to: { low: -1 }, durationMs: 3000 }],
     controls: ["loop"],
@@ -158,15 +158,15 @@ export const steps: readonly Step[] = [
     body: (
       <>
         <p>
-          There is a machine that measures area in this way, a <em>planimeter</em>. It has two arms with a joint between them. One end is pinned down, and you guide the other end along the edge, once around any shape.
+          A <em>planimeter</em> is a machine that measures area in this way. It has two arms with a joint between them. One end is pinned down, and you guide the other end once around the edge.
         </p>
         <p>
-          A small wheel sits on the second arm. It rolls when the arm moves sideways, and it only slides when the arm moves lengthwise. After one lap, the distance it has rolled times the length of the arm is the area. The reason is Green&rsquo;s theorem again: &ldquo;sideways to the arm&rdquo; is a direction at every point, so it is a field of arrows. Its curl is the same everywhere, 1 divided by the length of the arm.
+          A small wheel on the second arm rolls only when the arm moves sideways. After one lap, the distance it has rolled times the length of the arm is the area. That is Green&rsquo;s theorem again: &ldquo;sideways to the arm&rdquo; is a direction at every point, so it is a field of arrows. Its curl is 1 divided by the length of the arm, everywhere.
         </p>
       </>
     ),
     instruction: "Trace the edge and watch the reading.",
-    notice: (s) => live(s.trace >= 1 ? `Back at the start, the wheel has rolled ${num(18.5 / ARMS.tracer)} squares. Times ${num(ARMS.tracer)}, that is 18.5.` : `Reading: ${num(readingAt(s.trace))}. On the way it means little. Only the full lap gives the area.`),
+    notice: (s) => live(s.trace >= 1 ? `Back at the start, the wheel has rolled ${num(18.5 / ARMS.tracer)} times the side of a square. Times ${num(ARMS.tracer)}, the length of the arm, that is 18.5 squares.` : `Reading: ${num(readingAt(s.trace))}. On the way it means little. Only the full lap gives the area.`),
     enter: [{ to: base({ mode: "machine", trace: 0 }), durationMs: 0, holdMs: 800 }, { to: { trace: 1 }, durationMs: 8000 }],
     controls: ["trace"],
   },

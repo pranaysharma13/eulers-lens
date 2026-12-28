@@ -13,7 +13,7 @@ export function Readouts({ state: s }: { state: GreenState }) {
     <section aria-label="Readouts" className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4 text-sm" data-testid="readouts">
       <dl>
         <Row label="length of the walk" color="input" testId="ro-length">
-          {num(lengthAround(s))} squares
+          {num(10 * lengthAround(s))} m
         </Row>
         {s.s < 1 && (
           <Row label="total so far" color="area" testId="ro-sofar">

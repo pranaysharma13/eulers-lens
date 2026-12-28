@@ -5,7 +5,7 @@ export const meta = {
   title: "Divergence and curl: spreading and spinning",
   level: "multivariable",
   order: 8,
-  intuition: "Near every point, a flow can do two things to what floats in it: spread it out, which is divergence, and make it spin, which is curl.",
+  intuition: "A flow can spread out what floats in it, which is divergence, and it can make it spin, which is curl.",
   summary: "Drop paddle wheels and patches of dye into a stream, a whirlpool, a spring and a bathtub drain. Some turn while they drift dead straight, and others circle without turning.",
   hook: "A stream flows dead straight, fastest in the middle and slower near the banks. Does a tiny paddle wheel that drifts along off-center turn?",
   prerequisites: ["vector-fields"],

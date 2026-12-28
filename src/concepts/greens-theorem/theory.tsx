@@ -36,7 +36,7 @@ export const theory: ConceptTheory<GreenState> = {
         <p>
           <strong>A rectangle.</strong> Take a ≤ x ≤ b and c ≤ y ≤ d. On the east side you walk north and collect Q(b, y), on the west side you walk south and collect −Q(a, y). By the fundamental theorem of calculus,
         </p>
-        <Formula display tex={(c) => `\\int_c^d \\big(Q(b, y) - Q(a, y)\\big)\\,dy = \\int_c^d\\!\\int_a^b ${c("output", "\\frac{\\partial Q}{\\partial x}")}\\,dx\\,dy`} />
+        <Formula display tex={(c) => `\\begin{aligned} \\int_c^d &\\big(Q(b, y) - Q(a, y)\\big)\\,dy \\\\ &= \\int_c^d\\!\\int_a^b ${c("output", "\\frac{\\partial Q}{\\partial x}")}\\,dx\\,dy \\end{aligned}`} />
         <p>
           The south and north sides give P(x, c) − P(x, d), which adds up to minus the double integral of ∂P/∂y. Together that is the theorem for a rectangle.
         </p>
