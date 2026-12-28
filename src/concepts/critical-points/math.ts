@@ -3,7 +3,7 @@
 // Three kinds of ground: ax² + bxy + cy² with whole numbers from −4 to 4, the landscape x³ − 3x + y² (a valley and a pass), and
 // x³ − 3x + y³ − 3y (four flat spots). Places sit on a half grid and directions on steps of 15°.
 
-import { num, pair, tidy } from "@/lib/math/terms";
+import { factor, num, pair, tidy } from "@/lib/math/terms";
 import type { Camera } from "@/lib/project3d";
 import type { Height, Point, Rect } from "@/lib/surface";
 
@@ -110,8 +110,7 @@ export function quadText({ a, b, c }: Pick<CriticalState, "a" | "b" | "c">): str
 export const formulaText = (s: Ground) => (s.shape === "quad" ? quadText(s) : s.shape === "lake" ? "x³ − 3x + y²" : "x³ − 3x + y³ − 3y");
 /** "D = 2 · 2 − 4² = −12" */
 export function testText({ xx, xy, yy, D }: Second): string {
-  const wrap = (v: number) => (v < 0 ? `(${num(v)})` : num(v));
-  return `D = ${num(xx)} · ${wrap(yy)} − ${wrap(xy)}² = ${num(D)}`;
+  return `D = ${num(xx)} · ${factor(yy)} − ${factor(xy)}² = ${num(D)}`;
 }
 
 // ---------- the flat floor when D = 0 ----------

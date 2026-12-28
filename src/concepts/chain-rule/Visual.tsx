@@ -140,7 +140,10 @@ function Hill({ state: s, update, isEnabled, f, panel }: Props & { f: PixelFrame
   }
   if (arrows) {
     if (Math.hypot(g[0], g[1]) > 0) label(G, "∇h", "vector", side(P, G));
-    label(V, "velocity", "input", side(P, V));
+    // An arrow that leaves the map at the top gets its name beside the shaft, so it doesn't run into the caption.
+    const top = area.top + 10;
+    if (V[1] < top && P[1] > top) label([P[0] + ((V[0] - P[0]) * (P[1] - top)) / (P[1] - V[1]), top], "velocity", "input", V[0] < P[0] ? "w" : "e");
+    else label(V, "velocity", "input", side(P, V));
   }
   if (!step) label(P, `${num(heightOf(s))} m`, "point", p[0] >= 0 ? "e" : "w");
   const segments: (readonly [Px, Px])[] = step ? [[P, D], [D, E], [P, E]] : arrows ? [[P, G], [P, V]] : [];
@@ -200,7 +203,7 @@ function Hill({ state: s, update, isEnabled, f, panel }: Props & { f: PixelFrame
           </Txt>
         )}
       </g>
-      {f.height > 0 && <PlaneLabels items={labels} view={{ x: [0, 1], y: [(f.bottom - area.bottom) / f.height, 1 - 28 / f.height] }} points={[toFrame(P)]} segments={segments.map(([q, r]) => [toFrame(q), toFrame(r)] as const)} />}
+      {f.height > 0 && <PlaneLabels items={labels} view={{ x: [0, 1], y: [(f.bottom - area.bottom) / f.height, 1 - 36 / f.height] }} points={[toFrame(P)]} segments={segments.map(([q, r]) => [toFrame(q), toFrame(r)] as const)} />}
       {isEnabled("spin") && !map && <TurnArea frame={{ left: f.left, top: f.top, width: f.width, height: Math.max(0, f.height - panel) }} camera={camera} onTurn={(cam) => update(cam)} label="Turn the hill with the arrow keys, or use the view buttons" />}
     </>
   );
@@ -211,10 +214,10 @@ function Picture(props: Props) {
   const panel = props.state.graph ? Math.max(92, Math.min(170, f.height * 0.36)) : 0;
   return (
     <>
+      <Hill {...props} f={f} panel={panel} />
       <Caption x={(f.left + f.right) / 2} y={f.top + 16} testId="cr-caption">
         {captionOf(props.state)}
       </Caption>
-      <Hill {...props} f={f} panel={panel} />
       {props.state.graph && <Graph state={props.state} f={f} panel={panel} />}
     </>
   );

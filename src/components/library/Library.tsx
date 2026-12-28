@@ -74,7 +74,8 @@ export function Library({ levels }: { levels: LevelGroup[] }) {
       ) : (
         levels.map((l) => (
           <section key={l.id} aria-labelledby={`level-${l.id}`} className="el-reveal scroll-mt-24" data-testid={`level-${l.id}`}>
-            <div className="flex min-h-12 items-center gap-3 border-b border-border pb-3 pointer-coarse:min-h-14">
+            {/* On phones the shelf's two arrow buttons sit at the right of this line, so a long name puts the count on a line of its own. */}
+            <div className="flex min-h-12 items-center gap-3 border-b border-border pb-3 pointer-coarse:min-h-14 flex-wrap max-sm:pr-26">
               <h2 id={`level-${l.id}`} className="font-serif text-3xl leading-none tracking-tight">
                 {l.name}
               </h2>

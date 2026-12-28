@@ -33,7 +33,7 @@ export function Txt({ x, y, color, anchor = "middle", size = 12, opacity, bold, 
 
 export function Caption({ x, y, testId, children }: { x: number; y: number; testId: string; children: ReactNode }) {
   return (
-    <text x={x} y={y} fontSize={14} fontWeight={600} textAnchor="middle" dominantBaseline="central" style={{ fill: "var(--el-fg)" }} data-testid={testId}>
+    <text x={x} y={y} fontSize={14} fontWeight={600} textAnchor="middle" dominantBaseline="central" className="mafs-shadow" style={{ fill: "var(--el-fg)" }} data-testid={testId}>
       {children}
     </text>
   );

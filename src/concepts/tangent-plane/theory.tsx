@@ -34,7 +34,7 @@ export const theory: ConceptTheory<TangentState> = {
     body: (
       <>
         <p>For the area f = xy, multiply out:</p>
-        <Formula display tex={(c) => `(a+\\Delta x)(b+\\Delta y) = ab + ${c("basisI", "b\\,\\Delta x")} + ${c("basisJ", "a\\,\\Delta y")} + \\Delta x\\,\\Delta y`} />
+        <Formula display tex={(c) => `\\begin{aligned} &(a+\\Delta x)(b+\\Delta y)\\\\ &\\;= ab + ${c("basisI", "b\\,\\Delta x")} + ${c("basisJ", "a\\,\\Delta y")} + \\Delta x\\,\\Delta y \\end{aligned}`} />
         <p>
           The first three parts are the plane, so the error is exactly Δx · Δy, the corner. How large can it be for a step of length s = √(Δx² + Δy²)? A square is never negative, so (|Δx| − |Δy|)² ≥ 0. Multiplied out, that says
         </p>

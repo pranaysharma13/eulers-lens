@@ -1,7 +1,7 @@
 import { Formula } from "@/components/Formula";
 import { Predict } from "@/components/story/Predict";
 import type { GuidedStep } from "@/lib/concepts/types";
-import { change, num } from "@/lib/math/terms";
+import { factor, change, num } from "@/lib/math/terms";
 import { THREE_D, closer, estimateOf, heightAt, initialState, planeText, sizeText, spacingOf, type TangentControl, type TangentState } from "./math";
 
 type Step = GuidedStep<TangentState, TangentControl, keyof TangentState>;
@@ -42,7 +42,7 @@ export const steps: readonly Step[] = [
       </>
     ),
     instruction: "Watch the two strips grow, then change them with the sliders.",
-    notice: (s) => live(`Longer by ${num(s.dx)} m gives ${num(estimateOf(s).parts![0])} m². Wider by ${num(s.dy)} m gives ${num(estimateOf(s).parts![1])} m². A meter of width counts twice as much here.`),
+    notice: (s) => live(`${s.dx < 0 ? "Shorter" : "Longer"} by ${num(Math.abs(s.dx))} m gives ${num(estimateOf(s).parts![0])} m². ${s.dy < 0 ? "Narrower" : "Wider"} by ${num(Math.abs(s.dy))} m gives ${num(estimateOf(s).parts![1])} m². A meter of width counts twice as much here.`),
     enter: [
       { to: base({ dx: 0, dy: 0, strips: true }), durationMs: 0, holdMs: 500 },
       { to: { dx: 1 }, durationMs: 1600, holdMs: 700 },
@@ -80,7 +80,7 @@ export const steps: readonly Step[] = [
     instruction: "Change the step. When does the corner get large?",
     notice: (s) => {
       const e = estimateOf(s);
-      return live(e.error === 0 ? "With only one change there is no corner, and the estimate is exact." : `The strips say ${change(e.estimate!)} m², and the area changes by ${change(e.exact)} m². The difference is the corner, ${num(s.dx)} · ${num(s.dy)} = ${num(e.error!)} m².`);
+      return live(e.error === 0 ? "With only one change there is no corner, and the estimate is exact." : `The strips say ${change(e.estimate!)} m², and the area changes by ${change(e.exact)} m². The difference is the corner, ${factor(s.dx)} · ${factor(s.dy)} = ${num(e.error!)} m².`);
     },
     enter: [{ to: base({ strips: true, corner: true }) }],
     controls: ["step"],
@@ -91,10 +91,10 @@ export const steps: readonly Step[] = [
     body: (
       <>
         <p>
-          Take a step that is ten times as large, 2 m and 3 m, and now the corner is easy to see: 6 m² next to strips of 40 m². Then shrink the step. At half the size, the strips are half as large, but the corner is only a quarter.
+          Take a step ten times as large, 2 m and 3 m, and the corner is easy to see: 6 m² next to strips of 40 m². Now shrink the step. At half the size, the strips are half as large, but the corner is only a quarter.
         </p>
         <p>
-          At a tenth of the size, the strips shrink to a tenth and the corner to a hundredth. The corner has two short sides, so it shrinks twice. That is why the estimate is so good for small steps. One more step of this kind, to 0.02 m and 0.03 m, gives 0.4 m² from the strips and 0.0006 m² in the corner.
+          At a tenth of the size, the strips shrink to a tenth and the corner to a hundredth. Both of its sides get shorter, so it shrinks twice. That is why the estimate is so good for small steps.
         </p>
       </>
     ),
@@ -195,7 +195,7 @@ export const steps: readonly Step[] = [
     instruction: "Try your own step, then go to Explore.",
     notice: (s) => {
       const e = estimateOf(s);
-      return live(`${num(s.dx)} m longer and ${num(s.dy)} m wider: the estimate is ${change(e.estimate!)} m², and exactly it is ${change(e.exact)} m².`);
+      return live(`${num(Math.abs(s.dx))} m ${s.dx < 0 ? "shorter" : "longer"} and ${num(Math.abs(s.dy))} m ${s.dy < 0 ? "narrower" : "wider"}: the estimate is ${change(e.estimate!)} m², and exactly it is ${change(e.exact)} m².`);
     },
     enter: [{ to: base({ strips: true, corner: true }) }],
     controls: ["step"],

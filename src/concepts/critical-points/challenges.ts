@@ -10,9 +10,9 @@ export const challenges: readonly Challenge<CriticalState>[] = [
   },
   {
     id: "flat-floor",
-    // 4 · 1 · 4 − b² = 0
-    prompt: "With a = 1 and c = 4, choose b so that the valley gets a flat floor.",
-    check: (s) => s.shape === "quad" && s.a === 1 && s.c === 4 && kindAt(s, [0, 0]) === "trough",
+    // 4 · 1 · 4 − b² = 0. Only the negative one counts, because Explore opens with b = 4.
+    prompt: "With a = 1 and c = 4, find the negative b that gives the valley a flat floor.",
+    check: (s) => s.shape === "quad" && s.b < 0 && s.a === 1 && s.c === 4 && kindAt(s, [0, 0]) === "trough",
   },
   {
     id: "stand-on-a-pass",

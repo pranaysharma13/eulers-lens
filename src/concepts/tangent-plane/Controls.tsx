@@ -31,7 +31,8 @@ export function Controls({ state, update, isEnabled, play, mode }: ConceptViewPr
     view: isEnabled("view"),
     p: isEnabled("p"),
     step: isEnabled("step"),
-    scale: isEnabled("scale"),
+    // Only in the story: these steps are longer than the sliders of Explore go.
+    scale: isEnabled("scale") && mode === "guided",
     plane: isEnabled("plane") && land,
     zoom: isEnabled("zoom") && land,
   };

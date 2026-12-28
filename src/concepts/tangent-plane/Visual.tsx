@@ -9,7 +9,7 @@ import { PlanePatch } from "@/components/surface/PlanePatch";
 import { Surface3D } from "@/components/surface/Surface3D";
 import type { ConceptViewProps } from "@/lib/concepts/types";
 import { usePixelFrame, type PixelFrame } from "@/lib/hooks/usePixelFrame";
-import { change, num, plus } from "@/lib/math/terms";
+import { factor, change, num, plus } from "@/lib/math/terms";
 import { cssVar } from "@/lib/palette";
 import { COARSE, FINE, multiples, surfaceOf, type Point } from "@/lib/surface";
 import { SURFACES, closer, estimateOf, gradientAt, heightAt, planeAt, planeText, pointText, sizeText, snapPoint, spacingOf, windowOf, type TangentControl, type TangentState } from "./math";
@@ -70,12 +70,12 @@ function Garden({ state, f }: { state: TangentState; f: PixelFrame }) {
         </Txt>
         {strips && dy !== 0 && (
           <Txt x={X(w * 0.42)} y={Y(h + Math.max(0, dy)) - 11} size={13} color="basisJ" testId="tp-text-y">
-            {`${num(w)} · ${num(dy)} = ${num(e.parts![1])} m²`}
+            {`${num(w)} · ${factor(dy)} = ${num(e.parts![1])} m²`}
           </Txt>
         )}
         {strips && dx !== 0 && (
           <Txt x={X(w + Math.min(0, dx)) - 6} y={Y(0) - 13} anchor="end" size={13} color="basisI" testId="tp-text-x">
-            {`${num(h)} · ${num(dx)} = ${num(e.parts![0])} m²`}
+            {`${num(h)} · ${factor(dx)} = ${num(e.parts![0])} m²`}
           </Txt>
         )}
         {corner && !small && dx !== 0 && dy !== 0 && (
@@ -88,10 +88,11 @@ function Garden({ state, f }: { state: TangentState; f: PixelFrame }) {
             <line x1={C[0]} y1={C[1]} x2={L[0] + ((C[0] - L[0]) * R) / len} y2={L[1] + ((C[1] - L[1]) * R) / len} style={{ stroke: AXIS, strokeWidth: 1.25 }} />
             <circle cx={L[0]} cy={L[1]} r={R} style={{ fill: PAPER, stroke: AXIS, strokeWidth: 1.5 }} />
             <rect x={L[0] - (Math.abs(dx) * k) / 2} y={L[1] - (Math.abs(dy) * k) / 2} width={Math.abs(dx) * k} height={Math.abs(dy) * k} style={{ fill: cssVar("highlight"), stroke: "var(--el-fg)", strokeWidth: 0.75 }} />
-            <Txt x={L[0] - R - 6} y={L[1] - 8} anchor="end" size={12} color="point">
+            {/* Beside the magnifier inside the garden, below it where the garden is too narrow. */}
+            <Txt x={inside ? L[0] - R - 6 : L[0]} y={inside ? L[1] - 8 : L[1] + R + 10} anchor={inside ? "end" : "middle"} size={12} color="point">
               {`${num(Math.abs(dx))} · ${num(Math.abs(dy))}`}
             </Txt>
-            <Txt x={L[0] - R - 6} y={L[1] + 8} anchor="end" size={12} color="point">
+            <Txt x={inside ? L[0] - R - 6 : L[0]} y={inside ? L[1] + 8 : L[1] + R + 25} anchor={inside ? "end" : "middle"} size={12} color="point">
               {`${num(Math.abs(e.error!))} m²`}
             </Txt>
           </g>

@@ -19,7 +19,7 @@ The build plan for PR 6a (tangent planes, the chain rule, summits, valleys and p
 - **Chain rule challenges:** the fastest climb is asked for clockwise walking, and a new one uses the straight path through (2, 1).
 - **Summits page, guess:** you see only the two cuts, and the question is what the ground does to the northwest.
 - **The ground of the question** is x² + 4xy + y² (D = −12). The spec's x² + 3xy + y² is a textbook exercise. The new one falls in exactly a third of all directions.
-- **Summits page challenges:** "a = 1 and c = 4, choose b for a flat floor", and "stand on a pass" on a second landscape, x³ − 3x + y³ − 3y.
+- **Summits page challenges:** "a = 1 and c = 4, find the negative b for a flat floor" (Explore opens with b = 4, which would solve it by accident), and "stand on a pass" on a second landscape, x³ − 3x + y³ − 3y.
 - **Theory example:** a meeting point for three friends in place of the open box, which is a textbook example.
 - **A lake** in step 8 fills the valley of x³ − 3x + y² until it runs over the pass at 2 m.
 - **`Surface3D`** paints level layers from the bottom up instead of sorting the cells of a mesh. Higher ground always hides lower ground when you look from above, so nothing has to be sorted, and the edges of the layers are the contour lines. While the shape itself changes, the drawing is coarser, so that every frame stays short. The gradient page keeps its own drawing.

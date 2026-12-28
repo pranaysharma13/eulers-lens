@@ -47,7 +47,7 @@ export const steps: readonly Step[] = [
           What can the ground look like around a flat spot? Three shapes come up again and again. In a <em>valley</em>, x² + y², it rises in every direction. At a <em>summit</em>, −x² − y², it falls in every direction.
         </p>
         <p>
-          The third shape is new. On x² − y² the ground rises to the east and west, and it falls to the north and south. That is a mountain <em>pass</em>, also called a <em>saddle point</em>. A curve in the plane has nothing like it, because there you can only go left or right.
+          The third shape is new. On x² − y² the ground rises to the east and west, and it falls to the north and south. That is a mountain <em>pass</em>, also called a <em>saddle point</em>. The graph of y = f(x) has no room for it, because there you can only go left or right.
         </p>
       </>
     ),
@@ -179,10 +179,10 @@ export const steps: readonly Step[] = [
     body: (
       <>
         <p>
-          Back to the first land, x³ − 3x + y². Its flat spots are a valley floor at (1, 0), 2 m below zero, and a pass at (−1, 0), 2 m above it. Fill the valley with water.
+          Back to the first land, x³ − 3x + y². It has a valley floor at (1, 0), 2 m below zero, and a pass at (−1, 0), 2 m above. Fill the valley with water.
         </p>
         <p>
-          The lake rises, and its shore is always a contour line. At 2 m, when it is 4 m deep, the shore closes exactly at the pass. The lake can&rsquo;t rise any further, because the water now runs over the pass to the west. A pass is the lowest way out of a valley.
+          The lake rises, and its shore is always a contour line. At 2 m, when it is 4 m deep, the shore closes exactly at the pass. It can&rsquo;t rise any further, because the water now runs over the pass to the west. The lowest way out of this valley leads over a pass.
         </p>
       </>
     ),
