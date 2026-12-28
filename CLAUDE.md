@@ -155,4 +155,4 @@ Full spec: `teaching-format-spec.md` (project files). Guiding principle: visitor
 - [x] Phase 4: probability and statistics
 - [x] Phase 5: advanced (sine waves, complex numbers, Euler's formula, Fourier, slope fields, the gradient, gradient descent)
 - [x] Phase F: numbers, equations and growth (`docs/phases/phase-f.md`): negative numbers, fractions, solving equations, exponential growth, logarithms
-- [ ] Phase 6: multivariable calculus (`docs/phases/phase-6.md`). 6a done: tangent planes, the chain rule, summits, valleys and passes, and the new level. Still to come: 6b (Lagrange multipliers, double integrals), 6c (vector fields, divergence and curl, Green's theorem)
+- [ ] Phase 6: multivariable calculus (`docs/phases/phase-6.md`). 6a done: tangent planes, the chain rule, summits, valleys and passes, and the new level. 6b done: Lagrange multipliers, double integrals. Still to come: 6c (vector fields, divergence and curl, Green's theorem)

@@ -1,7 +1,7 @@
 /** Titles for referenced concepts that aren't built yet (shown as "coming soon"). */
 export const PLANNED_TITLES: Readonly<Record<string, string>> = {
-  "lagrange-multipliers": "Lagrange multipliers: the highest point on a trail",
   "vector-fields": "Vector fields: does the route matter?",
+  "greens-theorem": "Green's theorem: the area from a walk around it",
 };
 
 /** "integral-as-area" → "Integral as area" */

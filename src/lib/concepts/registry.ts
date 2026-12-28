@@ -15,6 +15,7 @@ import { meta as criticalPoints } from "@/concepts/critical-points/meta";
 import { meta as derivative } from "@/concepts/derivative/meta";
 import { meta as determinant } from "@/concepts/determinant/meta";
 import { meta as dotProduct } from "@/concepts/dot-product/meta";
+import { meta as doubleIntegrals } from "@/concepts/double-integrals/meta";
 import { meta as eigenvectors } from "@/concepts/eigenvectors/meta";
 import { meta as eulersFormula } from "@/concepts/eulers-formula/meta";
 import { meta as expectedValue } from "@/concepts/expected-value/meta";
@@ -26,6 +27,7 @@ import { meta as fundamentalTheorem } from "@/concepts/fundamental-theorem/meta"
 import { meta as gradient } from "@/concepts/gradient/meta";
 import { meta as gradientDescent } from "@/concepts/gradient-descent/meta";
 import { meta as integralAsArea } from "@/concepts/integral-as-area/meta";
+import { meta as lagrangeMultipliers } from "@/concepts/lagrange-multipliers/meta";
 import { meta as limits } from "@/concepts/limits/meta";
 import { meta as logarithms } from "@/concepts/logarithms/meta";
 import { meta as matrixMultiplication } from "@/concepts/matrix-multiplication/meta";
@@ -92,6 +94,8 @@ export const CONCEPT_METAS = [
   tangentPlane,
   chainRule,
   criticalPoints,
+  lagrangeMultipliers,
+  doubleIntegrals,
 ] as const;
 
 export type RegisteredSlug = (typeof CONCEPT_METAS)[number]["slug"];
