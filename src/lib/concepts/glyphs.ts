@@ -15,6 +15,7 @@ import { Glyph as counting } from "@/concepts/counting/glyph";
 import { Glyph as criticalPoints } from "@/concepts/critical-points/glyph";
 import { Glyph as derivative } from "@/concepts/derivative/glyph";
 import { Glyph as determinant } from "@/concepts/determinant/glyph";
+import { Glyph as divergenceCurl } from "@/concepts/divergence-curl/glyph";
 import { Glyph as dotProduct } from "@/concepts/dot-product/glyph";
 import { Glyph as doubleIntegrals } from "@/concepts/double-integrals/glyph";
 import { Glyph as eigenvectors } from "@/concepts/eigenvectors/glyph";
@@ -27,6 +28,7 @@ import { Glyph as functions } from "@/concepts/functions/glyph";
 import { Glyph as fundamentalTheorem } from "@/concepts/fundamental-theorem/glyph";
 import { Glyph as gradient } from "@/concepts/gradient/glyph";
 import { Glyph as gradientDescent } from "@/concepts/gradient-descent/glyph";
+import { Glyph as greensTheorem } from "@/concepts/greens-theorem/glyph";
 import { Glyph as integralAsArea } from "@/concepts/integral-as-area/glyph";
 import { Glyph as lagrangeMultipliers } from "@/concepts/lagrange-multipliers/glyph";
 import { Glyph as limits } from "@/concepts/limits/glyph";
@@ -46,6 +48,7 @@ import { Glyph as solvingEquations } from "@/concepts/solving-equations/glyph";
 import { Glyph as spread } from "@/concepts/spread/glyph";
 import { Glyph as tangentPlane } from "@/concepts/tangent-plane/glyph";
 import { Glyph as unitCircle } from "@/concepts/unit-circle/glyph";
+import { Glyph as vectorFields } from "@/concepts/vector-fields/glyph";
 import { Glyph as vectors } from "@/concepts/vectors/glyph";
 
 const GLYPHS: Readonly<Record<string, GlyphComponent>> = {
@@ -91,6 +94,9 @@ const GLYPHS: Readonly<Record<string, GlyphComponent>> = {
   "critical-points": criticalPoints,
   "lagrange-multipliers": lagrangeMultipliers,
   "double-integrals": doubleIntegrals,
+  "vector-fields": vectorFields,
+  "divergence-curl": divergenceCurl,
+  "greens-theorem": greensTheorem,
 };
 
 /** The concept's glyph as an element (the lens glyph when it has none). */

@@ -57,4 +57,7 @@ export const CONCEPT_COMPONENTS: Record<RegisteredSlug, ComponentType> = {
   "critical-points": dynamic(() => import("@/concepts/critical-points")),
   "lagrange-multipliers": dynamic(() => import("@/concepts/lagrange-multipliers")),
   "double-integrals": dynamic(() => import("@/concepts/double-integrals")),
+  "vector-fields": dynamic(() => import("@/concepts/vector-fields")),
+  "divergence-curl": dynamic(() => import("@/concepts/divergence-curl")),
+  "greens-theorem": dynamic(() => import("@/concepts/greens-theorem")),
 };
