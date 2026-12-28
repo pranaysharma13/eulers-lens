@@ -193,7 +193,7 @@ export const steps: readonly Step[] = [
     body: (
       <>
         <p>
-          No. On the trail x + y = 3, the closest point (1.5, 1.5) is 5.25 m up, but the highest point is (2, 1), at 6 m. The closest point would be the highest only if contour lines were circles around the summit.
+          No. On the trail x + y = 3, the closest point (1.5, 1.5) is 5.25 m up, but the highest point is (2, 1), at 6 m. On a round hill, whose contour lines are circles around the summit, the closest point would also be the highest.
         </p>
         <p>What counts is where the trail touches a contour line. There ∇h and ∇g lie on one line.</p>
       </>
