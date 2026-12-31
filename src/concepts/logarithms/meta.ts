@@ -9,6 +9,6 @@ export const meta = {
   hook: "Before calculators, people multiplied with two rulers that slide along each other. Sliding can only add lengths. How can it multiply 3 by 4?",
   summary: "Count doublings, build a ruler on which equal steps are equal factors, and slide two of them along each other to multiply.",
   prerequisites: ["exponential-growth"],
-  next: ["slope-fields"],
+  next: ["derivatives-exp-log-sin", "slope-fields"],
   tags: ["algebra", "logarithm", "log", "ln", "natural logarithm", "base", "slide rule", "log scale", "exponent", "inverse", "order of magnitude", "digits"],
 } as const satisfies ConceptMeta;

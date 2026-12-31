@@ -98,6 +98,19 @@ export interface Challenge<S> {
 }
 
 /**
+ * The optional "Going deeper" section below Theory, closed until the reader opens it. For methods and
+ * practice a course would expect, so the Theory itself can stay short.
+ */
+export interface TheoryDeeper {
+  /** 1–2 worked techniques. */
+  methods: readonly { title: string; body: ReactNode }[];
+  /** 4–6 questions, harder than check-yourself, with hidden answers. */
+  practice: readonly { question: ReactNode; answer: ReactNode }[];
+  /** At most one surprising result or real use. */
+  aside?: { title: string; body: ReactNode };
+}
+
+/**
  * A concept's Theory section (theory.tsx). Server-rendered only: import it from
  * src/lib/concepts/theories.ts, never from client code.
  */
@@ -110,10 +123,12 @@ export interface ConceptTheory<S> {
   why: { title: string; body: ReactNode; collapsed?: boolean };
   /** 2–3 worked examples, easy to harder. sandbox: a "Show in Explore" state. */
   examples: readonly { title: string; problem: ReactNode; solution: ReactNode; sandbox?: Partial<S> }[];
-  /** 2–4 common mistakes, each with the correction. */
+  /** 2–4 common mistakes, each with the correction (5 where a course page needs it). */
   pitfalls: readonly { mistake: ReactNode; fix: ReactNode }[];
   /** 2–3 quick questions with answers hidden in <details>. No scoring, nothing saved. */
   check?: readonly { question: ReactNode; answer: ReactNode }[];
+  /** Methods, practice and an aside, in a section of their own below Theory. */
+  deeper?: TheoryDeeper;
 }
 
 /** K = the concept's "key fields": every field of S except ones normalize() derives. */

@@ -26,6 +26,7 @@ function Curve({ fn }: { fn: LimFnId }) {
       </>
     );
   }
+  if (s.kind === "far") return <Plot.OfX y={s.f} domain={[x0, x1]} color={color} weight={3} />;
   // Never sample x = c. For 1/x², stop where the curve leaves the view (clipped plot).
   const gap = fn === "blowup" ? 1 / Math.sqrt(s.viewBox.y[1] + 1) : 1e-9;
   return (
@@ -66,14 +67,15 @@ function LimitTable({ fn }: { fn: LimFnId }) {
       </tbody>
     </table>
   );
-  const c = LIM_FUNCTIONS[fn].c;
+  const { c, kind } = LIM_FUNCTIONS[fn];
+  const far = kind === "far";
   return (
     // On phones the story stage is pinned at about 40% of the screen, so the table is hidden there (the beats
     // give the same numbers in "What to notice"). It always shows on laptops and in Explore.
     <div className="rounded-lg border border-border bg-surface p-3 max-lg:[.el-story-stage_&]:hidden" data-testid="limit-table">
-      <div className="grid grid-cols-2 gap-4">
-        {side(`From the left (x < ${c})`, left, "left")}
-        {side(`From the right (x > ${c})`, right, "right")}
+      <div className={far ? undefined : "grid grid-cols-2 gap-4"}>
+        {side(far ? "Farther and farther out" : `From the left (x < ${c})`, left, "left")}
+        {!far && side(`From the right (x > ${c})`, right, "right")}
       </div>
       <p className="mt-2 text-xs text-muted">f is evaluated with its own formula. ≈ marks a rounded value.</p>
     </div>
@@ -90,6 +92,7 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<LimitState
   const offTop = fx > y1;
   const yShown = clamp(fx, y0, y1);
   const center = bandCenter(state.fn);
+  const far = spec.kind === "far";
   const showBand = state.showEpsDelta && center !== null;
   const delta = exactDelta(state.fn, eps);
   // For the jump, the window uses δ = |x − c|: drag x toward c to shrink it.
@@ -100,10 +103,19 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<LimitState
   // Edge labels sit a little inside the frame (Mafs text attached at an edge gets clipped).
   const ySpan = y1 - y0;
   const xSpan = x1 - x0;
+  // On the far-out graph the band is thin and the graph hugs it, so (x, f(x)) goes under the graph (and off the band's lower
+  // edge), and the L label goes to the left end, away from the edge of the window.
+  const farLabelY = (() => {
+    const y = fx - 0.09 * ySpan;
+    if (!showBand || center === null) return y;
+    const edge = center - eps;
+    return Math.abs(y - edge) < 0.045 * ySpan ? edge - 0.045 * ySpan : y;
+  })();
+  const levelLabel = far ? ({ x: 0.015 * xSpan, attach: "e" } as const) : ({ x: x1 - 0.01 * xSpan, attach: "w" } as const);
 
   return (
     <div className="flex flex-col gap-3">
-      <MafsFrame viewBox={viewBox} ratio={0.75} maxHeight={460} label={`Graph of f(x) = ${spec.label} near x = ${c}`} testId="limit-main">
+      <MafsFrame viewBox={viewBox} ratio={0.75} maxHeight={460} label={far ? `Graph of f(x) = ${spec.label} from x = 0 to x = 20` : `Graph of f(x) = ${spec.label} near x = ${c}`} testId="limit-main">
         <Coordinates.Cartesian xAxis={{ lines: spec.xStep }} yAxis={{ lines: spec.yStep }} />
         {showBand && center !== null && (
           <>
@@ -119,7 +131,7 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<LimitState
               weight={1.5}
               strokeStyle="dashed"
             />
-            <Text x={x1 - 0.01 * xSpan} y={center + eps + 0.06 * ySpan} attach="w" color={cssVar("limit")} size={14}>
+            <Text x={levelLabel.x} y={center + eps + 0.06 * ySpan} attach={levelLabel.attach} color={cssVar("limit")} size={14}>
               {spec.kind === "jump" ? "0 ± ε" : "L ± ε"}
             </Text>
           </>
@@ -143,18 +155,39 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<LimitState
             </Text>
           </>
         )}
-        {!showBand && spec.kind === "limit" && spec.L !== null && (
+        {showBand && far && (
+          <>
+            {/* The window for x → ∞: everything beyond x. */}
+            <Polygon
+              points={[
+                [x, y0],
+                [x1, y0],
+                [x1, y1],
+                [x, y1],
+              ]}
+              color={cssVar("input")}
+              fillOpacity={0.1}
+              weight={0}
+            />
+            <Line.Segment point1={[x, y0]} point2={[x, y1]} color={cssVar("input")} style="dashed" weight={1.5} />
+          </>
+        )}
+        {!showBand && (spec.kind === "limit" || far) && spec.L !== null && (
           <>
             <Line.Segment point1={[x0, spec.L]} point2={[x1, spec.L]} color={cssVar("limit")} opacity={0.6} style="dashed" weight={1.5} />
-            <Text x={x1 - 0.01 * xSpan} y={spec.L + 0.06 * ySpan} attach="w" color={cssVar("limit")} size={14}>
+            <Text x={levelLabel.x} y={spec.L + 0.06 * ySpan} attach={levelLabel.attach} color={cssVar("limit")} size={14}>
               L = {spec.L}
             </Text>
           </>
         )}
-        <Line.Segment point1={[c, y0]} point2={[c, y1]} color={cssVar("input")} opacity={0.45} style="dashed" weight={1.5} />
-        <Text x={c} y={y0 + 0.06 * ySpan} attach="e" attachDistance={6} color={cssVar("input")} size={14}>
-          c = {c}
-        </Text>
+        {!far && (
+          <>
+            <Line.Segment point1={[c, y0]} point2={[c, y1]} color={cssVar("input")} opacity={0.45} style="dashed" weight={1.5} />
+            <Text x={c} y={y0 + 0.06 * ySpan} attach="e" attachDistance={6} color={cssVar("input")} size={14}>
+              c = {c}
+            </Text>
+          </>
+        )}
 
         <Curve fn={state.fn} />
 
@@ -169,7 +202,7 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<LimitState
           <>
             <Point x={x} y={fx} color={cssVar("output")} />
             {roomForLabel && (
-              <Text x={x} y={fx} attach={x < c ? "nw" : "ne"} attachDistance={10} color={cssVar("output")} size={14}>
+              <Text x={x} y={far ? farLabelY : fx} attach={far ? (x > 4 ? "w" : "e") : x < c ? "nw" : "ne"} attachDistance={10} color={cssVar("output")} size={14}>
                 (x, f(x))
               </Text>
             )}

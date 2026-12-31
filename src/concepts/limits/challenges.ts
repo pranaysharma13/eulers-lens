@@ -1,7 +1,7 @@
 import type { Challenge } from "@/lib/concepts/types";
 import type { LimitState } from "./math";
 
-// Dragged x values are on the 0.01 grid and ε is on the 0.05 grid, so the checks work in whole
+// Dragged x values are on the 0.01 grid (0.5 for x → ∞) and ε is on the 0.05 grid, so the checks work in whole
 // millionths and hundredths. Only the "approach" animations pass through other values; those are
 // judged at a resolution of one millionth.
 const micro = (v: number) => Math.round(v * 1e6);
@@ -15,10 +15,10 @@ export const challenges: readonly Challenge<LimitState>[] = [
       s.fn === "hole" && Math.round(s.eps * 100) === 10 && Math.abs(micro(s.x) - 1e6) < 100000,
   },
   {
-    id: "sinc-close",
-    // 1 − sin x / x is about x²/6 near 0, so this holds for |x| ≤ 0.07 on the grid and fails from 0.08 on.
-    prompt: "Get sin x / x within 0.001 of 1.",
-    check: (s) => s.fn === "sinc" && Math.abs(Math.sin(s.x) / s.x - 1) < 0.001,
+    id: "far-out",
+    // f(x) − 2 = (x − 2)/(x² + 1), which is 0.1 exactly at x = 3 and x = 7: outside the band in between, inside for good after 7.
+    prompt: "On (2x² + x)/(x² + 1), set ε = 0.1 and find the smallest x beyond which the graph never leaves the band again.",
+    check: (s) => s.fn === "far" && Math.round(s.eps * 100) === 10 && micro(s.x) === 7e6,
   },
   {
     id: "blowup-100",

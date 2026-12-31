@@ -11,7 +11,7 @@ const FN_OPTIONS = LIM_FN_IDS.map((id) => ({ value: id, label: `f(x) = ${LIM_FUN
 
 const TOGGLES = [
   ["table", "showTable", "Table of values"],
-  ["epsDelta", "showEpsDelta", "ε–δ picture"],
+  ["epsDelta", "showEpsDelta", "ε band and window"],
 ] as const;
 
 export function Controls({
@@ -25,6 +25,8 @@ export function Controls({
   const any = isEnabled("function") || isEnabled("approach") || isEnabled("eps") || toggles.length > 0;
   if (!any) return null;
 
+  const far = spec.kind === "far";
+  const runOut = () => play([{ to: { x: spec.approachFrom }, durationMs: 0, holdMs: 250 }, { to: { x: spec.xRange[1] }, durationMs: 4000 }]);
   const approach = (side: -1 | 1) =>
     play([
       { to: { x: spec.c + side * spec.approachFrom }, durationMs: 0, holdMs: 250 },
@@ -36,7 +38,12 @@ export function Controls({
       {isEnabled("function") && (
         <Select label="Function" value={state.fn} options={FN_OPTIONS} onChange={(fn) => update({ fn })} testId="fn-select" />
       )}
-      {isEnabled("approach") && (
+      {isEnabled("approach") && far && (
+        <Button onClick={runOut} data-testid="approach-far">
+          Far out →
+        </Button>
+      )}
+      {isEnabled("approach") && !far && (
         <div className="grid grid-cols-2 gap-2">
           <Button onClick={() => approach(-1)} data-testid="approach-left">
             ← From the left

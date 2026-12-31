@@ -218,12 +218,11 @@ export function tempPoints(temps: Temps): [number, number][] {
 }
 
 /**
- * The separate times the day reads exactly 17 °C, as intervals [from, to] (a single moment has
- * from = to; a flat stretch at 17 °C is one interval). The day is drawn with straight pieces between
- * readings, so every crossing time is exact: t₀ + (17 − T₀)/(T₁ − T₀) on its piece.
+ * Where a graph made of straight pieces between `pts` is exactly at the height `target`, as separate
+ * intervals [from, to] (a single point has from = to; a flat stretch at that height is one interval).
+ * Every place is exact on its piece: x₀ + (target − y₀)/(y₁ − y₀) · (x₁ − x₀).
  */
-export function tempVisits(temps: Temps, target = TEMP_TARGET): [number, number][] {
-  const pts = tempPoints(temps);
+export function levelVisits(pts: readonly [number, number][], target: number): [number, number][] {
   const zeros: [number, number][] = [];
   for (let i = 0; i < pts.length - 1; i++) {
     const [t0, v0] = pts[i];
@@ -238,7 +237,7 @@ export function tempVisits(temps: Temps, target = TEMP_TARGET): [number, number]
       zeros.push([t, t]);
     }
   }
-  // Merge pieces that touch (a reading at exactly 17 °C is shared by two pieces).
+  // Merge pieces that touch (a corner exactly at the target is shared by two pieces).
   const merged: [number, number][] = [];
   for (const z of zeros) {
     const last = merged[merged.length - 1];
@@ -247,6 +246,25 @@ export function tempVisits(temps: Temps, target = TEMP_TARGET): [number, number]
   }
   return merged;
 }
+
+/** The separate times the day reads exactly 17 °C. The day is drawn with straight pieces between readings. */
+export const tempVisits = (temps: Temps, target = TEMP_TARGET): [number, number][] => levelVisits(tempPoints(temps), target);
+
+/** The elastic strip (Going deeper): the points at these places on a 1 m ruler, and where each one is laid back. */
+export const STRIP_AT = [0, 0.25, 0.5, 0.75, 1] as const;
+export const STRIP_STEP = 0.05;
+export const STRIP_START: readonly number[] = [0.35, 0.85, 0.7, 0.2, 0.55];
+
+/**
+ * Points of the strip that are back where they started: g(x) = x, with g made of straight pieces through
+ * the five heights. g(x) − x is then made of straight pieces too, so its zeros are exact. Never empty when
+ * the heights are in [0, 1]: g(0) − 0 ≥ 0 and g(1) − 1 ≤ 0.
+ */
+export const stripFixed = (heights: readonly number[]): [number, number][] =>
+  levelVisits(
+    STRIP_AT.map((x, i): [number, number] => [x, heights[i] - x]),
+    0,
+  );
 
 /** "9:34" for a time in hours (rounded to the nearest minute), and whether it was rounded. */
 export function clockText(hours: number): { text: string; approx: boolean } {

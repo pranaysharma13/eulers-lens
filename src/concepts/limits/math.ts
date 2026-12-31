@@ -1,13 +1,13 @@
 // Pure math for the limits concept. No imports, so Node can run it directly.
 
-export type LimFnId = "hole" | "sinc" | "sign" | "blowup";
+export type LimFnId = "hole" | "sinc" | "sign" | "blowup" | "far";
 
 export interface LimFn {
   id: LimFnId;
   label: string;
   /** TeX for f(x). */
   tex: string;
-  /** The point x approaches. */
+  /** The point x approaches. Infinity: x runs off to the right without end. */
   c: number;
   /** TeX for c. */
   cTex: string;
@@ -17,8 +17,9 @@ export interface LimFn {
    * "limit": both one-sided limits agree on a finite L.
    * "jump": the one-sided limits differ, so the limit does not exist.
    * "infinite": f grows without bound, so there is no finite limit.
+   * "far": the limit as x → ∞.
    */
-  kind: "limit" | "jump" | "infinite";
+  kind: "limit" | "jump" | "infinite" | "far";
   /** The limit when it exists. */
   L: number | null;
   /** One-sided limits (finite ones only). */
@@ -32,6 +33,8 @@ export interface LimFn {
   viewBox: { x: [number, number]; y: [number, number] };
   xStep: number;
   yStep: number;
+  /** Grid a dragged x snaps to. */
+  snap: number;
   /** Distance from c where the "approach" animations start. */
   approachFrom: number;
 }
@@ -54,6 +57,7 @@ export const LIM_FUNCTIONS: Record<LimFnId, LimFn> = {
     viewBox: { x: [-1.6, 3.6], y: [-1.2, 4.6] },
     xStep: 1,
     yStep: 1,
+    snap: 0.01,
     approachFrom: 0.5,
   },
   sinc: {
@@ -73,6 +77,7 @@ export const LIM_FUNCTIONS: Record<LimFnId, LimFn> = {
     viewBox: { x: [-8.8, 8.8], y: [-0.7, 1.6] },
     xStep: 2,
     yStep: 0.5,
+    snap: 0.01,
     approachFrom: 2,
   },
   sign: {
@@ -92,6 +97,7 @@ export const LIM_FUNCTIONS: Record<LimFnId, LimFn> = {
     viewBox: { x: [-2.6, 2.6], y: [-1.9, 1.9] },
     xStep: 1,
     yStep: 1,
+    snap: 0.01,
     approachFrom: 1,
   },
   blowup: {
@@ -111,11 +117,35 @@ export const LIM_FUNCTIONS: Record<LimFnId, LimFn> = {
     viewBox: { x: [-2.6, 2.6], y: [-1.2, 11] },
     xStep: 1,
     yStep: 2,
+    snap: 0.01,
     approachFrom: 1,
+  },
+  far: {
+    id: "far",
+    label: "(2x² + x)/(x² + 1)",
+    tex: "\\frac{2x^2 + x}{x^2 + 1}",
+    c: Infinity,
+    cTex: "\\infty",
+    f: (x) => (2 * x * x + x) / (x * x + 1),
+    kind: "far",
+    L: 2,
+    leftLimit: 2,
+    rightLimit: null,
+    valueAtC: null,
+    atCText: "there is no last x to plug in",
+    xRange: [0, 20],
+    viewBox: { x: [-1.4, 21.6], y: [-0.6, 2.8] },
+    xStep: 5,
+    yStep: 1,
+    snap: 0.5,
+    approachFrom: 0,
   },
 };
 
-export const LIM_FN_IDS: readonly LimFnId[] = ["hole", "sinc", "sign", "blowup"];
+export const LIM_FN_IDS: readonly LimFnId[] = ["hole", "sinc", "sign", "blowup", "far"];
+
+/** Values of x in the table for x → ∞. */
+export const FAR_TABLE = [10, 100, 1000] as const;
 
 /** x never equals c: |x − c| ≥ MIN_GAP. */
 export const MIN_GAP = 1e-6;
@@ -159,10 +189,10 @@ export function keepAway(fn: LimFnId, x: number, prevX: number): number {
   return c + sideOf(fn, v, sideOf(fn, prevX)) * MIN_GAP;
 }
 
-/** A dragged x: snapped to 0.01; if that lands on c, it stays 0.01 away on its previous side. */
+/** A dragged x: snapped to the function's grid; if that lands on c, it stays 0.01 away on its previous side. */
 export function snapX(fn: LimFnId, raw: number, prevX: number): number {
-  const { c, xRange } = LIM_FUNCTIONS[fn];
-  const s = clamp(roundTo(raw, 0.01), xRange[0], xRange[1]);
+  const { c, xRange, snap } = LIM_FUNCTIONS[fn];
+  const s = clamp(roundTo(raw, snap), xRange[0], xRange[1]);
   if (Math.abs(s - c) >= 0.01 - 1e-12) return s;
   return roundTo(c + sideOf(fn, raw, sideOf(fn, prevX)) * 0.01, 0.01);
 }
@@ -177,13 +207,13 @@ export function normalize(next: LimitState, prev: LimitState): LimitState {
 
 /**
  * x moves geometrically in its distance to c when it stays on one side (so the last
- * stretch toward c is visible), linearly otherwise. ε is linear; other fields jump.
+ * stretch toward c is visible), linearly otherwise and for x → ∞. ε is linear; other fields jump.
  */
 export function interpolate(from: LimitState, to: LimitState, t: number): LimitState {
   const { c } = LIM_FUNCTIONS[to.fn];
   const d0 = from.x - c;
   const d1 = to.x - c;
-  const sameSide = from.fn === to.fn && d0 !== 0 && Math.sign(d0) === Math.sign(d1);
+  const sameSide = from.fn === to.fn && Number.isFinite(c) && d0 !== 0 && Math.sign(d0) === Math.sign(d1);
   const x = sameSide ? c + d0 * (d1 / d0) ** t : from.x + (to.x - from.x) * t;
   return {
     ...to,
@@ -196,23 +226,39 @@ export function interpolate(from: LimitState, to: LimitState, t: number): LimitS
  * The δ the ε–δ picture shows, only where it is exact:
  * hole: f(x) = x + 1 for x ≠ 1, so |f(x) − 2| = |x − 1| and δ = ε works.
  * Others: none (sin x / x has a δ for every ε but no simple exact formula; sgn has none
- * for ε ≤ 1; 1/x² has no finite L).
+ * for ε ≤ 1; 1/x² has no finite L; for x → ∞ the window is "beyond N", see settlesAt).
  */
 export function exactDelta(fn: LimFnId, eps: number): number | null {
   return fn === "hole" ? eps : null;
 }
 
+/**
+ * For f(x) = (2x² + x)/(x² + 1): the smallest N ≥ 0 such that |f(t) − 2| < ε for every t > N.
+ * f(t) − 2 = (t − 2)/(t² + 1), so f leaves the band above where εt² − t + ε + 2 ≤ 0. That happens somewhere
+ * when 1 − 4ε(ε + 2) ≥ 0 (ε up to √5/2 − 1 ≈ 0.118), and N is the larger root: 7 for ε = 0.1. For a wider
+ * band N is where f comes in from below, the positive root of εt² + t + ε − 2 (0 < ε < 2).
+ */
+export function settlesAt(eps: number): number {
+  const over = 1 - 4 * eps * (eps + 2);
+  if (over >= 0) return (1 + Math.sqrt(over)) / (2 * eps);
+  return (-1 + Math.sqrt(1 - 4 * eps * (eps - 2))) / (2 * eps);
+}
+
+/** x → ∞ only: does the graph stay inside the band everywhere beyond x? (x = N counts: "beyond" is strict.) */
+export const staysBeyond = (x: number, eps: number) => x >= settlesAt(eps) - 1e-9;
+
 /** The band's center: L, or for the jump the best candidate L = 0 (halfway between −1 and 1). */
 export function bandCenter(fn: LimFnId): number | null {
   const s = LIM_FUNCTIONS[fn];
-  if (s.kind === "limit") return s.L;
+  if (s.kind === "limit" || s.kind === "far") return s.L;
   if (s.kind === "jump") return 0;
   return null;
 }
 
-/** Table rows: x = c ∓ gap from the left and the right, with f evaluated by its real formula. */
+/** Table rows: x = c ∓ gap from the left and the right (for x → ∞: growing x), with f evaluated by its real formula. */
 export function tableRows(fn: LimFnId): { left: [number, number][]; right: [number, number][] } {
-  const { c, f } = LIM_FUNCTIONS[fn];
+  const { c, f, kind } = LIM_FUNCTIONS[fn];
+  if (kind === "far") return { left: FAR_TABLE.map((x): [number, number] => [x, f(x)]), right: [] };
   const left = TABLE_GAPS.map((g): [number, number] => [roundTo(c - g, 0.001), f(roundTo(c - g, 0.001))]);
   const right = TABLE_GAPS.map((g): [number, number] => [roundTo(c + g, 0.001), f(roundTo(c + g, 0.001))]);
   return { left, right };
