@@ -158,4 +158,4 @@ Full spec: `teaching-format-spec.md` (project files). Guiding principle: visitor
 - [x] Phase 5: advanced (sine waves, complex numbers, Euler's formula, Fourier, slope fields, the gradient, gradient descent)
 - [x] Phase F: numbers, equations and growth (`docs/phases/phase-f.md`): negative numbers, fractions, solving equations, exponential growth, logarithms
 - [x] Phase 6: multivariable calculus (`docs/phases/phase-6.md`): tangent planes, the chain rule, summits, valleys and passes, Lagrange multipliers, double integrals, vector fields, divergence and curl, Green's theorem
-- [ ] Phase R, stage 2: deeper calculus (`docs/phases/phase-r-calculus.md`), four PRs. C1 ("Going deeper", limits, continuity, the derivative) is built; C2–C4 add six pages
+- [ ] Phase R, stage 2: deeper calculus (`docs/phases/phase-r-calculus.md`), four PRs. C1 ("Going deeper", limits, continuity, the derivative) and C2 (derivative rules, slopes of eˣ, ln x and sin x) are built; C3–C4 add four more pages

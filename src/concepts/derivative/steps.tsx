@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Formula } from "@/components/Formula";
 import { Predict } from "@/components/story/Predict";
 import type { GuidedStep } from "@/lib/concepts/types";
@@ -195,7 +196,11 @@ export const steps: readonly Step[] = [
       <p>
         Every position of P gives one slope f′(a). Plot them all and you get a new graph, the derivative f′(x), traced
         in the lower panel. For x² it is the line 2x. Back to the ball: at time x its speed is 2x meters per second, so
-        at 1 second it is 2.
+        at 1 second it is 2. One function in the list, eˣ, is its own derivative. The page{" "}
+        <Link href="/concepts/derivatives-exp-log-sin" className="underline underline-offset-4">
+          Slopes of eˣ, ln x and sin x
+        </Link>{" "}
+        shows why.
       </p>
     ),
     instruction: "Watch f′ get traced, then pick f(x) = eˣ and drag P.",

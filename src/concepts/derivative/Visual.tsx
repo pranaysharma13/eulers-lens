@@ -19,6 +19,11 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<DerivState
   // When Q is very close to P the text labels would pile up; the readouts still show every value.
   const roomForLabels = Math.abs(h) >= 0.15;
   const mSec = dy / h;
+  // In a narrow triangle "Δx = h" and "secant" would cover each other, so the first is short and on the outside, and the
+  // second moves along the line, past Q.
+  const narrow = Math.abs(h) < 0.14 * (spec.viewBox.x[1] - spec.viewBox.x[0]);
+  const past = a + h + Math.sign(h) * 0.12 * (spec.viewBox.x[1] - spec.viewBox.x[0]);
+  const secantAt: [number, number] = narrow ? [past, P[1] + mSec * (past - a)] : [(P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2];
 
   return (
     <div className="flex flex-col gap-3">
@@ -38,8 +43,8 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<DerivState
             <Line.Segment point1={corner} point2={Q} color={cssVar("output")} weight={3} />
             {roomForLabels && (
               <>
-                <Text x={(P[0] + corner[0]) / 2} y={P[1]} attach={dy >= 0 ? "s" : "n"} attachDistance={16} color={cssVar("input")} size={15}>
-                  Δx = h
+                <Text x={(P[0] + corner[0]) / 2} y={P[1]} attach={dy >= 0 === narrow ? "n" : "s"} attachDistance={narrow ? 11 : 16} color={cssVar("input")} size={15}>
+                  {narrow ? "h" : "Δx = h"}
                 </Text>
                 <Text x={corner[0]} y={(corner[1] + Q[1]) / 2} attach={h >= 0 ? "e" : "w"} attachDistance={8} color={cssVar("output")} size={15}>
                   Δy
@@ -52,7 +57,7 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<DerivState
           <>
             <Line.ThroughPoints point1={P} point2={Q} color={cssVar("secant")} weight={2.5} />
             {roomForLabels && (
-              <Text x={(P[0] + Q[0]) / 2} y={(P[1] + Q[1]) / 2} attach={mSec >= 0 ? "nw" : "ne"} attachDistance={12} color={cssVar("secant")} size={14}>
+              <Text x={secantAt[0]} y={secantAt[1]} attach={narrow ? (mSec >= 0 ? "ne" : "nw") : mSec >= 0 ? "nw" : "ne"} attachDistance={12} color={cssVar("secant")} size={14}>
                 secant
               </Text>
             )}

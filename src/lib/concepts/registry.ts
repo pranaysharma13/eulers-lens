@@ -13,6 +13,8 @@ import { meta as coordinatePlane } from "@/concepts/coordinate-plane/meta";
 import { meta as counting } from "@/concepts/counting/meta";
 import { meta as criticalPoints } from "@/concepts/critical-points/meta";
 import { meta as derivative } from "@/concepts/derivative/meta";
+import { meta as derivativeRules } from "@/concepts/derivative-rules/meta";
+import { meta as derivativesExpLogSin } from "@/concepts/derivatives-exp-log-sin/meta";
 import { meta as determinant } from "@/concepts/determinant/meta";
 import { meta as divergenceCurl } from "@/concepts/divergence-curl/meta";
 import { meta as dotProduct } from "@/concepts/dot-product/meta";
@@ -70,6 +72,8 @@ export const CONCEPT_METAS = [
   limits,
   continuity,
   derivative,
+  derivativeRules,
+  derivativesExpLogSin,
   integralAsArea,
   fundamentalTheorem,
   vectors,

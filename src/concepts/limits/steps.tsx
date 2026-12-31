@@ -184,7 +184,7 @@ export const steps: readonly Step[] = [
       </span>
     ),
     enter: [
-      { to: { ...BASE, fn: "far", x: 0, eps: 0.05, showEpsDelta: true } },
+      { to: { ...BASE, fn: "far", x: 1, eps: 0.05, showEpsDelta: true } },
       { to: { x: 20 }, durationMs: 4500 },
     ],
     controls: ["point"],

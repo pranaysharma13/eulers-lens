@@ -14,6 +14,8 @@ import { Glyph as coordinatePlane } from "@/concepts/coordinate-plane/glyph";
 import { Glyph as counting } from "@/concepts/counting/glyph";
 import { Glyph as criticalPoints } from "@/concepts/critical-points/glyph";
 import { Glyph as derivative } from "@/concepts/derivative/glyph";
+import { Glyph as derivativeRules } from "@/concepts/derivative-rules/glyph";
+import { Glyph as derivativesExpLogSin } from "@/concepts/derivatives-exp-log-sin/glyph";
 import { Glyph as determinant } from "@/concepts/determinant/glyph";
 import { Glyph as divergenceCurl } from "@/concepts/divergence-curl/glyph";
 import { Glyph as dotProduct } from "@/concepts/dot-product/glyph";
@@ -66,6 +68,8 @@ const GLYPHS: Readonly<Record<string, GlyphComponent>> = {
   limits,
   continuity,
   derivative,
+  "derivative-rules": derivativeRules,
+  "derivatives-exp-log-sin": derivativesExpLogSin,
   "integral-as-area": integralAsArea,
   "fundamental-theorem": fundamentalTheorem,
   vectors,

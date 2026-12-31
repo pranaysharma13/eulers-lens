@@ -344,7 +344,11 @@ export const theory: ConceptTheory<LimitState> = {
             <Link href="/concepts/eulers-formula" className="underline underline-offset-4">
               Euler&rsquo;s formula
             </Link>
-            . (That they rise and stay below 3 is used here without proof.) So &ldquo;1 to the power ∞&rdquo; is like 0/0: it has no
+            . (That they rise and stay below 3 is used here without proof. Why the limit is e is a{" "}
+            <Link href="/concepts/derivatives-exp-log-sin#deeper" className="underline underline-offset-4">
+              practice question on the slopes page
+            </Link>
+            .) So &ldquo;1 to the power ∞&rdquo; is like 0/0: it has no
             value of its own, and you have to look at how both parts move.
           </p>
         </>

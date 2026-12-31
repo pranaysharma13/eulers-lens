@@ -35,8 +35,10 @@ export interface LimFn {
   yStep: number;
   /** Grid a dragged x snaps to. */
   snap: number;
-  /** Distance from c where the "approach" animations start. */
+  /** Distance from c where the "approach" animations start. For x → ∞ the place they start from. */
   approachFrom: number;
+  /** The height at which the picture starts, when that isn't 0. The x-axis numbers and the point to drag sit there. */
+  floor?: number;
 }
 
 export const LIM_FUNCTIONS: Record<LimFnId, LimFn> = {
@@ -133,14 +135,19 @@ export const LIM_FUNCTIONS: Record<LimFnId, LimFn> = {
     rightLimit: null,
     valueAtC: null,
     atCText: "there is no last x to plug in",
-    xRange: [0, 20],
-    viewBox: { x: [-1.4, 21.6], y: [-0.6, 2.8] },
+    // A close view of the heights near 2, so that the bump above 2 can be seen. Left of x ≈ 0.907 the graph is below it.
+    xRange: [1, 20],
+    viewBox: { x: [-1.8, 21.6], y: [1.33, 2.35] },
     xStep: 5,
-    yStep: 1,
+    yStep: 0.5,
     snap: 0.5,
-    approachFrom: 0,
+    approachFrom: 1,
+    floor: 1.4,
   },
 };
+
+/** Where (2x² + x)/(x² + 1) rises above its picture's floor of 1.4: the positive root of 0.6x² + x − 1.4. */
+export const FAR_ENTERS = (Math.sqrt(1 + 4 * 0.6 * 1.4) - 1) / (2 * 0.6);
 
 export const LIM_FN_IDS: readonly LimFnId[] = ["hole", "sinc", "sign", "blowup", "far"];
 

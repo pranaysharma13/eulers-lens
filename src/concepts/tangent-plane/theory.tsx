@@ -1,6 +1,7 @@
 // Theory for the tangent plane page. Server-rendered only (imported by src/lib/concepts/theories.ts).
 // Every number here is exact unless marked ≈, and each one is checked by the 6a math script.
 
+import Link from "next/link";
 import { Formula } from "@/components/Formula";
 import type { ConceptTheory } from "@/lib/concepts/types";
 import type { TangentState } from "./math";
@@ -36,7 +37,11 @@ export const theory: ConceptTheory<TangentState> = {
         <p>For the area f = xy, multiply out:</p>
         <Formula display tex={(c) => `\\begin{aligned} &(a+\\Delta x)(b+\\Delta y)\\\\ &\\;= ab + ${c("basisI", "b\\,\\Delta x")} + ${c("basisJ", "a\\,\\Delta y")} + \\Delta x\\,\\Delta y \\end{aligned}`} />
         <p>
-          The first three parts are the plane, so the error is exactly Δx · Δy, the corner. How large can it be for a step of length s = √(Δx² + Δy²)? A square is never negative, so (|Δx| − |Δy|)² ≥ 0. Multiplied out, that says
+          The first three parts are the plane, so the error is exactly Δx · Δy, the corner. (With one variable, the same picture gives the{" "}
+          <Link href="/concepts/derivative-rules" className="underline underline-offset-4">
+            product rule
+          </Link>
+          .) How large can it be for a step of length s = √(Δx² + Δy²)? A square is never negative, so (|Δx| − |Δy|)² ≥ 0. Multiplied out, that says
         </p>
         <Formula display tex="|\Delta x\,\Delta y| \le \tfrac{1}{2}\left(\Delta x^2 + \Delta y^2\right) = \tfrac{1}{2}s^2" />
         <p>
