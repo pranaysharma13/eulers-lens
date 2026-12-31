@@ -37,15 +37,17 @@ function LinkList({ title, links }: { title: string; links: ResolvedLink[] }) {
 
 /**
  * Concept page layout, one scroll: header, "On this page", the question (meta.hook), the story and
- * Explore (children, client), Theory (server-rendered, optional), then prerequisite and next links.
+ * Explore (children, client), Theory and Going deeper (server-rendered, optional), then prerequisite and
+ * next links.
  */
-export function ConceptShell({ meta, theory, children }: { meta: ConceptMeta; theory?: ReactNode; children: ReactNode }) {
+export function ConceptShell({ meta, theory, deeper, children }: { meta: ConceptMeta; theory?: ReactNode; deeper?: ReactNode; children: ReactNode }) {
   const level = LEVELS.find((l) => l.id === meta.level);
   const sections = [
     { id: "question", label: "Question" },
     { id: "story", label: "Story" },
     { id: "explore", label: "Explore" },
     theory ? { id: "theory", label: "Theory" } : null,
+    deeper ? { id: "deeper", label: "Going deeper" } : null,
   ].filter((s) => s !== null);
   return (
     <article className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-6">
@@ -91,6 +93,7 @@ export function ConceptShell({ meta, theory, children }: { meta: ConceptMeta; th
       </section>
       {children}
       {theory}
+      {deeper}
       <footer className="grid gap-6 border-t border-border pt-6 sm:grid-cols-2">
         <LinkList title="Prerequisites" links={resolveLinks(meta.prerequisites)} />
         <LinkList title="Next" links={resolveLinks(meta.next)} />

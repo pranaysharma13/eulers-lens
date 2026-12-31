@@ -2,7 +2,7 @@
 
 # Euler's Lens
 
-An interactive web app that makes math concepts easy to understand by letting you *see* and *play with* them, from fractions to Fourier series. Each concept is **one scroll page**: a question, a scroll-driven **Story**, a free-play **Explore** section and a **Theory** section (see "Teaching format" below).
+An interactive web app that makes math concepts easy to understand by letting you *see* and *play with* them, from fractions to Fourier series. Each concept is **one scroll page**: a question, a scroll-driven **Story**, a free-play **Explore** section, a **Theory** section and, on some pages, an optional **Going deeper** section (see "Teaching format" below).
 
 Display name: **Euler's Lens** (with apostrophe). Package/folder/repo name: `eulers-lens`.
 
@@ -71,7 +71,7 @@ src/
     ConceptShell.tsx              # concept page layout: header, "On this page", question, story/Explore, Theory, links
     ConceptPlayground.tsx         # owns the story state and the Explore state
     story/                        # Story (sticky stage + beats), Explore (lazy), Predict
-    theory/                       # TheorySection (server) + ShowInExplore (client island)
+    theory/                       # TheorySection and GoingDeeper (server), their shared pieces (kit), ShowInExplore and WhenSeen (client islands)
     HelixScene.tsx                # the helix with its three shadows, shared by the landing page and Euler's formula
     surface/                      # Surface3D: any surface z = f(x, y) as level layers (3D block or contour map, lib/surface.ts), plus arrows, texts and the turn area
     field/                        # Vector fields: the map in its frame, arrows whose length counts, routes with direction marks, a paddle wheel, dots to drag (math in lib/field.ts)
@@ -116,12 +116,13 @@ Principles:
 
 Full spec: `teaching-format-spec.md` (project files). Guiding principle: visitors leave with a deep, intuitive understanding that lasts, and the page is genuinely interesting to use.
 
-- **Page order:** header (level, title, intuition, "On this page") → **the question** (`meta.hook`) → **Story** → **Explore** → **Theory** (`theory.tsx`) → prerequisites / next. No tabs.
+- **Page order:** header (level, title, intuition, "On this page") → **the question** (`meta.hook`) → **Story** → **Explore** → **Theory** (`theory.tsx`) → **Going deeper** (optional, closed) → prerequisites / next. No tabs.
 - **Hook:** plain text, 1–2 short sentences ending in "?". Concrete (a number to find, a yes/no to settle), never "What is X?". The story answers it, and Theory opens with "Back to the question" giving the exact answer. Keep formulas out of it (it is set in the serif).
 - **Story:** the steps are beats beside a sticky stage. A beat activates when it crosses the activation line (50% of the screen on desktop, 70% on phones) and runs `goTo(i)`; scroll never scrubs. The step bar, ← → and Tab/click into a beat do the same. Every beat shows its own controls (inactive ones faded and inert) and its "What to notice" with its end state. No readouts table in the story; it lives in Explore. Phones (< 1024 px) pin the stage at ~40% of the screen; a concept whose visual can't fit sets `meta.phoneStory: "stepper"`.
 - **Beat style:** one idea per beat, 40–90 words; concrete before abstract; often open with a small question; at least one **predict-then-see** beat (`<Predict>`); formulas only after the picture has shown the idea; the last beat leads into the answer. Use "you", short sentences, define each term on first use, no filler or hype.
 - **Explore:** mounts lazily near the viewport. 1–3 `challenges` with exact `check(state)` (compare on the control grid); a ✓ appears the moment the state meets the goal. Nothing saved, no points or badges.
-- **Theory:** answer, definition (color-linked KaTeX), why (proof or derivation; `collapsed` when longer than ~120 words), 2–3 worked examples (optional `sandbox` state → "Show in Explore"), 2–4 pitfalls, 2–3 check-yourself questions in `<details>`. 300–600 words. Server-rendered only, through `src/lib/concepts/theories.ts`. Every statement says its scope; static numbers use "=" only when exact.
+- **Theory:** answer, definition (color-linked KaTeX), why (proof or derivation; `collapsed` when longer than ~120 words), 2–3 worked examples (optional `sandbox` state → "Show in Explore"), 2–4 pitfalls (5 when a page truly needs it), 2–3 check-yourself questions in `<details>`. 300–600 words. Server-rendered only, through `src/lib/concepts/theories.ts`. Every statement says its scope; static numbers use "=" only when exact.
+- **Going deeper** (`deeper` in `theory.tsx`, optional): one closed `<details>` below Theory for readers who want to use the idea themselves. 1–2 short methods, 4–6 practice questions with hidden full answers, and an optional aside (one surprising idea, with a small picture only where it helps). Nothing in the story, Explore or Theory may depend on it, and it never repeats Theory. Server-rendered; the code of an interactive aside loads through `WhenSeen` only once it is open and near the screen.
 - **Originality:** all writing is original. Books and courses (including 3Blue1Brown) are references for accuracy and scope only: no copied or closely paraphrased text, examples or sequences, and no imitation of their visual style. Books never go into the repo. No invented facts, names or dates.
 
 ## Definition of done (for any phase)
@@ -157,3 +158,4 @@ Full spec: `teaching-format-spec.md` (project files). Guiding principle: visitor
 - [x] Phase 5: advanced (sine waves, complex numbers, Euler's formula, Fourier, slope fields, the gradient, gradient descent)
 - [x] Phase F: numbers, equations and growth (`docs/phases/phase-f.md`): negative numbers, fractions, solving equations, exponential growth, logarithms
 - [x] Phase 6: multivariable calculus (`docs/phases/phase-6.md`): tangent planes, the chain rule, summits, valleys and passes, Lagrange multipliers, double integrals, vector fields, divergence and curl, Green's theorem
+- [ ] Phase R, stage 2: deeper calculus (`docs/phases/phase-r-calculus.md`), four PRs. C1 ("Going deeper", limits, continuity, the derivative) is built; C2–C4 add six pages

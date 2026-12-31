@@ -9,6 +9,7 @@ Every concept is one scroll page:
 - **The story**: short steps you scroll through beside a visual that stays in view and changes as you read. Each step has one idea, one instruction and a "What to notice" line, and at least one step asks you to predict before you see.
 - **Explore**: every control unlocked, with live numeric readouts, a Reset button and small challenges.
 - **Theory**: the answer, a definition, why it works, worked examples, common pitfalls and check-yourself questions.
+- **Going deeper** (limits, continuity and the derivative so far): an optional, closed section with methods, practice questions with full answers, and a surprising aside.
 - **Color-linked formulas**: the same color means the same thing in the picture and in the formula.
 - **Links** to the concept's prerequisites and to what comes next.
 
@@ -118,7 +119,7 @@ src/
       steps.tsx                 # the story steps
       Sandbox.tsx               # the Explore layout around the same Visual
       challenges.ts             # optional Explore challenges
-      theory.tsx                # optional Theory section (rendered on the server only)
+      theory.tsx                # optional Theory section, with an optional Going deeper part (rendered on the server only)
       glyph.tsx                 # optional small drawing for its library card
       index.tsx                 # exports the concept definition
   components/                   # shared UI: page shell, story and Explore, Theory, Formula (KaTeX), controls, landing, library
@@ -155,3 +156,4 @@ Use colors only through the names in `src/lib/palette.ts`, and show live numbers
 | 5 | Advanced: sine waves, complex numbers, Euler's formula, Fourier series, slope fields, the gradient, gradient descent | Done |
 | F | More foundations and algebra: negative numbers, fractions, solving equations, exponential growth, logarithms | Done |
 | 6 | Multivariable calculus: tangent planes, the chain rule, summits and passes, Lagrange multipliers, double integrals, vector fields, divergence and curl, Green's theorem | Done |
+| R | Deeper calculus: a "Going deeper" section on every calculus page, plus derivative rules, slopes of eˣ, ln x and sin x, highest and lowest points, the mean value theorem, substitution and by parts, endless regions | In progress |

@@ -1,18 +1,6 @@
-import type { ReactNode } from "react";
 import type { ConceptTheory } from "@/lib/concepts/types";
+import { Block, DETAILS, QuestionList } from "./kit";
 import { ShowInExplore } from "./ShowInExplore";
-
-function Block({ title, children, testId }: { title: string; children: ReactNode; testId?: string }) {
-  return (
-    <div className="flex flex-col gap-3" data-testid={testId}>
-      <h3 className="el-label">{title}</h3>
-      {children}
-    </div>
-  );
-}
-
-const DETAILS =
-  "group rounded-lg border border-border bg-surface open:pb-4 [&>summary]:flex [&>summary]:min-h-11 [&>summary]:cursor-pointer [&>summary]:items-center [&>summary]:gap-2 [&>summary]:px-4 [&>summary]:text-sm [&>summary]:font-medium";
 
 /**
  * The Theory section. A Server Component: its text is in the prerendered HTML and in no client chunk.
@@ -85,20 +73,7 @@ export function TheorySection({ slug, theory }: { slug: string; theory: ConceptT
 
         {check && check.length > 0 && (
           <Block title="Check yourself" testId="theory-check">
-            <ol className="flex flex-col gap-3">
-              {check.map((q, i) => (
-                <li key={i} className="flex flex-col gap-2">
-                  <div>
-                    <span className="font-medium">{i + 1}. </span>
-                    {q.question}
-                  </div>
-                  <details className={DETAILS} data-testid={`check-${i}`}>
-                    <summary>Show the answer</summary>
-                    <div className="space-y-2 px-4">{q.answer}</div>
-                  </details>
-                </li>
-              ))}
-            </ol>
+            <QuestionList items={check} testId="check" />
           </Block>
         )}
       </div>

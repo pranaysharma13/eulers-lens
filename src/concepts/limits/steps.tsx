@@ -2,7 +2,7 @@ import { Formula } from "@/components/Formula";
 import { Predict } from "@/components/story/Predict";
 import type { GuidedStep } from "@/lib/concepts/types";
 import { fmt, rel } from "@/lib/format";
-import { LIM_FUNCTIONS, type LimitControl, type LimitState } from "./math";
+import { LIM_FUNCTIONS, staysBeyond, type LimitControl, type LimitState } from "./math";
 import { limitTex } from "./Readouts";
 
 type Step = GuidedStep<LimitState, LimitControl, keyof LimitState>;
@@ -162,13 +162,42 @@ export const steps: readonly Step[] = [
     controls: ["point", "approach"],
   },
   {
+    id: "far-out",
+    title: "Far out",
+    body: (
+      <>
+        <p>
+          x can also run off to the right without end. Take <Formula tex="f(x) = \frac{2x^2 + x}{x^2 + 1}" />. When x is large,
+          the squares outweigh everything else, so f(x) is close to 2x²/x² = 2. To say it exactly, pick a tolerance ε and shade
+          the band from 2 − ε to 2 + ε. The limit is 2 because, however thin the band, the graph stays inside it for good
+          beyond some x.
+        </p>
+        <Formula display tex={(c) => limitTex("far", c)} />
+      </>
+    ),
+    instruction: "Watch x run out to 20, then drag it back. How soon is “beyond x” good enough?",
+    notice: (s) => (
+      <span data-testid="notice-live">
+        The graph crosses 2 at x = 2, climbs to about 2.118 and sinks back toward 2. Entering the band is not enough: it has to
+        stay. Right now x {rel(s.x)} {n(s.x)}, and beyond it the graph{" "}
+        {staysBeyond(s.x, s.eps) ? "never leaves the band" : "is still outside the band somewhere"} <span className="whitespace-nowrap">(ε {rel(s.eps)} {n(s.eps)})</span>.
+      </span>
+    ),
+    enter: [
+      { to: { ...BASE, fn: "far", x: 0, eps: 0.05, showEpsDelta: true } },
+      { to: { x: 20 }, durationMs: 4500 },
+    ],
+    controls: ["point"],
+  },
+  {
     id: "epsilon-delta",
     title: "What “closes in” means",
     body: (
       <p>
-        Back to the question. Choose any tolerance ε and draw the band from 2 − ε to 2 + ε. The limit is 2 because some
-        window around 1, from 1 − δ to 1 + δ but leaving out 1 itself, keeps the whole graph inside the band, however thin
-        you make it. Here δ = ε always works, because |f(x) − 2| = |x − 1|.
+        Back to the question, with the same kind of band around 2. Think of a game: someone names a tolerance ε, and you
+        answer with a window around 1, from 1 − δ to 1 + δ but leaving out 1 itself, that keeps the whole graph inside the
+        band. If you have an answer to every ε, however small, the limit is 2. Here δ = ε always works, because |f(x) − 2| =
+        |x − 1|.
       </p>
     ),
     instruction: "Make ε smaller with the slider, then drag x inside the window.",
