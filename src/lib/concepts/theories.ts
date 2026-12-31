@@ -13,6 +13,8 @@ import { theory as coordinatePlane } from "@/concepts/coordinate-plane/theory";
 import { theory as counting } from "@/concepts/counting/theory";
 import { theory as criticalPoints } from "@/concepts/critical-points/theory";
 import { theory as derivative } from "@/concepts/derivative/theory";
+import { theory as derivativeRules } from "@/concepts/derivative-rules/theory";
+import { theory as derivativesExpLogSin } from "@/concepts/derivatives-exp-log-sin/theory";
 import { theory as determinant } from "@/concepts/determinant/theory";
 import { theory as divergenceCurl } from "@/concepts/divergence-curl/theory";
 import { theory as dotProduct } from "@/concepts/dot-product/theory";
@@ -56,6 +58,8 @@ export const THEORIES: Partial<Record<RegisteredSlug, ConceptTheory<unknown>>> =
   limits,
   continuity,
   derivative,
+  "derivative-rules": derivativeRules,
+  "derivatives-exp-log-sin": derivativesExpLogSin,
   "integral-as-area": integralAsArea,
   "fundamental-theorem": fundamentalTheorem,
 

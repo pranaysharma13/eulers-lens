@@ -17,6 +17,21 @@ The build plan for PR C1 ("Going deeper", limits, continuity, the derivative) wa
 - **Sentences that link to "Slopes of eˣ, ln x and sin x"** (derivative step 8, the limits aside), and the one on the tangent planes page, come with PR C2, when there is a page to link to. The links at the bottom of a page are in, and say "coming soon" until then.
 - **The toggle on the limits page** is now called "ε band and window", because the far-out graph has a band but no δ.
 
+## Changes made while building PR C2
+
+The build plan for PR C2 (derivative rules; slopes of eˣ, ln x and sin x) was approved on 2026-12-31 with these changes to the spec below. Where the two differ, this list is right.
+
+- **The 45° question says "climb".** The graph of (1/e)ˣ also crosses (0, 1) at 45°, but going down. For "climb", e is the only answer.
+- **Rules, order:** the guess comes second, before any change is shown.
+- **Rules, step length:** the change starts at ten days, drawn to scale (+$200, −$120, corner −$40), then 5 days, 1 day, 0.1 days: +4, +6, +7.60 and +7.96 dollars per day, heading to 8.
+- **The wrong rule f′g′** is the corner of a step of exactly one day. For h days the corner is −0.40 · h² dollars. The step says so, and that the units don't fit.
+- **Rules, examples and pitfalls:** syrup in water, x/(x + 4), replaces 1/(x² + 1). The number whose slope is 0 is 5³; e² is on the slopes page.
+- **Rules, Explore:** x³ is one of the functions. The second challenge is "put x where the slope of x² · x³ is exactly 5".
+- **Slope of sin x:** proved from the circle. Between two moments the tip rises by exactly 2 sin(h/2) · cos(x + h/2), so only sin u / u → 1 is needed. The step shows the turning tip and sin; cos and degrees are in Theory.
+- **"Going deeper"** for both pages (the spec has none): which rule comes first, growth in percent, four kinds of powers, slopes by mirroring; asides on the slope of a disk's area and on e^π against π^e.
+- **Limits, "Far out":** the picture now shows the heights near 2 only, starting at 1.4, so that the bump above the band can be seen. The point you drag sits on that lower edge, the picture says how high it is, and x starts at 1.
+- While building: the straight line among the functions is 4 − x, and the base has two buttons that move it by 0.01, because a slider with 981 stops is hard to set exactly on a phone. A moving base that is being rounded is called b.
+
 Rules kept from the plan:
 - Books are private references. Every example below is our own or a generic one, and none copies a book's text, problem or figure.
 - Every number was worked out again in Python (sympy), not taken from the notes.

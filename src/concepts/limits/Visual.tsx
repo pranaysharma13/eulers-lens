@@ -1,11 +1,11 @@
 "use client";
 
-import { Coordinates, Line, MovablePoint, Plot, Point, Polygon, Text } from "mafs";
+import { Coordinates, Line, MovablePoint, Plot, Point, Polygon, Text, useTransformContext, vec } from "mafs";
 import { MafsFrame } from "@/components/MafsFrame";
 import type { ConceptViewProps } from "@/lib/concepts/types";
 import { fmt } from "@/lib/format";
 import { cssVar, type PaletteName } from "@/lib/palette";
-import { LIM_FUNCTIONS, bandCenter, clamp, exactDelta, snapX, tableRows, type LimFnId, type LimitControl, type LimitState } from "./math";
+import { FAR_ENTERS, LIM_FUNCTIONS, bandCenter, clamp, exactDelta, snapX, tableRows, type LimFn, type LimFnId, type LimitControl, type LimitState } from "./math";
 
 /** An open circle: a value the graph approaches but never takes. */
 const open = (color: PaletteName) => ({ r: 5.5, style: { fill: "var(--el-surface)", stroke: cssVar(color), strokeWidth: 2.5 } });
@@ -26,7 +26,7 @@ function Curve({ fn }: { fn: LimFnId }) {
       </>
     );
   }
-  if (s.kind === "far") return <Plot.OfX y={s.f} domain={[x0, x1]} color={color} weight={3} />;
+  if (s.kind === "far") return <Plot.OfX y={s.f} domain={[FAR_ENTERS, x1]} color={color} weight={3} />;
   // Never sample x = c. For 1/x², stop where the curve leaves the view (clipped plot).
   const gap = fn === "blowup" ? 1 / Math.sqrt(s.viewBox.y[1] + 1) : 1e-9;
   return (
@@ -35,6 +35,36 @@ function Curve({ fn }: { fn: LimFnId }) {
       <Plot.OfX y={s.f} domain={[s.c + gap, x1]} color={color} weight={3} />
       {s.kind === "limit" && s.L !== null && <Point x={s.c} y={s.L} color={color} svgCircleProps={open("curve")} />}
     </>
+  );
+}
+
+/** The x-axis numbers on the lower edge of a picture that doesn't reach down to 0, and a note that says so. */
+function Floor({ y, view, every, heights }: { y: number; view: LimFn["viewBox"]; every: number; heights: number }) {
+  const { viewTransform } = useTransformContext();
+  const at = (x: number, h = y) => vec.transform([x, h], viewTransform);
+  const upTo = (v: number, step: number) => Array.from({ length: Math.floor(v / step) }, (_, i) => (i + 1) * step);
+  const [right, base] = at(view.x[1]);
+  const text = { fontSize: 13, dominantBaseline: "central" as const, className: "mafs-shadow", style: { fill: "var(--mafs-origin-color)" }, pointerEvents: "none" as const };
+  return (
+    <g data-testid="floor">
+      <line x1={at(view.x[0])[0]} x2={right} y1={base} y2={base} style={{ stroke: "var(--mafs-origin-color)", strokeWidth: 1.75 }} />
+      {upTo(view.x[1], every).map((m) => (
+        <text key={m} x={at(m)[0]} y={base + 10} textAnchor="middle" {...text}>
+          {m}
+        </text>
+      ))}
+      {/* Left of the axis, where the graph never is. */}
+      {upTo(view.y[1], heights)
+        .filter((h) => h > y)
+        .map((h) => (
+          <text key={`h${h}`} x={at(0)[0] - 5} y={at(0, h)[1]} textAnchor="end" {...text}>
+            {h}
+          </text>
+        ))}
+      <text x={at(9.5)[0]} y={base - 12} textAnchor="middle" {...text}>
+        {`this line is at height ${y}, not 0`}
+      </text>
+    </g>
   );
 }
 
@@ -93,6 +123,9 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<LimitState
   const yShown = clamp(fx, y0, y1);
   const center = bandCenter(state.fn);
   const far = spec.kind === "far";
+  const floor = spec.floor ?? 0;
+  // Where the shaded areas start: a picture with a floor keeps the room below it for the numbers of the x-axis.
+  const low = spec.floor ?? y0;
   const showBand = state.showEpsDelta && center !== null;
   const delta = exactDelta(state.fn, eps);
   // For the jump, the window uses δ = |x − c|: drag x toward c to shrink it.
@@ -111,27 +144,33 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<LimitState
     const edge = center - eps;
     return Math.abs(y - edge) < 0.045 * ySpan ? edge - 0.045 * ySpan : y;
   })();
+  // A band wider than the picture is cut off, without a dashed edge where it only leaves the view.
+  const bandLow = center === null ? 0 : far ? Math.max(low, center - eps) : center - eps;
+  const bandHigh = center === null ? 0 : far ? Math.min(y1, center + eps) : center + eps;
+  const bandEdges = center === null ? [] : [center - eps, center + eps].filter((y) => !far || (y > low && y < y1));
   const levelLabel = far ? ({ x: 0.015 * xSpan, attach: "e" } as const) : ({ x: x1 - 0.01 * xSpan, attach: "w" } as const);
 
   return (
     <div className="flex flex-col gap-3">
-      <MafsFrame viewBox={viewBox} ratio={0.75} maxHeight={460} label={far ? `Graph of f(x) = ${spec.label} from x = 0 to x = 20` : `Graph of f(x) = ${spec.label} near x = ${c}`} testId="limit-main">
-        <Coordinates.Cartesian xAxis={{ lines: spec.xStep }} yAxis={{ lines: spec.yStep }} />
+      <MafsFrame viewBox={viewBox} ratio={0.75} maxHeight={460} label={far ? `Graph of f(x) = ${spec.label} from x = 1 to x = 20, heights from ${floor} to ${y1}` : `Graph of f(x) = ${spec.label} near x = ${c}`} testId="limit-main">
+        <Coordinates.Cartesian xAxis={{ lines: spec.xStep }} yAxis={far ? { lines: spec.yStep, labels: () => "" } : { lines: spec.yStep }} />
         {showBand && center !== null && (
           <>
             <Polygon
               points={[
-                [x0, center - eps],
-                [x1, center - eps],
-                [x1, center + eps],
-                [x0, center + eps],
+                [x0, bandLow],
+                [x1, bandLow],
+                [x1, bandHigh],
+                [x0, bandHigh],
               ]}
               color={cssVar("limit")}
               fillOpacity={0.14}
-              weight={1.5}
-              strokeStyle="dashed"
+              weight={0}
             />
-            <Text x={levelLabel.x} y={center + eps + 0.06 * ySpan} attach={levelLabel.attach} color={cssVar("limit")} size={14}>
+            {bandEdges.map((y) => (
+              <Line.Segment key={y} point1={[x0, y]} point2={[x1, y]} color={cssVar("limit")} style="dashed" weight={1.5} />
+            ))}
+            <Text x={levelLabel.x} y={far ? Math.min(center + eps, y1 - 0.12 * ySpan) + 0.06 * ySpan : center + eps + 0.06 * ySpan} attach={levelLabel.attach} color={cssVar("limit")} size={14}>
               {spec.kind === "jump" ? "0 ± ε" : "L ± ε"}
             </Text>
           </>
@@ -160,8 +199,8 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<LimitState
             {/* The window for x → ∞: everything beyond x. */}
             <Polygon
               points={[
-                [x, y0],
-                [x1, y0],
+                [x, low],
+                [x1, low],
                 [x1, y1],
                 [x, y1],
               ]}
@@ -169,9 +208,10 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<LimitState
               fillOpacity={0.1}
               weight={0}
             />
-            <Line.Segment point1={[x, y0]} point2={[x, y1]} color={cssVar("input")} style="dashed" weight={1.5} />
+            <Line.Segment point1={[x, low]} point2={[x, y1]} color={cssVar("input")} style="dashed" weight={1.5} />
           </>
         )}
+        {far && <Floor y={floor} view={spec.viewBox} every={spec.xStep} heights={spec.yStep} />}
         {!showBand && (spec.kind === "limit" || far) && spec.L !== null && (
           <>
             <Line.Segment point1={[x0, spec.L]} point2={[x1, spec.L]} color={cssVar("limit")} opacity={0.6} style="dashed" weight={1.5} />
@@ -192,7 +232,7 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<LimitState
         <Curve fn={state.fn} />
 
         {/* Guide lines from the x-axis up to (x, f(x)) and across to the y-axis */}
-        <Line.Segment point1={[x, 0]} point2={[x, yShown]} color={cssVar("input")} style="dashed" weight={2} />
+        <Line.Segment point1={[x, floor]} point2={[x, yShown]} color={cssVar("input")} style="dashed" weight={2} />
         {!offTop && <Line.Segment point1={[0, fx]} point2={[x, fx]} color={cssVar("output")} style="dashed" weight={2} />}
         {offTop ? (
           <Text x={x} y={y1 - 0.06 * ySpan} attach={x < c ? "w" : "e"} attachDistance={8} color={cssVar("output")} size={14}>
@@ -210,13 +250,13 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<LimitState
         )}
         {canDrag ? (
           <MovablePoint
-            point={[x, 0]}
+            point={[x, floor]}
             color={cssVar("input")}
-            constrain={([px]) => [snapX(state.fn, px, x), 0]}
+            constrain={([px]) => [snapX(state.fn, px, x), floor]}
             onMove={([px]) => update({ x: snapX(state.fn, px, x) })}
           />
         ) : (
-          <Point x={x} y={0} color={cssVar("input")} />
+          <Point x={x} y={floor} color={cssVar("input")} />
         )}
       </MafsFrame>
       {state.showTable && <LimitTable fn={state.fn} />}

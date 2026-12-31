@@ -28,7 +28,11 @@ export default function StripPicture() {
     <div className="flex flex-col gap-3" data-testid="strip-picture" data-heights={JSON.stringify(heights)}>
       <div className="mx-auto w-full max-w-md">
         <MafsFrame viewBox={VIEW} ratio={1} maxHeight={448} label="Where each point of the strip was, across, and where it is now, up" testId="strip-main">
-          <Coordinates.Cartesian xAxis={{ lines: 0.25 }} yAxis={{ lines: 0.25 }} />
+          <Coordinates.Cartesian xAxis={{ lines: 0.25 }} yAxis={{ lines: 0.25, labels: () => "" }} />
+          {/* The heights go to the left of the axis, where the strip never is. */}
+          {STRIP_AT.slice(1).map((y) => (
+            <Label key={y} at={[0, y]} text={String(y)} color="curve" attach="w" dist={7} size={13} />
+          ))}
           <Line.Segment point1={[0, 0]} point2={[1, 1]} color={cssVar("input")} style="dashed" weight={2} />
           {STRIP_AT.slice(1).map((x, i) => (
             <Line.Segment key={x} point1={[STRIP_AT[i], heights[i]]} point2={[x, heights[i + 1]]} color={cssVar("curve")} weight={3} />
@@ -47,7 +51,7 @@ export default function StripPicture() {
             view={VIEW}
             points={STRIP_AT.map((x, i) => [x, heights[i]])}
             segments={STRIP_AT.slice(1).map((x, i) => [[STRIP_AT[i], heights[i]], [x, heights[i + 1]]] as const)}
-            ticks={{ x: 0.25, y: 0.25 }}
+            ticks={{ x: 0.25, y: 10 }}
             items={fixed.map(([a, b]) => ({ at: [(a + b) / 2, (a + b) / 2], text: "didn’t move", color: "limit" as const, attach: "se" as const, gap: 12, optional: true, solid: true }))}
           />
           <Label at={[0.62, 1.05]} text="up: where it is now (m)" color="output" />
