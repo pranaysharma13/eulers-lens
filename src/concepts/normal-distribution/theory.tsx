@@ -24,7 +24,11 @@ export const theory: ConceptTheory<NormalState> = {
       <Formula display tex={(c) => `${c("curve", "f(x)")} = \\frac{1}{${c("vector", "\\sigma")}\\sqrt{2\\pi}}\\, e^{-(x - ${c("output", "\\mu")})^2 / (2${c("vector", "\\sigma")}^2)}.`} />
       <p>
         The factor in front makes the whole area exactly 1. We state that here without a proof. No formula built from the usual functions gives the
-        areas, so they are computed numerically. For every normal curve,
+        areas, so they are computed numerically. The tails go on forever, and still{" "}
+        <Link href="/concepts/improper-integrals" className="underline underline-offset-4">
+          their area is finite
+        </Link>
+        . For every normal curve,
       </p>
       <ul className="list-disc space-y-1 pl-5">
         <li>≈ 68.27% lies within 1 standard deviation of the mean,</li>
@@ -52,7 +56,11 @@ export const theory: ConceptTheory<NormalState> = {
         </p>
         <Formula display tex={(c) => `${c("curve", "f(x)")} = \\frac{1}{${c("vector", "\\sigma")}} \\cdot \\frac{1}{\\sqrt{2\\pi}} e^{-z^2/2} = \\frac{${c("curve", "\\varphi(z)")}}{${c("vector", "\\sigma")}}.`} />
         <p>
-          On the z scale the strip is σ times taller. Its area is the same, f(x) dx = φ(z) dz, and that holds for every strip. Adding them up,
+          On the z scale the strip is σ times taller. Its area is the same, f(x) dx = φ(z) dz, and that holds for every strip. (This is a{" "}
+          <Link href="/concepts/substitution-and-parts" className="underline underline-offset-4">
+            substitution
+          </Link>
+          .) Adding them up,
         </p>
         <Formula display tex={(c) => `${c("area", "P(a \\le X \\le b)")} = \\int_{(a-\\mu)/\\sigma}^{(b-\\mu)/\\sigma} ${c("curve", "\\varphi(z)")}\\,dz.`} />
         <p>

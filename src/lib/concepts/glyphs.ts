@@ -31,6 +31,7 @@ import { Glyph as fundamentalTheorem } from "@/concepts/fundamental-theorem/glyp
 import { Glyph as gradient } from "@/concepts/gradient/glyph";
 import { Glyph as gradientDescent } from "@/concepts/gradient-descent/glyph";
 import { Glyph as greensTheorem } from "@/concepts/greens-theorem/glyph";
+import { Glyph as improperIntegrals } from "@/concepts/improper-integrals/glyph";
 import { Glyph as integralAsArea } from "@/concepts/integral-as-area/glyph";
 import { Glyph as lagrangeMultipliers } from "@/concepts/lagrange-multipliers/glyph";
 import { Glyph as limits } from "@/concepts/limits/glyph";
@@ -50,6 +51,7 @@ import { Glyph as slope } from "@/concepts/slope/glyph";
 import { Glyph as slopeFields } from "@/concepts/slope-fields/glyph";
 import { Glyph as solvingEquations } from "@/concepts/solving-equations/glyph";
 import { Glyph as spread } from "@/concepts/spread/glyph";
+import { Glyph as substitutionAndParts } from "@/concepts/substitution-and-parts/glyph";
 import { Glyph as tangentPlane } from "@/concepts/tangent-plane/glyph";
 import { Glyph as unitCircle } from "@/concepts/unit-circle/glyph";
 import { Glyph as vectorFields } from "@/concepts/vector-fields/glyph";
@@ -76,6 +78,8 @@ const GLYPHS: Readonly<Record<string, GlyphComponent>> = {
   "mean-value-theorem": meanValueTheorem,
   "integral-as-area": integralAsArea,
   "fundamental-theorem": fundamentalTheorem,
+  "substitution-and-parts": substitutionAndParts,
+  "improper-integrals": improperIntegrals,
   vectors,
   "dot-product": dotProduct,
   "matrix-transformation": matrixTransformation,

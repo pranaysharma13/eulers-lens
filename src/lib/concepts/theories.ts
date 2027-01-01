@@ -30,6 +30,7 @@ import { theory as fundamentalTheorem } from "@/concepts/fundamental-theorem/the
 import { theory as gradient } from "@/concepts/gradient/theory";
 import { theory as gradientDescent } from "@/concepts/gradient-descent/theory";
 import { theory as greensTheorem } from "@/concepts/greens-theorem/theory";
+import { theory as improperIntegrals } from "@/concepts/improper-integrals/theory";
 import { theory as integralAsArea } from "@/concepts/integral-as-area/theory";
 import { theory as lagrangeMultipliers } from "@/concepts/lagrange-multipliers/theory";
 import { theory as limits } from "@/concepts/limits/theory";
@@ -49,6 +50,7 @@ import { theory as slope } from "@/concepts/slope/theory";
 import { theory as slopeFields } from "@/concepts/slope-fields/theory";
 import { theory as solvingEquations } from "@/concepts/solving-equations/theory";
 import { theory as spread } from "@/concepts/spread/theory";
+import { theory as substitutionAndParts } from "@/concepts/substitution-and-parts/theory";
 import { theory as tangentPlane } from "@/concepts/tangent-plane/theory";
 import { theory as unitCircle } from "@/concepts/unit-circle/theory";
 import { theory as vectorFields } from "@/concepts/vector-fields/theory";
@@ -66,6 +68,8 @@ export const THEORIES: Partial<Record<RegisteredSlug, ConceptTheory<unknown>>> =
   "mean-value-theorem": meanValueTheorem,
   "integral-as-area": integralAsArea,
   "fundamental-theorem": fundamentalTheorem,
+  "substitution-and-parts": substitutionAndParts,
+  "improper-integrals": improperIntegrals,
 
   // Phase 3b
   quadratics,

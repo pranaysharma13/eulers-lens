@@ -53,6 +53,22 @@ Rules kept from the plan:
 - Every number was worked out again in Python (sympy), not taken from the notes.
 - Where one of our live examples is too close to a common textbook example, this spec replaces it (Part B, "Replace").
 
+## Changes made while building PR C4
+
+The build plan for PR C4 (the integral as area; the fundamental theorem; substitution and by parts; endless regions) was approved on 2027-01-01 (UTC) with these changes to the spec below. Where the two differ, this list is right.
+
+- **Errors in the sums:** "doubling n halves the left error" is only approximate. For x² on [0, 2] the factor is ≈ 1.91 from n = 4 to 8. If f(a) = f(b), as for the sine arch, the left sum equals the trapezoid sum and its error falls to about a quarter. Explore shows the errors for n and 2n and the factor between them.
+- **The jumping antiderivative** is an hour hand: from 330° to 30° it reads −300°, but it turned 60°. It replaces arctan(1/x), a common textbook example.
+- **Fundamental theorem:** 3 examples and 3 challenges, as the format allows. eˣ on [0, 1] and "a rate of exactly 1" made room for the new ones, and √(1 + t³) moved to "Going deeper".
+- **Substitution, question:** a film of a running tap, played faster and faster. No formula in the question. The hump 3x² · sin(x³) comes later, as a surprise.
+- **"Each strip gets wider by the factor 3x²"** is wrong near 0, where the factor is below 1 (until x ≈ 0.577). The film starts in slow motion, and the page says so.
+- **By parts** is a crowd in front of closed doors. For everyone, arrival time + waiting time = 60 minutes.
+- **"When neither works"** is a pitfall in Theory with a link, since two other pages already cover e^(−x²).
+- **eˣ/(eˣ + 3) from 0 to ln 5** replaces 2x/(x² + 1) from 0 to 1, a common textbook exercise. Both are ln 2.
+- **Endless regions, question:** two snails and a leaf 10 m ahead. The speeds are 1/t and 1/t², with a clock that starts at hour 1.
+- **Challenge 3 on that page** is "the spike's area is exactly 4" (p = 0.75). The spec's challenge had no solution, so its ✓ could never appear. Its question is now a check-yourself question.
+- **"Going deeper"** for both new pages (the spec has none): choosing u, when the same area comes back, cutting a tail off safely, by parts on an endless stretch; asides on a film played backward and on a snail that is slower still.
+
 ## 1. What this spec does
 
 Three things, one level:

@@ -5,14 +5,15 @@ import { Slider } from "@/components/controls/Slider";
 import { Toggle } from "@/components/controls/Toggle";
 import type { ConceptViewProps } from "@/lib/concepts/types";
 import { cssVar, type PaletteName } from "@/lib/palette";
-import { DX_RANGE, FTC_FN_IDS, FTC_FUNCTIONS, type FtcControl, type FtcState } from "./math";
+import { C_RANGE, C_STEP, DX_RANGE, FTC_FN_IDS, FTC_FUNCTIONS, type FtcControl, type FtcState } from "./math";
 
 const FN_OPTIONS = FTC_FN_IDS.map((id) => ({ value: id, label: `f(x) = ${FTC_FUNCTIONS[id].label}` }));
 
-const TOGGLES: readonly (readonly [FtcControl, "showStrip" | "showTangent" | "showTrace", string, PaletteName])[] = [
+const TOGGLES: readonly (readonly [FtcControl, "showStrip" | "showTangent" | "showTrace" | "showStack", string, PaletteName])[] = [
   ["strip", "showStrip", "Thin strip", "area"],
   ["tangent", "showTangent", "Tangent to A", "slope"],
   ["trace", "showTrace", "Trace A(x)", "area"],
+  ["stack", "showStack", "+ C: every antiderivative", "secant"],
 ];
 
 export function Controls({
@@ -64,6 +65,9 @@ export function Controls({
           testId={`toggle-${c}`}
         />
       ))}
+      {state.showStack && isEnabled("stack") && (
+        <Slider label="C" value={state.C} min={C_RANGE[0]} max={C_RANGE[1]} step={C_STEP} onChange={(C) => update({ C })} testId="c-slider" />
+      )}
     </section>
   );
 }

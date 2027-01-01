@@ -32,6 +32,12 @@ export function Readouts({ state }: { state: FtcState }) {
         <Readout label="slope of A at x (numerical)" value={slope} color="slope" estimate testId="ro-slope" />
         <Readout label="f(x)" value={fx} color="output" testId="ro-fx" />
       </dl>
+      {state.showStack && (
+        <dl className="rounded-md bg-bg px-3 py-2" data-testid="ro-stack">
+          <Readout label="F(x) + C" value={spec.F(x) + state.C} color="secant" testId="ro-FC" />
+          <Readout label="(F(x) + C) − (F(a) + C)" value={A} color="area" testId="ro-FCdiff" />
+        </dl>
+      )}
       <p className="text-xs text-muted" data-testid="ro-slope-note">
         The slope of A is estimated from A alone by a central difference, (A(x + h) − A(x − h)) / 2h with h = {SLOPE_H}, so it is
         always shown with ≈. It agrees closely with f(x), as A′(x) = f(x) predicts.

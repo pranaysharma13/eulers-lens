@@ -1,7 +1,7 @@
 import { Formula, type ColorFn } from "@/components/Formula";
 import { Readout } from "@/components/Readout";
 import { fmt, rel, texNum, texRel } from "@/lib/format";
-import { INT_FUNCTIONS, RULES, boundSymbol, boxOf, dxOf, exactIntegral, isDefaultInterval, riemannSum, type IntegralState } from "./math";
+import { INT_FUNCTIONS, RULES, averageOf, boundSymbol, boxOf, dxOf, errorsOf, exactIntegral, isDefaultInterval, riemannSum, type IntegralState } from "./math";
 
 /** The definition, color-linked: Δx and dx (input), f (output), the integral (area). */
 export const limitDefinitionTex = (c: ColorFn) =>
@@ -36,6 +36,8 @@ export function Readouts({ state }: { state: IntegralState }) {
   const dx = dxOf(a, b, n);
   const sum = riemannSum(state.fn, a, b, n, rule);
   const exact = exactIntegral(state.fn, a, b);
+  const { two, factor } = errorsOf(state);
+  const average = averageOf(state.fn, a, b);
   const ruleLabel = RULES.find((r) => r.id === rule)?.label ?? rule;
 
   return (
@@ -47,13 +49,20 @@ export function Readouts({ state }: { state: IntegralState }) {
         a {boundText(a)}, b {boundText(b)}
       </p>
       <dl className="divide-y divide-border">
-        <Readout label="n (rectangles)" value={n} testId="ro-n" />
+        <Readout label={rule === "trap" ? "n (trapezoids)" : "n (rectangles)"} value={n} testId="ro-n" />
         <Readout label="Δx = (b − a)/n" value={dx} color="input" testId="ro-dx" />
-        <Readout label={`${ruleLabel} sum Σ f(xᵢ*)·Δx`} value={sum} color="output" testId="ro-sum" />
+        <Readout label={rule === "trap" ? "Trapezoid sum" : `${ruleLabel} sum Σ f(xᵢ*)·Δx`} value={sum} color="output" testId="ro-sum" />
         <Readout label="exact integral" value={exact} color="area" testId="ro-exact" />
         <Readout label="error = sum − exact" value={sum - exact} testId="ro-error" />
+        <Readout label={`error with 2n = ${2 * n}`} value={two} testId="ro-error2" />
+        {factor !== null && <Readout label="times smaller with 2n" value={factor} testId="ro-factor" />}
+        <Readout label="average height = exact ÷ (b − a)" value={average} testId="ro-average" />
         {state.showBox && <Readout label="box area" value={boxOf(state.fn, a, b).area} testId="ro-box" />}
       </dl>
+      <p className="text-xs text-muted">
+        Twice as many strips usually leave about a quarter of the error for midpoints and trapezoids. For left and right ends it is about half, if f(a)
+        and f(b) differ. If f(a) = f(b), the left, right and trapezoid sums are all the same.
+      </p>
       <div className="text-sm" data-testid="ro-exact-tex">
         <Formula display tex={`F(x) = ${spec.Ftex}`} />
         <Formula display tex={(c) => exactTex(state, c)} />

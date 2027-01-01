@@ -3,7 +3,7 @@ import { Predict } from "@/components/story/Predict";
 import type { GuidedStep } from "@/lib/concepts/types";
 import { fmt, rel } from "@/lib/format";
 import { INCREASE_N } from "./Controls";
-import { exactIntegral, riemannSum, type IntegralControl, type IntegralState } from "./math";
+import { exactIntegral, gapOf, riemannSum, type IntegralControl, type IntegralState } from "./math";
 import { limitDefinitionTex } from "./Readouts";
 
 type Step = GuidedStep<IntegralState, IntegralControl, keyof IntegralState>;
@@ -20,6 +20,9 @@ const BASE = {
   showRects: false,
   showExact: true,
   showBox: true,
+  showGap: false,
+  slide: 1,
+  showLevel: false,
 } as const satisfies IntegralState;
 
 /** "sum = 1.75" with the right = / ≈. */
@@ -90,6 +93,33 @@ export const steps: readonly Step[] = [
     ),
     enter: [{ to: { ...BASE, rule: "right", showRects: true } }],
     controls: [],
+  },
+  {
+    id: "gap",
+    title: "The gap is one rectangle",
+    body: (
+      <p>
+        How far apart are the two sums? Each strip has a small block between its low and its high rectangle. All four blocks are equally wide. So slide them
+        sideways into the last strip: they stack up to one column, as tall as the curve&rsquo;s whole rise, 4. With more strips the column gets thinner, but
+        never taller. Its area heads to 0, and the two sums have to meet.
+      </p>
+    ),
+    instruction: "Slide the blocks together, then use more rectangles.",
+    notice: (s) => {
+      const g = gapOf(s);
+      const size = `${rel(g.width) === "=" ? "" : "≈ "}${n(g.width)} wide`;
+      return (
+        <span data-testid="notice-live">
+          {s.slide === 1 ? `The column is ${size} and 4 tall` : `Every block is ${size}, and together they are 4 tall`}. So right sum − left sum {rel(g.area)}{" "}
+          {n(g.area)}.
+        </span>
+      );
+    },
+    enter: [
+      { to: { ...BASE, showRects: true, showGap: true, slide: 0 }, durationMs: 0, holdMs: 900 },
+      { to: { slide: 1 }, durationMs: 2200 },
+    ],
+    controls: ["slide", "n"],
   },
   {
     id: "midpoint-rectangles",
