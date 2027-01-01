@@ -127,7 +127,7 @@ function ShiftView({ state: s }: Props) {
         )}
         <Band g={g} y={y} from={start} to={Infinity} color="area" testId="iq-band" />
         <T x={g.X(Math.min(start + 2.2, 7))} y={y - 20 * k} size={13.5} color="area" bold testId="iq-left">
-          {together(`here is ${left}`)}
+          {`here is ${together(left)}`}
         </T>
       </g>
       <Foot>{s.d === 0 ? "x + 3 can be any number above 5" : "both sides move together, so the order stays"}</Foot>

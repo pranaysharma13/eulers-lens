@@ -99,7 +99,7 @@ export const steps: readonly Step[] = [
       </>
     ),
     instruction: "Change the number in front of x. What does 0.5 do?",
-    notice: (s) => live(`In ${formula({ ...s, base: "zigzag" }).replace(/^y [=≈] /, "")} the top is at x ${eq(1 / s.b)} and the graph ends at x ${eq(4 / s.b)}. The top is still 2 high.`),
+    notice: (s) => live(`In ${formula({ ...s, base: "zigzag" }).replace(/^y (= )?/, "")} the top is at x ${eq(1 / s.b)} and the graph ends at x ${eq(4 / s.b)}. The top is still 2 high.`),
     enter: [{ to: scene({ look: "squeeze" }), durationMs: 0, holdMs: 700 }, { to: { b: 2 }, durationMs: 1700 }],
     controls: ["b"],
   },

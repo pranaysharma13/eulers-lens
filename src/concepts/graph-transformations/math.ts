@@ -111,21 +111,23 @@ export function spot([x, y]: readonly [number, number]): string {
   return t.includes("≈") ? `≈ ${t.replace(/≈ /g, "")}` : t;
 }
 const term = (v: number) => (tidy(v) === 0 ? "" : ` ${v < 0 ? "−" : "+"} ${num(Math.abs(v))}`);
+/** A factor in front of something: "", "−", "2", "≈ 1.002". A rounded 1 leaves only its sign, "≈ ", because nobody writes 1x. */
+const factor = (v: number) => (v === 1 ? "" : v === -1 ? "−" : num(v).replace(/^(≈ −?)1$/, "$1"));
 /** What stands in the brackets: "x", "x − 3", "2x", "2(x − 3)", "−(x + 1)". */
 export function inside(b: number, h: number): string {
   const shift = term(-h);
-  const front = b === 1 ? "" : b === -1 ? "−" : num(b);
+  const front = factor(b);
   if (!shift) return `${front}x`;
   return front ? `${front}(x${shift})` : `x${shift}`;
 }
 /** "y = 2f(x − 1) + 3", "y ≈ −1.2346x²": the whole formula, with one sign for all of its numbers. */
 export function formula(s: Moves & Pick<MoveState, "base">): string {
   const u = inside(s.b, s.h);
-  const plain = u === "x";
+  const plain = u === "x" || u === "≈ x";
   const core = s.base === "parabola" ? (plain ? "x²" : `(${u})²`) : s.base === "vee" ? `|${u}|` : s.base === "root" ? (plain ? "√x" : `√(${u})`) : `f(${u})`;
   const a = tidy(s.a);
   const k = tidy(s.k);
-  const right = a === 0 ? num(k) : `${a === 1 ? "" : a === -1 ? "−" : num(a)}${core}${term(k)}`;
+  const right = a === 0 ? num(k) : `${factor(a)}${core}${term(k)}`;
   return right.includes("≈") ? `y ≈ ${right.replace(/≈ /g, "")}` : `y = ${right}`;
 }
 

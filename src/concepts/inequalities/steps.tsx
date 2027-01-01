@@ -83,7 +83,7 @@ export const steps: readonly Step[] = [
       </>
     ),
     instruction: "Drag the middle, then the right end.",
-    notice: (s) => live(`${within(s)} means ${between(tidy(s.a - s.r), tidy(s.a + s.r))}. The ends are exactly ${num(s.r)} away, so they don’t count.`),
+    notice: (s) => live(`${within(s)} means ${between(tidy(s.a - s.r), tidy(s.a + s.r))}. The ends are ${eq(s.r).startsWith("≈") ? "" : "exactly "}${num(s.r)} away, so they don’t count.`),
     enter: [{ to: scene({ look: "within", a: 3, r: 0.5 }), durationMs: 0, holdMs: 500 }, { to: { r: 2 }, durationMs: 1500 }],
     controls: ["a", "r"],
   },
