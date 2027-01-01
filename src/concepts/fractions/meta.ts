@@ -9,6 +9,6 @@ export const meta = {
   hook: "Which is bigger, 5/8 or 3/5, and by how much?",
   summary: "Cut the number line into equal parts, put two fractions on one shared grid, zoom in between them, and find a point that no fraction hits.",
   prerequisites: ["negative-numbers"],
-  next: ["solving-equations", "slope", "probability"],
+  next: ["ratios-and-percentages", "solving-equations", "slope", "probability"],
   tags: ["foundations", "fraction", "numerator", "denominator", "common denominator", "equivalent fractions", "rational number", "irrational", "square root of 2", "decimal", "number line"],
 } as const satisfies ConceptMeta;

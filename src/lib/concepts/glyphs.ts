@@ -26,6 +26,7 @@ import { Glyph as expectedValue } from "@/concepts/expected-value/glyph";
 import { Glyph as exponentialGrowth } from "@/concepts/exponential-growth/glyph";
 import { Glyph as fourierSeries } from "@/concepts/fourier-series/glyph";
 import { Glyph as fractions } from "@/concepts/fractions/glyph";
+import { Glyph as ratiosAndPercentages } from "@/concepts/ratios-and-percentages/glyph";
 import { Glyph as functions } from "@/concepts/functions/glyph";
 import { Glyph as fundamentalTheorem } from "@/concepts/fundamental-theorem/glyph";
 import { Glyph as gradient } from "@/concepts/gradient/glyph";
@@ -60,6 +61,7 @@ import { Glyph as vectors } from "@/concepts/vectors/glyph";
 const GLYPHS: Readonly<Record<string, GlyphComponent>> = {
   "negative-numbers": negativeNumbers,
   fractions,
+  "ratios-and-percentages": ratiosAndPercentages,
   "coordinate-plane": coordinatePlane,
   functions,
   "solving-equations": solvingEquations,

@@ -16,6 +16,7 @@ import type { RegisteredSlug } from "./registry";
 export const CONCEPT_COMPONENTS: Record<RegisteredSlug, ComponentType> = {
   "negative-numbers": dynamic(() => import("@/concepts/negative-numbers")),
   fractions: dynamic(() => import("@/concepts/fractions")),
+  "ratios-and-percentages": dynamic(() => import("@/concepts/ratios-and-percentages")),
   "coordinate-plane": dynamic(() => import("@/concepts/coordinate-plane")),
   functions: dynamic(() => import("@/concepts/functions")),
   "solving-equations": dynamic(() => import("@/concepts/solving-equations")),

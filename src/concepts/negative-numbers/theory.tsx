@@ -3,6 +3,7 @@
 
 import { Formula } from "@/components/Formula";
 import type { ConceptTheory } from "@/lib/concepts/types";
+import { FoldPicture } from "./FoldPicture";
 import type { NegState } from "./math";
 
 export const theory: ConceptTheory<NegState> = {
@@ -25,6 +26,10 @@ export const theory: ConceptTheory<NegState> = {
       </p>
       <Formula display tex={(c) => `|${c("input", "a")}| = \\begin{cases} ${c("input", "a")} & \\text{if } ${c("input", "a")} \\ge 0 \\\\ -${c("input", "a")} & \\text{if } ${c("input", "a")} < 0 \\end{cases}`} />
       <p>One number is less than another when it lies further to the left on the line: −5 &lt; −2 &lt; 0 &lt; 1.</p>
+      <p>
+        Multiplying by a positive number keeps this order. Multiplying by a negative number <strong>reverses</strong> it, because left and right of 0 trade places. So 2 &lt; 3 turns into
+        −2 &gt; −3. In general, if a &lt; b and c &lt; 0, then ac &gt; bc.
+      </p>
     </>
   ),
 
@@ -103,8 +108,8 @@ export const theory: ConceptTheory<NegState> = {
       fix: <>It holds for products, and for taking away a negative number. But −3 − 4 is a walk to the left from −3, so it is −7.</>,
     },
     {
-      mistake: <>Thinking that −5 is bigger than −2, because 5 is bigger than 2.</>,
-      fix: <>−5 is further from 0, but on the lower side. So −5 &lt; −2, although |−5| &gt; |−2|.</>,
+      mistake: <>Going from 2 &lt; 3 to −2 &lt; −3 by multiplying both sides by −1.</>,
+      fix: <>The factor −1 turns the whole line around, so the order turns around too: −2 &gt; −3. The 3 was further right, so −3 is further left.</>,
     },
     {
       mistake: <>Reading −a as &ldquo;a negative number&rdquo;.</>,
@@ -126,4 +131,81 @@ export const theory: ConceptTheory<NegState> = {
       answer: <>3 or −7. There is one on each side: |3 − (−2)| = 5 and |−7 − (−2)| = 5.</>,
     },
   ],
+
+  deeper: {
+    methods: [
+      {
+        title: "Read |x − a| as a distance",
+        body: (
+          <>
+            <p>
+              |x − a| is how far x is from a. So |x − a| = r asks for the numbers at the distance r from a. For r &gt; 0 there are two of them, one on each side:
+            </p>
+            <Formula display tex={(c) => String.raw`\begin{gathered} |${c("input", "x")} - a| = r \\ \text{means } ${c("input", "x")} = a - r \ \text{ or }\ ${c("input", "x")} = a + r \end{gathered}`} />
+            <p>For r = 0 only x = a fits. For r &lt; 0 nothing does, because a distance is never negative.</p>
+            <p>
+              Example: |x + 1| = 4. First write the plus as a minus: x + 1 = x − (−1). So x is 4 away from −1, and that gives −5 and 3.
+            </p>
+            <p>
+              With a &ldquo;less than&rdquo; you get everything in between: |x + 1| &lt; 4 means −5 &lt; x &lt; 3.
+            </p>
+          </>
+        ),
+      },
+    ],
+    practice: [
+      {
+        question: <>What is −1 + 2 − 3 + 4 − … − 99 + 100?</>,
+        answer: (
+          <p>
+            50. Put the numbers in pairs: −1 + 2 = 1, −3 + 4 = 1, and so on to −99 + 100 = 1. The 100 numbers make 50 pairs.
+          </p>
+        ),
+      },
+      {
+        question: <>You multiply five negative numbers. Is the result positive or negative? And with any other count?</>,
+        answer: (
+          <p>
+            Negative. Two of them always make a positive number. Five are two pairs and one left over, and that one sets the sign. So an odd count gives a negative product and an even count a
+            positive one.
+          </p>
+        ),
+      },
+      {
+        question: <>Put −0.3, −1/3 and −0.33 in order, starting with the lowest.</>,
+        answer: (
+          <p>
+            −1/3 &lt; −0.33 &lt; −0.3. Without the minus signs it is the other way around: 0.3 &lt; 0.33 &lt; 1/3, because 1/3 = 0.333… goes on. Multiplying by −1 reverses the order.
+          </p>
+        ),
+      },
+      {
+        question: <>Which numbers are exactly twice as far from −4 as from 2?</>,
+        answer: (
+          <>
+            <p>
+              0 and 8. Between the two points the 6 steps split into 4 and 2, which gives 0. To the right of 2, a number that is d away from 2 is 6 + d away from −4. That is 2d when d = 6, so the number is 8.
+            </p>
+            <p>To the left of −4 every number is closer to −4 than to 2, so there is no third answer.</p>
+          </>
+        ),
+      },
+    ],
+    aside: {
+      title: "Folding the line",
+      body: (
+        <>
+          <p>
+            Take the number line as a strip of paper and fold it at 0, so that the left half lies on the right half. Now −3 lies on 3, and every number lies on its opposite. That is what |x| does: it
+            keeps the distance from 0 and forgets the side.
+          </p>
+          <FoldPicture />
+          <p>
+            Draw |x| above every x and you get a V. To the right of 0 it goes up 1 for every step. To the left it does the same in the other direction. Right at the fold there is a sharp corner. And
+            |x − 2| makes the same V, with the fold at 2.
+          </p>
+        </>
+      ),
+    },
+  },
 };
