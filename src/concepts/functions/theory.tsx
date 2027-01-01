@@ -29,7 +29,7 @@ export const theory: ConceptTheory<FnState> = {
       <p>
         If the outputs of f are inputs that g accepts, you can feed one into the other. The result is the{" "}
         <em>composition</em> g(f(x)). An <em>inverse</em> of f is a function f⁻¹ that undoes it: f⁻¹(f(x)) = x for every x in
-        the domain of f. We take the range of f as its domain.
+        the domain of f. The domain of f⁻¹ is the range of f.
       </p>
       <p>
         If f sends a to b, then f⁻¹ sends b back to a. So every point (a, b) on the graph of f gives the point (b, a) on the graph of f⁻¹. Swapping the two numbers is the{" "}

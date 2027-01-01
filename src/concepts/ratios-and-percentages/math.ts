@@ -103,6 +103,13 @@ export function money(v: number): string {
 export const moneyEq = (v: number): string => (money(v).startsWith("≈") ? money(v) : `= ${money(v)}`);
 /** "25% up", "20% off", "no change" */
 export const changeText = (p: number): string => (tidy(p) === 0 ? "no change" : p > 0 ? `${num(p)}% up` : `${num(-p)}% off`);
+/** "4 : 3", "≈ 3.998 : 2.998": one sign in front speaks for both numbers. */
+export const pairText = (a: number, b: number): string => {
+  const t = `${num(a)} : ${num(b)}`;
+  return t.includes("≈") ? `≈ ${t.replace(/≈ /g, "")}` : t;
+};
+/** Only this cut undoes the rise of 25%. At the start of the step nothing has happened yet, so it isn't "back" there. */
+export const backAgain = (s: Pick<RatioState, "p1" | "p2">): boolean => s.p1 === 25 && s.p2 === -20;
 /** "+25%", "−6.25%", "0%": what two changes do together. */
 export const signed = (p: number): string => (tidy(p) === 0 ? "0%" : `${num(Math.abs(p)).startsWith("≈") ? "≈ " : ""}${p < 0 ? "−" : "+"}${num(Math.abs(p)).replace("≈ ", "")}%`);
 /** "200,000" */

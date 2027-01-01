@@ -2,7 +2,7 @@ import { Formula } from "@/components/Formula";
 import { Predict } from "@/components/story/Predict";
 import type { GuidedStep } from "@/lib/concepts/types";
 import { eq, num, tidy } from "@/lib/math/terms";
-import { OLD_RATE, SALE, SCALE, afterBoth, afterFirst, changeText, commasEq, copyWide, initialState, km, km2, money, moneyEq, rateChange, whole, type RatioControl, type RatioState } from "./math";
+import { OLD_RATE, SALE, SCALE, afterBoth, afterFirst, backAgain, changeText, commasEq, copyWide, initialState, km, km2, money, moneyEq, rateChange, whole, type RatioControl, type RatioState } from "./math";
 
 type Step = GuidedStep<RatioState, RatioControl, keyof RatioState>;
 
@@ -115,10 +115,11 @@ export const steps: readonly Step[] = [
     ),
     instruction: "Find the cut that brings the price back to $100.",
     notice: (s) => {
+      if (s.p1 === 0 && s.p2 === 0) return live(`Start: ${money(s.price)}.`);
       const end = afterBoth(s);
       const gap = tidy(end - s.price);
       const now = `${money(afterFirst(s))}, then ${changeText(s.p2)}: ${money(end)}.`;
-      return live(`${now} ${gap === 0 ? "Exactly back, because 1.25 × 0.8 = 1." : `That is ${money(Math.abs(gap))} ${gap < 0 ? "below" : "above"} the start.`}`);
+      return live(`${now} ${backAgain(s) ? "Exactly back, because 1.25 × 0.8 = 1." : `That is ${money(Math.abs(gap))} ${gap < 0 ? "below" : "above"} the start.`}`);
     },
     enter: [{ to: scene({ look: "updown", view: "percent", price: 100, p1: 0, p2: 0 }), durationMs: 0, holdMs: 500 }, { to: { p1: 25 }, durationMs: 1200, holdMs: 800 }, { to: { p2: -25 }, durationMs: 1200 }],
     controls: ["p2"],

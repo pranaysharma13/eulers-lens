@@ -5,7 +5,8 @@ import { tidy } from "@/lib/math/terms";
 export type Pt = readonly [number, number];
 export type Triangle = readonly [Pt, Pt, Pt];
 
-export const START: Triangle = [[0, 0], [6, 0], [0, 6]];
+/** Off the axes, so that the corners don't cover the axis numbers. */
+export const START: Triangle = [[1, 1], [7, 1], [1, 7]];
 export const SIZE = 7;
 
 export const average = (pts: readonly Pt[]): Pt => [tidy(pts.reduce((a, p) => a + p[0], 0) / pts.length), tidy(pts.reduce((a, p) => a + p[1], 0) / pts.length)];

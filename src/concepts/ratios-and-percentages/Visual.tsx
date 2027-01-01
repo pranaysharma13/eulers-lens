@@ -23,6 +23,7 @@ import {
   SHAPES_MAX,
   SHAPES_MIN,
   afterBoth,
+  backAgain,
   afterFirst,
   bothFactors,
   changeText,
@@ -31,6 +32,7 @@ import {
   km,
   km2,
   money,
+  pairText,
   rateChange,
   signed,
   snapTo,
@@ -157,20 +159,23 @@ function PairView({ state: s }: Props) {
         <T x={left + 2 * c} y={base + 13 * k} size={12.5} color="input">
           4 cm
         </T>
-        <T x={left - 7} y={base - 1.5 * c} size={12.5} color="input" anchor="end">
-          3
-        </T>
+        {["3", "cm"].map((word, i) => (
+          <T key={word} x={left - 7} y={base - 1.5 * c + (i * 14 - 7) * k} size={12.5} color="input" anchor="end">
+            {word}
+          </T>
+        ))}
         <T x={real + 2 * C} y={base - 3 * C - 13 * k} size={13} color="output" bold>
           {answer ? `real: ${num(km2(PARK_SQUARES))} km²` : "real: ? km²"}
         </T>
         <T x={real + 2 * C} y={base + 13 * k} size={12.5} color="output">
           {`${num(km(4))} km`}
         </T>
-        {answer && (
-          <T x={real + 4 * C + 6} y={base - 1.5 * C} size={12.5} color="output" anchor="start">
-            {num(km(3))}
-          </T>
-        )}
+        {answer &&
+          [num(km(3)), "km"].map((word, i) => (
+            <T key={word} x={real + 4 * C + 6} y={base - 1.5 * C + (i * 14 - 7) * k} size={12.5} color="output" anchor="start">
+              {word}
+            </T>
+          ))}
       </g>
       <Foot>{answer ? `${n} of 12 squares: ${n} × 1/4 = ${num(km2(n))} km²` : "50,000 times the map’s area, more, or less?"}</Foot>
     </>
@@ -215,7 +220,7 @@ function ShapesView({ state: s, update, isEnabled }: Props) {
           </>
         )}
         <T x={g.X(4 * k) + 9} y={g.Y(3 * k) + (same ? 9 : 11) * t} anchor="start" size={12.5} color="output" bold testId="ra-pair">
-          {`${num(4 * k)} : ${num(3 * k)}`.replace(/≈ /g, "")}
+          {pairText(4 * k, 3 * k)}
         </T>
       </g>
       <DragDot g={g} at={at(k)} active={isEnabled("k")} snap={(p) => at(snap(p))} onMove={(p) => update({ k: snap(p) })} color="output" testId="ra-corner" />
@@ -383,7 +388,7 @@ function BarsView({ state: s }: Props) {
   const room = { top: f.top + 34 * t, bottom: f.bottom - 30 * t };
   const row = (room.bottom - room.top) / bars.length;
   const h = Math.min(34 * t, row - 24 * t);
-  const title = sale ? `25% off. Sale price: ${money(SALE)}` : look === "updown" ? (end === s.price ? "Exactly back" : "Up 25%, and back?") : `In all: × ${num(bothFactors(s))}`;
+  const title = sale ? `25% off. Sale price: ${money(SALE)}` : look === "updown" ? (backAgain(s) ? "Exactly back" : "Up 25%, and back?") : `In all: × ${num(bothFactors(s))}`;
   const foot = sale
     ? mid === SALE
       ? `${money(s.price)} × 0.75 = ${money(SALE)}`
