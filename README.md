@@ -9,7 +9,7 @@ Every concept is one scroll page:
 - **The story**: short steps you scroll through beside a visual that stays in view and changes as you read. Each step has one idea, one instruction and a "What to notice" line, and at least one step asks you to predict before you see.
 - **Explore**: every control unlocked, with live numeric readouts, a Reset button and small challenges.
 - **Theory**: the answer, a definition, why it works, worked examples, common pitfalls and check-yourself questions.
-- **Going deeper** (on the first five calculus pages so far): an optional, closed section with methods, practice questions with full answers, and a surprising aside.
+- **Going deeper** (on the calculus pages so far): an optional, closed section with methods, practice questions with full answers, and a surprising aside.
 - **Color-linked formulas**: the same color means the same thing in the picture and in the formula.
 - **Links** to the concept's prerequisites and to what comes next.
 
@@ -42,6 +42,8 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 | Calculus | The mean value theorem: the speed you must have hit | `/concepts/mean-value-theorem` |
 | Calculus | The integral as area | `/concepts/integral-as-area` |
 | Calculus | The fundamental theorem of calculus | `/concepts/fundamental-theorem` |
+| Calculus | Undoing the rules: substitution and by parts | `/concepts/substitution-and-parts` |
+| Calculus | Endless regions: infinite length, finite area? | `/concepts/improper-integrals` |
 | Linear algebra | Vectors: arrows you can add and stretch | `/concepts/vectors` |
 | Linear algebra | The dot product: how much two arrows agree | `/concepts/dot-product` |
 | Linear algebra | A matrix transforms space | `/concepts/matrix-transformation` |
@@ -160,4 +162,4 @@ Use colors only through the names in `src/lib/palette.ts`, and show live numbers
 | 5 | Advanced: sine waves, complex numbers, Euler's formula, Fourier series, slope fields, the gradient, gradient descent | Done |
 | F | More foundations and algebra: negative numbers, fractions, solving equations, exponential growth, logarithms | Done |
 | 6 | Multivariable calculus: tangent planes, the chain rule, summits and passes, Lagrange multipliers, double integrals, vector fields, divergence and curl, Green's theorem | Done |
-| R | Deeper calculus: a "Going deeper" section on every calculus page, plus derivative rules, slopes of eˣ, ln x and sin x, highest and lowest points, the mean value theorem, substitution and by parts, endless regions | In progress |
+| R | Deeper calculus: a "Going deeper" section on every calculus page, plus derivative rules, slopes of eˣ, ln x and sin x, highest and lowest points, the mean value theorem, substitution and by parts, endless regions | Done |

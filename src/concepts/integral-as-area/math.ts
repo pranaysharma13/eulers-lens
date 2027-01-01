@@ -68,11 +68,13 @@ export const INT_FUNCTIONS: Record<IntFnId, IntFn> = {
 
 export const INT_FN_IDS: readonly IntFnId[] = ["square", "sin", "squareMinusOne", "exp"];
 
-export type Rule = "left" | "right" | "mid";
+export type Rule = "left" | "right" | "mid" | "trap";
 export const RULES: readonly { id: Rule; label: string }[] = [
   { id: "left", label: "Left" },
   { id: "right", label: "Right" },
   { id: "mid", label: "Midpoint" },
+  // Each strip's top is the straight line between its two corners on the curve. Only in Explore.
+  { id: "trap", label: "Trapezoid" },
 ];
 
 export const N_RANGE: [number, number] = [1, 200];
@@ -90,9 +92,14 @@ export interface IntegralState {
   showExact: boolean;
   /** A dashed box around the region: [a, b] wide, from min(0, min f) to max(0, max f) tall. */
   showBox: boolean;
+  /** The blocks between the left and the right sum, for a rising f. `slide` is how far they have moved into the last strip, 0 to 1. */
+  showGap: boolean;
+  slide: number;
+  /** The flat rectangle with the same signed area. Its height is the average of f. */
+  showLevel: boolean;
 }
 
-export type IntegralControl = "function" | "bounds" | "n" | "rule" | "rects" | "exact" | "box" | "animate";
+export type IntegralControl = "function" | "bounds" | "n" | "rule" | "rects" | "exact" | "box" | "animate" | "slide" | "level";
 
 export const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
 
@@ -111,7 +118,7 @@ export function snapBound(fn: IntFnId, x: number): number {
 export const dxOf = (a: number, b: number, n: number) => (b - a) / n;
 
 /** Sample point x_i* of rectangle i (0-based): left end, right end or midpoint. */
-export function samplePoint(a: number, b: number, n: number, i: number, rule: Rule): number {
+export function samplePoint(a: number, b: number, n: number, i: number, rule: Exclude<Rule, "trap">): number {
   const offset = rule === "left" ? 0 : rule === "right" ? 1 : 0.5;
   return a + ((i + offset) * (b - a)) / n;
 }
@@ -119,6 +126,8 @@ export function samplePoint(a: number, b: number, n: number, i: number, rule: Ru
 /** Riemann sum Σ f(x_i*)·Δx over n equal pieces of [a, b]. */
 export function riemannSum(fn: IntFnId, a: number, b: number, n: number, rule: Rule): number {
   const { f } = INT_FUNCTIONS[fn];
+  // A trapezoid is as big as the average of the left and the right rectangle.
+  if (rule === "trap") return (riemannSum(fn, a, b, n, "left") + riemannSum(fn, a, b, n, "right")) / 2;
   let s = 0;
   for (let i = 0; i < n; i++) s += f(samplePoint(a, b, n, i, rule));
   return s * dxOf(a, b, n);
@@ -126,6 +135,24 @@ export function riemannSum(fn: IntFnId, a: number, b: number, n: number, rule: R
 
 /** Exact signed area, F(b) − F(a). */
 export const exactIntegral = (fn: IntFnId, a: number, b: number) => integral(fn, a, b);
+
+/** The average height of f on [a, b]: the signed area divided by the width. */
+export const averageOf = (fn: IntFnId, a: number, b: number) => exactIntegral(fn, a, b) / (b - a);
+
+/** Errors (sum − exact) with n and with 2n strips, and how many times smaller the second is. null when there is no error to compare. */
+export function errorsOf(s: Pick<IntegralState, "fn" | "a" | "b" | "n" | "rule">): { one: number; two: number; factor: number | null } {
+  const exact = exactIntegral(s.fn, s.a, s.b);
+  const quiet = (v: number) => (Math.abs(v) < 1e-12 ? 0 : v);
+  const one = quiet(riemannSum(s.fn, s.a, s.b, s.n, s.rule) - exact);
+  const two = quiet(riemannSum(s.fn, s.a, s.b, 2 * s.n, s.rule) - exact);
+  return { one, two, factor: one === 0 || two === 0 ? null : Math.abs(one / two) };
+}
+
+/** The gap between the right and the left sum: one column, as wide as a strip and as tall as f's whole rise. */
+export const gapOf = (s: Pick<IntegralState, "fn" | "a" | "b" | "n">) => {
+  const { f } = INT_FUNCTIONS[s.fn];
+  return { width: dxOf(s.a, s.b, s.n), height: f(s.b) - f(s.a), area: dxOf(s.a, s.b, s.n) * (f(s.b) - f(s.a)) };
+};
 
 /** True when [a, b] is the function's default interval, where the exact symbolic value is known. */
 export const isDefaultInterval = (s: Pick<IntegralState, "fn" | "a" | "b">) =>
@@ -182,7 +209,7 @@ export function normalize(next: IntegralState, prev: IntegralState): IntegralSta
     b = roundTo(b, 1e-9);
   }
   const n = clamp(Math.round(next.n), N_RANGE[0], N_RANGE[1]);
-  return { ...next, a, b, n };
+  return { ...next, a, b, n, slide: clamp(next.slide, 0, 1) };
 }
 
 /** Bounds linear; n geometric and rounded, so every frame shows a whole number of rectangles. */
@@ -193,5 +220,6 @@ export function interpolate(from: IntegralState, to: IntegralState, t: number): 
     a: from.fn === to.fn ? from.a + (to.a - from.a) * t : to.a,
     b: from.fn === to.fn ? from.b + (to.b - from.b) * t : to.b,
     n: clamp(n, N_RANGE[0], N_RANGE[1]),
+    slide: from.slide + (to.slide - from.slide) * t,
   };
 }

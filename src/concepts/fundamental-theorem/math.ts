@@ -51,13 +51,16 @@ export interface FtcState {
   showStrip: boolean;
   showTangent: boolean;
   showTrace: boolean;
+  /** The lower panel shows the whole stack F + C, with the curve for this C picked out. */
+  showStack: boolean;
+  C: number;
   /** Traced interval of A in the lower panel; derived by normalize(). */
   traceLo: number;
   traceHi: number;
 }
 
 export type FtcKey = Exclude<keyof FtcState, "traceLo" | "traceHi">;
-export type FtcControl = "function" | "x" | "a" | "dx" | "strip" | "tangent" | "trace";
+export type FtcControl = "function" | "x" | "a" | "dx" | "strip" | "tangent" | "trace" | "stack";
 
 export const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
 
@@ -72,6 +75,13 @@ export function accum(fn: FtcFnId, a: number, x: number): number {
   const { F } = FTC_FUNCTIONS[fn];
   return F(x) - F(a);
 }
+
+/** The constants C that can be picked, and the faint curves of the stack. */
+export const C_RANGE: [number, number] = [-2, 2];
+export const C_STEP = 0.5;
+export const STACK: readonly number[] = [-3, -2, -1, 0, 1, 2, 3];
+/** On x², the picked curve should go through this point: −1/3 + C = 2/3. */
+export const MARK: readonly [number, number] = [-1, 2 / 3];
 
 /** ΔA = A(x + Δx) − A(x): the exact area of the strip [x, x + Δx]. */
 export const deltaA = (fn: FtcFnId, a: number, x: number, dx: number) => accum(fn, a, x + dx) - accum(fn, a, x);
@@ -96,6 +106,15 @@ export function accumViewY(fn: FtcFnId, a: number): [number, number] {
   return [lo - 0.12 * span, top + 0.12 * span];
 }
 
+/** y-range of the lower panel with the stack: every F + C that can be picked, over the function's range, and the area A. */
+export function stackViewY(fn: FtcFnId, a: number): [number, number] {
+  const { F, range } = FTC_FUNCTIONS[fn];
+  const ys = Array.from({ length: 201 }, (_, i) => F(range[0] + ((range[1] - range[0]) * i) / 200));
+  const lo = Math.min(...ys) + Math.min(C_RANGE[0], -F(a));
+  const hi = Math.max(...ys) + Math.max(C_RANGE[1], -F(a));
+  return [lo - 0.08 * (hi - lo), hi + 0.08 * (hi - lo)];
+}
+
 export function normalize(next: FtcState, prev: FtcState): FtcState {
   const [lo, hi] = FTC_FUNCTIONS[next.fn].range;
   const a = clamp(next.a, lo, hi);
@@ -104,7 +123,7 @@ export function normalize(next: FtcState, prev: FtcState): FtcState {
   const reset = !next.showTrace || !prev.showTrace || next.fn !== prev.fn || a !== prev.a;
   const traceLo = reset ? x : Math.min(next.traceLo, x);
   const traceHi = reset ? x : Math.max(next.traceHi, x);
-  return { ...next, a, x, dx, traceLo, traceHi };
+  return { ...next, a, x, dx, C: clamp(next.C, C_RANGE[0], C_RANGE[1]), traceLo, traceHi };
 }
 
 /** x and a linear; Δx geometric (the approach to 0.001 stays visible); the trace widens. */
@@ -119,6 +138,7 @@ export function interpolate(from: FtcState, to: FtcState, t: number): FtcState {
     a,
     x,
     dx,
+    C: from.C + (to.C - from.C) * t,
     traceLo: tracing ? Math.min(from.traceLo, x) : to.traceLo,
     traceHi: tracing ? Math.max(from.traceHi, x) : to.traceHi,
   };

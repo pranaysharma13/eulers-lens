@@ -18,6 +18,8 @@ const BASE = {
   showStrip: false,
   showTangent: false,
   showTrace: false,
+  showStack: false,
+  C: 0,
 } as const satisfies Pick<FtcState, FtcKey>;
 
 /** "x = 1 and A(x) ≈ 0.3333" with the right = / ≈ for each number. */

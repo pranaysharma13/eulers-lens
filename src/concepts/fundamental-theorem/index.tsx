@@ -19,6 +19,8 @@ const initialState: FtcState = {
   showStrip: true,
   showTangent: true,
   showTrace: false,
+  showStack: false,
+  C: 0,
   traceLo: 1.5,
   traceHi: 1.5,
 };

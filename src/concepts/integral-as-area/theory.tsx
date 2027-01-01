@@ -1,10 +1,14 @@
 // Theory for the integral-as-area page. Server-rendered only (imported by src/lib/concepts/theories.ts).
-// Every number here is checked by the T2 math script.
+// Every number here is exact unless marked "about" or ≈, and is checked by the T2 and C4 math scripts.
 
+import Link from "next/link";
 import { Formula } from "@/components/Formula";
 import type { ConceptTheory } from "@/lib/concepts/types";
 import type { IntegralState } from "./math";
 import { limitDefinitionTex } from "./Readouts";
+import { SliceAside } from "./SliceAside";
+
+const link = "underline underline-offset-4";
 
 export const theory: ConceptTheory<IntegralState> = {
   answer: (
@@ -34,6 +38,20 @@ export const theory: ConceptTheory<IntegralState> = {
       <p>
         <strong>Area between two curves.</strong> If g(x) ≤ f(x) for every x in [a, b], the area between their graphs is{" "}
         <Formula tex="\int_a^b \big(f(x) - g(x)\big)\,dx" />.
+      </p>
+      <p>
+        <strong>The average of f.</strong> Level the region: make it a flat rectangle on the same base, with the same signed area. Its height is the average
+        value of f on [a, b]:
+      </p>
+      <Formula display tex={(c) => `${c("slope", "\\text{average}")} = \\frac{1}{b-a}${c("area", "\\int_a^b")} ${c("output", "f(x)")}\\,${c("input", "dx")}`} />
+      <p>For x² on [0, 2] that is (8/3)/2 = 4/3.</p>
+      <p>
+        <strong>Mirror images.</strong> On an interval from −a to a, an odd function, f(−x) = −f(x), has the integral 0: the two halves cancel. An even one,
+        f(−x) = f(x), has twice the integral from 0 to a.
+      </p>
+      <p>
+        <strong>Speed and distance.</strong> In a graph of speed against time, a thin strip is speed × a little time: a little distance. So the area under
+        the speed is the distance covered.
       </p>
     </>
   ),
@@ -99,11 +117,11 @@ export const theory: ConceptTheory<IntegralState> = {
     },
     {
       title: "Between two curves",
-      problem: <p>Find the area between y = x and y = x² for x from 0 to 1.</p>,
+      problem: <p>Find the area between y = x − 1 and y = x² − 1 for x from 0 to 1. Both lie below the axis there.</p>,
       solution: (
         <p>
-          On [0, 1], x² ≤ x, so the area is ∫₀¹ (x − x²) dx = ∫₀¹ x dx − ∫₀¹ x² dx. The first is a triangle, ½ · 1 · 1 = 1/2;
-          the second is 1/3 (from the proof above). The area is 1/2 − 1/3 = 1/6.
+          Only the gap counts, not the axis. On [0, 1], x² ≤ x, so the line is on top, and the gap is (x − 1) − (x² − 1) = x − x². The area is ∫₀¹ x dx − ∫₀¹ x²
+          dx: a triangle, 1/2, minus 1/3 (from the proof above). That is 1/6.
         </p>
       ),
     },
@@ -160,4 +178,81 @@ export const theory: ConceptTheory<IntegralState> = {
       answer: <>1/3, one third of the box again. From 0 to any b &gt; 0 the area under x² is b³/3, a third of the b-by-b² box.</>,
     },
   ],
+
+  deeper: {
+    methods: [
+      {
+        title: "Simpson’s rule: let the errors cancel",
+        body: (
+          <>
+            <p>
+              Where a curve bends up, trapezoids are too big and midpoint rectangles too small. And the trapezoids are off by about twice as much. So mix them, two
+              parts midpoint and one part trapezoid:
+            </p>
+            <Formula display tex="S = \frac{2M + T}{3}" />
+            <p>
+              For x² on [0, 2] with 4 strips, M = 2.625 and T = (1.75 + 3.75)/2 = 2.75. So S = (5.25 + 2.75)/3 = 8/3, with no error at all. For every polynomial
+              up to x³ this rule is exact. For other smooth functions it is usually far better than M or T, at almost no extra work.
+            </p>
+          </>
+        ),
+      },
+    ],
+    practice: [
+      {
+        question: <>What is the average of x² on [0, 3]?</>,
+        answer: <>The area is 3³/3 = 9 and the width is 3, so the average is 3. The curve itself has that height at x = √3 ≈ 1.732, not in the middle.</>,
+      },
+      {
+        question: (
+          <>
+            Find <Formula tex="\int_{-3}^{3} (x^5 \cos x + 2)\,dx" /> without an antiderivative.
+          </>
+        ),
+        answer: <>x⁵ is odd and cos x is even, so their product is odd, and its two halves cancel. What is left is a 6-by-2 rectangle: 12.</>,
+      },
+      {
+        question: <>f rises all the way from 1 to 7 on an interval of length 5. How many strips make sure that the left sum is within 0.1 of the integral?</>,
+        answer: (
+          <>
+            The integral lies between the left and the right sum. These are one column apart, (5/n) · (7 − 1) = 30/n. So n = 300 is enough, whatever f looks
+            like in between.
+          </>
+        ),
+      },
+      {
+        question: <>A cyclist starts from rest. The speedometer shows 0, 3, 5, 6 and 6 meters per second, read every 10 seconds. About how far is the ride?</>,
+        answer: (
+          <>
+            The distance is the area under the speed. With trapezoids: 10 · (0/2 + 3 + 5 + 6 + 6/2) = 170, so about 170 m. It is an estimate, since we don&rsquo;t
+            know the speed between the readings.
+          </>
+        ),
+      },
+      {
+        question: <>f has the average 4 on [0, 3] and the average 7 on [3, 9]. What is its average on [0, 9]?</>,
+        answer: <>Not 5.5: the second stretch is twice as long. Add the areas, 3 · 4 + 6 · 7 = 54, and divide by the width 9. The average is 6.</>,
+      },
+    ],
+    aside: {
+      title: "Every slice of a parabola is 4/3 of a triangle",
+      body: (
+        <>
+          <p>
+            Cut a slice off a parabola with a straight line. Put a triangle into the slice, with its third corner halfway between the two ends, measured along
+            the x-axis. Then the slice is always exactly 4/3 as big as the triangle. Drag the ends and try it.
+          </p>
+          <SliceAside />
+          <p>
+            Archimedes proved this more than 2,000 years ago, without any calculus. With an integral it takes one line. Between x = p and x = q the cut lies (x
+            − p)(q − x) above the curve y = x², and that gap has the area (q − p)³/6. The triangle has (q − p)³/8. The{" "}
+            <Link href="/concepts/fundamental-theorem" className={link}>
+              next page
+            </Link>{" "}
+            shows how to get such areas without adding up strips.
+          </p>
+        </>
+      ),
+    },
+  },
 };

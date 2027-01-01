@@ -12,10 +12,10 @@ export const challenges: readonly Challenge<FtcState>[] = [
     check: (s) => s.fn === "squareMinusOne" && hundredths(s.a) === 0 && hundredths(s.x) === 100,
   },
   {
-    id: "rate-one",
-    // A′(x) = eˣ, which equals 1 exactly at x = 0.
-    prompt: "On eˣ, put x where the area is growing at a rate of exactly 1.",
-    check: (s) => s.fn === "exp" && hundredths(s.x) === 0,
+    id: "through-the-point",
+    // F(−1) + C = −1/3 + C, which is 2/3 exactly when C = 1.
+    prompt: "On x², switch on “+ C” and choose C so that the curve goes through the marked point (−1, 2/3).",
+    check: (s) => s.fn === "square" && s.showStack && s.C === 1,
   },
   {
     id: "seven-thirds",

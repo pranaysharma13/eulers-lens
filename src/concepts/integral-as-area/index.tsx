@@ -20,6 +20,9 @@ const initialState: IntegralState = {
   showRects: true,
   showExact: true,
   showBox: false,
+  showGap: false,
+  slide: 1,
+  showLevel: false,
 };
 
 export const integralAsArea: ConceptDefinition<IntegralState, IntegralControl> = {

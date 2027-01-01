@@ -5,8 +5,9 @@ import { useMemo } from "react";
 import { MafsFrame } from "@/components/MafsFrame";
 import { SignedRegion } from "@/components/SignedRegion";
 import type { ConceptViewProps } from "@/lib/concepts/types";
+import { fmt } from "@/lib/format";
 import { cssVar } from "@/lib/palette";
-import { FTC_FUNCTIONS, accum, accumViewY, snapIn, type FtcControl, type FtcState } from "./math";
+import { FTC_FUNCTIONS, MARK, STACK, accum, accumViewY, snapIn, stackViewY, type FtcControl, type FtcState } from "./math";
 
 type Pt = [number, number];
 
@@ -48,7 +49,9 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<FtcState, 
   const fx = f(x);
   const A = accum(state.fn, a, x);
   const A2 = accum(state.fn, a, x + dx);
-  const [vy0, vy1] = useMemo(() => accumViewY(state.fn, a), [state.fn, a]);
+  const { showStack, C } = state;
+  const [vy0, vy1] = useMemo(() => (showStack ? stackViewY(state.fn, a) : accumViewY(state.fn, a)), [state.fn, a, showStack]);
+  const family = (c: number) => (t: number) => spec.F(t) + c;
   const width = spec.viewX[1] - spec.viewX[0];
   const roomForLabels = dx >= 0.06 * width;
   // Edge labels sit a little inside the frame (Mafs text attached at an edge gets clipped).
@@ -128,11 +131,29 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<FtcState, 
         ratio={0.45}
         minHeight={180}
         maxHeight={280}
-        label="Graph of the accumulation function A(x), the area from a to x"
+        label={showStack ? `The curves F(x) + C, all with the same slope at each x. One is picked out, with C = ${fmt(C).text}. The area function A(x) is the one that is 0 at a` : "Graph of the accumulation function A(x), the area from a to x"}
         testId="ftc-bottom"
       >
         <Coordinates.Cartesian xAxis={{ lines: spec.xStep }} yAxis={false} />
         <Line.Segment point1={[x, vy0]} point2={[x, vy1]} color={cssVar("curve")} opacity={0.35} style="dashed" weight={1.5} />
+        {showStack && (
+          <>
+            {STACK.map((c) => (
+              <Plot.OfX key={c} y={family(c)} color={cssVar("curve")} weight={1.25} opacity={0.35} />
+            ))}
+            <Plot.OfX y={family(C)} color={cssVar("secant")} weight={3} />
+            {state.showTangent && <Line.PointSlope point={[x, spec.F(x) + C]} slope={fx} color={cssVar("slope")} weight={1.5} style="dashed" />}
+            <Point x={x} y={spec.F(x) + C} color={cssVar("secant")} />
+            {state.fn === "square" && (
+              <>
+                <Point x={MARK[0]} y={MARK[1]} color={cssVar("highlight")} svgCircleProps={{ r: 7, stroke: "var(--el-fg)", strokeWidth: 1.5 }} />
+                <Text x={MARK[0]} y={MARK[1]} attach="nw" attachDistance={12} size={14}>
+                  (−1, 2/3)
+                </Text>
+              </>
+            )}
+          </>
+        )}
         {/* Without the trace, A from a up to x is drawn faintly so the point has context. */}
         {!state.showTrace && x > a && (
           <Plot.OfX y={(t) => accum(state.fn, a, t)} domain={[a, x]} color={cssVar("area")} weight={2} opacity={0.35} />
@@ -156,6 +177,11 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<FtcState, 
         <Text x={spec.viewX[0] + 0.02 * width} y={vy1 - 0.1 * bottomSpan} attach="e" color={cssVar("area")} size={15}>
           A(x)
         </Text>
+        {showStack && (
+          <Text x={spec.viewX[0] + 0.02 * width + 0.13 * width} y={vy1 - 0.1 * bottomSpan} attach="e" color={cssVar("secant")} size={15}>
+            F(x) + C
+          </Text>
+        )}
       </MafsFrame>
     </div>
   );

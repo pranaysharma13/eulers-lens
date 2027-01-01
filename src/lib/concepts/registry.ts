@@ -30,6 +30,7 @@ import { meta as fundamentalTheorem } from "@/concepts/fundamental-theorem/meta"
 import { meta as gradient } from "@/concepts/gradient/meta";
 import { meta as gradientDescent } from "@/concepts/gradient-descent/meta";
 import { meta as greensTheorem } from "@/concepts/greens-theorem/meta";
+import { meta as improperIntegrals } from "@/concepts/improper-integrals/meta";
 import { meta as integralAsArea } from "@/concepts/integral-as-area/meta";
 import { meta as lagrangeMultipliers } from "@/concepts/lagrange-multipliers/meta";
 import { meta as limits } from "@/concepts/limits/meta";
@@ -49,6 +50,7 @@ import { meta as slope } from "@/concepts/slope/meta";
 import { meta as slopeFields } from "@/concepts/slope-fields/meta";
 import { meta as solvingEquations } from "@/concepts/solving-equations/meta";
 import { meta as spread } from "@/concepts/spread/meta";
+import { meta as substitutionAndParts } from "@/concepts/substitution-and-parts/meta";
 import { meta as tangentPlane } from "@/concepts/tangent-plane/meta";
 import { meta as unitCircle } from "@/concepts/unit-circle/meta";
 import { meta as vectorFields } from "@/concepts/vector-fields/meta";
@@ -80,6 +82,8 @@ export const CONCEPT_METAS = [
   meanValueTheorem,
   integralAsArea,
   fundamentalTheorem,
+  substitutionAndParts,
+  improperIntegrals,
   vectors,
   dotProduct,
   matrixTransformation,
