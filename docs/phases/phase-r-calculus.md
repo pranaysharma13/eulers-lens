@@ -32,6 +32,22 @@ The build plan for PR C2 (derivative rules; slopes of eˣ, ln x and sin x) was a
 - **Limits, "Far out":** the picture now shows the heights near 2 only, starting at 1.4, so that the bump above the band can be seen. The point you drag sits on that lower edge, the picture says how high it is, and x starts at 1.
 - While building: the straight line among the functions is 4 − x, and the base has two buttons that move it by 0.01, because a slider with 981 stops is hard to set exactly on a phone. A moving base that is being rounded is called b.
 
+## Changes made while building PR C3
+
+The build plan for PR C3 (highest and lowest points; the mean value theorem) was approved on 2026-12-31 (UTC: 2027-01-01) with these changes to the spec below. Where the two differ, this list is right.
+
+- **Sprinkler, order:** the first step shows only 30°. Showing 30°, 45° and 60° would give the answer away. The guess is about 60°: farther, nearer or the same spot?
+- **Why 30° and 60° tie** gets a reason: the distance is 20 · sin θ · cos θ meters, and the two angles swap the factors.
+- **Units:** the picture gives the slope in meters per degree. 20 cos 2θ is per radian and is only used to find where the slope is 0.
+- **Three traps, two steps:** "flat isn't enough" (x³) and "the ends count too" each get a step. The corner is in Explore and Theory.
+- **The trail** 2x³ − 21x² + 60x meters high, 0 to 7 km, replaces x³ − 3x, which is too close to a textbook example. It bends at 3.5 km, where the way down is steepest.
+- **x⁴** replaces the unnamed quartic in Explore. It shows that f″ = 0 doesn't have to mean a switch in the bending.
+- **The electric boat** replaces the rectangle under an arch, a common course exercise.
+- **The guess about the speed** now asks whether a trip could never show 120, "not even for an instant".
+- **A second car at a steady 120** replaces tilting the picture. The gap between the cars is flat where it is biggest.
+- **√50 between 7.0704 and 7.0715** replaces sin x ≤ x, which is a textbook exercise and was already used to prove the slope of sin x.
+- **"Going deeper"** for both pages (the spec has none): from words to one variable, sketching without a table, counting solutions, comparing climbs; asides on a sprinkler on a wall and on a lap of a circle.
+
 Rules kept from the plan:
 - Books are private references. Every example below is our own or a generic one, and none copies a book's text, problem or figure.
 - Every number was worked out again in Python (sympy), not taken from the notes.

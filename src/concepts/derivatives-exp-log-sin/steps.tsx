@@ -157,7 +157,7 @@ export const steps: readonly Step[] = [
     instruction: "Turn the point. Where does its height stop growing?",
     notice: (s) => {
       const c = cosOf(s);
-      return live(`At ${num(s.deg)}° the height ${eq(sinOf(s))} and its slope ${eq(c)}: ${c === 0 ? "for a moment it neither rises nor falls" : c > 0 ? "the point is rising" : "the point is falling"}.`);
+      return live(`At ${num(s.deg)}° the height ${eq(sinOf(s))} and its slope (per radian) ${eq(c)}: ${c === 0 ? "for a moment it neither rises nor falls" : c > 0 ? "the point is rising" : "the point is falling"}.`);
     },
     enter: [{ to: base({ view: "circle", deg: 0 }), durationMs: 0, holdMs: 700 }, { to: { deg: 50 }, durationMs: 2800 }],
     controls: ["deg"],

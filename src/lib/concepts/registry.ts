@@ -36,7 +36,9 @@ import { meta as limits } from "@/concepts/limits/meta";
 import { meta as logarithms } from "@/concepts/logarithms/meta";
 import { meta as matrixMultiplication } from "@/concepts/matrix-multiplication/meta";
 import { meta as matrixTransformation } from "@/concepts/matrix-transformation/meta";
+import { meta as maximaMinima } from "@/concepts/maxima-minima/meta";
 import { meta as meanMedian } from "@/concepts/mean-median/meta";
+import { meta as meanValueTheorem } from "@/concepts/mean-value-theorem/meta";
 import { meta as negativeNumbers } from "@/concepts/negative-numbers/meta";
 import { meta as normalDistribution } from "@/concepts/normal-distribution/meta";
 import { meta as probability } from "@/concepts/probability/meta";
@@ -74,6 +76,8 @@ export const CONCEPT_METAS = [
   derivative,
   derivativeRules,
   derivativesExpLogSin,
+  maximaMinima,
+  meanValueTheorem,
   integralAsArea,
   fundamentalTheorem,
   vectors,

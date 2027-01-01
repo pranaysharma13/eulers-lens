@@ -36,7 +36,9 @@ import { theory as limits } from "@/concepts/limits/theory";
 import { theory as logarithms } from "@/concepts/logarithms/theory";
 import { theory as matrixMultiplication } from "@/concepts/matrix-multiplication/theory";
 import { theory as matrixTransformation } from "@/concepts/matrix-transformation/theory";
+import { theory as maximaMinima } from "@/concepts/maxima-minima/theory";
 import { theory as meanMedian } from "@/concepts/mean-median/theory";
+import { theory as meanValueTheorem } from "@/concepts/mean-value-theorem/theory";
 import { theory as negativeNumbers } from "@/concepts/negative-numbers/theory";
 import { theory as normalDistribution } from "@/concepts/normal-distribution/theory";
 import { theory as probability } from "@/concepts/probability/theory";
@@ -60,6 +62,8 @@ export const THEORIES: Partial<Record<RegisteredSlug, ConceptTheory<unknown>>> =
   derivative,
   "derivative-rules": derivativeRules,
   "derivatives-exp-log-sin": derivativesExpLogSin,
+  "maxima-minima": maximaMinima,
+  "mean-value-theorem": meanValueTheorem,
   "integral-as-area": integralAsArea,
   "fundamental-theorem": fundamentalTheorem,
 

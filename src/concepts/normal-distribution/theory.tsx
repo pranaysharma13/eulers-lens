@@ -1,6 +1,7 @@
 // Theory for the normal curve page. Server-rendered only (imported by src/lib/concepts/theories.ts).
 // Areas are always rounded (≈ or "about"), and each one is checked by the 4c math script.
 
+import Link from "next/link";
 import { Formula } from "@/components/Formula";
 import type { ConceptTheory } from "@/lib/concepts/types";
 import type { NormalState } from "./math";
@@ -30,6 +31,13 @@ export const theory: ConceptTheory<NormalState> = {
         <li>≈ 95.45% within 2,</li>
         <li>≈ 99.73% within 3.</li>
       </ul>
+      <p>
+        You can also see σ in the shape. The curve bends down in the middle and up further out, and it switches{" "}
+        <Link href="/concepts/maxima-minima" className="underline underline-offset-4">
+          exactly one standard deviation
+        </Link>{" "}
+        from the mean on each side.
+      </p>
     </>
   ),
 
