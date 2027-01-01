@@ -9,7 +9,7 @@ Every concept is one scroll page:
 - **The story**: short steps you scroll through beside a visual that stays in view and changes as you read. Each step has one idea, one instruction and a "What to notice" line, and at least one step asks you to predict before you see.
 - **Explore**: every control unlocked, with live numeric readouts, a Reset button and small challenges.
 - **Theory**: the answer, a definition, why it works, worked examples, common pitfalls and check-yourself questions.
-- **Going deeper** (on the calculus pages so far): an optional, closed section with methods, practice questions with full answers, and a surprising aside.
+- **Going deeper** (on the foundations and calculus pages so far): an optional, closed section with methods, practice questions with full answers, and a surprising aside.
 - **Color-linked formulas**: the same color means the same thing in the picture and in the formula.
 - **Links** to the concept's prerequisites and to what comes next.
 
@@ -23,6 +23,7 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 |---|---|---|
 | Foundations | Negative numbers: the line goes both ways | `/concepts/negative-numbers` |
 | Foundations | Fractions: the points between whole numbers | `/concepts/fractions` |
+| Foundations | Ratios and percentages: comparing by multiplying | `/concepts/ratios-and-percentages` |
 | Foundations | The coordinate plane: an address for every point | `/concepts/coordinate-plane` |
 | Foundations | Functions: one input, one output | `/concepts/functions` |
 | Algebra | Solving equations: keep the balance | `/concepts/solving-equations` |
@@ -163,3 +164,4 @@ Use colors only through the names in `src/lib/palette.ts`, and show live numbers
 | F | More foundations and algebra: negative numbers, fractions, solving equations, exponential growth, logarithms | Done |
 | 6 | Multivariable calculus: tangent planes, the chain rule, summits and passes, Lagrange multipliers, double integrals, vector fields, divergence and curl, Green's theorem | Done |
 | R | Deeper calculus: a "Going deeper" section on every calculus page, plus derivative rules, slopes of eˣ, ln x and sin x, highest and lowest points, the mean value theorem, substitution and by parts, endless regions | Done |
+| R | Deeper foundations, algebra and trigonometry: a "Going deeper" section on every page, plus seven new pages, starting with ratios and percentages | In progress |

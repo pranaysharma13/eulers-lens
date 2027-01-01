@@ -14,6 +14,8 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<IntegralSt
   const { a, b, n, rule } = state;
   const dx = dxOf(a, b, n);
   const width = viewBox.x[1] - viewBox.x[0];
+  const outward = (a <= b ? 0.035 : -0.035) * width;
+  const nameY = 0.065 * (viewBox.y[1] - viewBox.y[0]);
   const canDrag = isEnabled("bounds");
   const thin = n > 60;
   const level = state.showLevel ? averageOf(state.fn, a, b) : null;
@@ -107,11 +109,11 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<IntegralSt
         </>
       )}
       <Plot.OfX y={f} color={cssVar("curve")} weight={3} />
-      {/* Bound labels sit a little inside the bottom edge (Mafs text attached at an edge gets clipped). */}
-      <Text x={a} y={viewBox.y[0] + 0.06 * (viewBox.y[1] - viewBox.y[0])} color={cssVar("input")} size={15}>
+      {/* The names of the two ends stand above the axis and outside the interval, so they never touch the axis numbers below it. */}
+      <Text x={a - outward} y={nameY} color={cssVar("input")} size={15} svgTextProps={{ className: "mafs-shadow" }}>
         a
       </Text>
-      <Text x={b} y={viewBox.y[0] + 0.06 * (viewBox.y[1] - viewBox.y[0])} color={cssVar("input")} size={15}>
+      <Text x={b + outward} y={nameY} color={cssVar("input")} size={15} svgTextProps={{ className: "mafs-shadow" }}>
         b
       </Text>
       {canDrag ? (

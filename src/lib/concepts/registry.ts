@@ -25,6 +25,7 @@ import { meta as expectedValue } from "@/concepts/expected-value/meta";
 import { meta as exponentialGrowth } from "@/concepts/exponential-growth/meta";
 import { meta as fourierSeries } from "@/concepts/fourier-series/meta";
 import { meta as fractions } from "@/concepts/fractions/meta";
+import { meta as ratiosAndPercentages } from "@/concepts/ratios-and-percentages/meta";
 import { meta as functions } from "@/concepts/functions/meta";
 import { meta as fundamentalTheorem } from "@/concepts/fundamental-theorem/meta";
 import { meta as gradient } from "@/concepts/gradient/meta";
@@ -62,6 +63,7 @@ import { LEVELS, type ConceptMeta, type Level } from "./types";
 export const CONCEPT_METAS = [
   negativeNumbers,
   fractions,
+  ratiosAndPercentages,
   coordinatePlane,
   functions,
   solvingEquations,

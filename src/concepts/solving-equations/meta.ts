@@ -9,6 +9,6 @@ export const meta = {
   hook: "Three identical boxes and a 4 kg weight balance 19 kg on the other pan. How heavy is one box?",
   summary: "Take weights and boxes off both pans, meet a balloon that pulls up, and see an equation as two lines that cross once, never, or everywhere.",
   prerequisites: ["negative-numbers", "fractions", "functions"],
-  next: ["slope", "quadratics"],
+  next: ["slope", "quadratics", "inequalities"],
   tags: ["algebra", "equation", "unknown", "variable", "solve for x", "linear equation", "balance", "solution", "no solution", "identity"],
 } as const satisfies ConceptMeta;

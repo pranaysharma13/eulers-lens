@@ -11,6 +11,6 @@ export const meta = {
     "Count squares on the sides of a right triangle, watch a sliding-triangles proof, see what changes without a right angle, and measure distances.",
   hook: "A 5 m ladder leans against a wall with its foot 3 m out from the wall. How high up the wall does it reach?",
   prerequisites: ["coordinate-plane"],
-  next: ["unit-circle", "vectors"],
+  next: ["unit-circle", "vectors", "law-of-sines"],
   tags: ["geometry", "pythagoras", "pythagorean theorem", "right triangle", "hypotenuse", "proof", "law of cosines", "distance formula"],
 } as const satisfies ConceptMeta;

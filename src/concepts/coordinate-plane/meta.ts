@@ -4,7 +4,7 @@ export const meta = {
   slug: "coordinate-plane",
   title: "The coordinate plane: an address for every point",
   level: "foundations",
-  order: 3,
+  order: 4,
   intuition:
     "Two number lines crossing at right angles give every point in the plane an address, (x, y): how far right, then how far up.",
   hook: "Something is buried exactly halfway between a tree at (−2, 1) and a tree at (4, 3). Can you name the spot without drawing a map?",
