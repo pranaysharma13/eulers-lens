@@ -28,7 +28,9 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 | Foundations | Functions: one input, one output | `/concepts/functions` |
 | Algebra | Solving equations: keep the balance | `/concepts/solving-equations` |
 | Algebra | Slope: rise over run | `/concepts/slope` |
+| Algebra | Moving and stretching graphs | `/concepts/graph-transformations` |
 | Algebra | Parabolas: the shape of x² | `/concepts/quadratics` |
+| Algebra | Inequalities: which numbers fit? | `/concepts/inequalities` |
 | Algebra | Exponential growth: multiply, don't add | `/concepts/exponential-growth` |
 | Algebra | Logarithms: counting the multiplications | `/concepts/logarithms` |
 | Geometry & trigonometry | The Pythagorean theorem | `/concepts/pythagorean-theorem` |
@@ -164,4 +166,4 @@ Use colors only through the names in `src/lib/palette.ts`, and show live numbers
 | F | More foundations and algebra: negative numbers, fractions, solving equations, exponential growth, logarithms | Done |
 | 6 | Multivariable calculus: tangent planes, the chain rule, summits and passes, Lagrange multipliers, double integrals, vector fields, divergence and curl, Green's theorem | Done |
 | R | Deeper calculus: a "Going deeper" section on every calculus page, plus derivative rules, slopes of eˣ, ln x and sin x, highest and lowest points, the mean value theorem, substitution and by parts, endless regions | Done |
-| R | Deeper foundations, algebra and trigonometry: a "Going deeper" section on every page, plus seven new pages, starting with ratios and percentages | In progress |
+| R | Deeper foundations, algebra and trigonometry: a "Going deeper" section on every page, plus seven new pages. Built so far: ratios and percentages, moving and stretching graphs, inequalities | In progress |

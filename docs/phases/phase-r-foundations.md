@@ -33,6 +33,24 @@ The build plan for PR A1 (the foundations pages; ratios and percentages) was app
 - **Three examples and four pitfalls at most:** "3/8 as a percentage" moved from fractions to the ratios page. "Undoing 2x + 1" moved to Going deeper on the functions page, and the pitfall about rejecting x² made room there, because step 5 of the story covers it.
 - **Links to pages that don't exist yet** are only at the bottom of a page, where they say "coming soon". Sentences that link to a page come with that page. So does "Moving and stretching graphs" as a prerequisite of parabolas and sine waves (A2).
 
+## Changes made while building PR A2
+
+The build plan for PR A2 (solving equations, slope and parabolas; moving and stretching graphs; inequalities) was approved on 2027-01-01 with these changes to the spec below. Where the two differ, this list is right.
+
+- **Moving graphs, question:** it gives three of yesterday's temperatures and asks about 9 am today, so that readers have to look back 2 hours and meet the surprising minus. The answer is still 15 °C.
+- **Moving graphs, step 8** is called "You will meet these moves again", because parabolas and sine waves come later in the new order.
+- **Moving graphs, challenge 2** accepts every graph that fits: −2|x − 1| + 4 and −|2(x − 1)| + 4 are the same V. Theory says why two moves can give one picture.
+- **Inequalities, the guess and the trap** use the question itself: dividing x > x² by x gives 1 > x, and that lets in every negative number. Flipping the sign is a step of its own, without a guess, because the page on negative numbers already teaches it.
+- **Inequalities, example:** a museum membership ($48, then $5 a visit, against $14 a visit) replaces the gym. It pays off from the 6th visit.
+- **Inequalities, aside:** the half planes are x + 3y ≤ 9 and 2x + y ≤ 8.
+- **Inequalities, next page:** limits as well as polynomials, because "within r of a" is how a limit is made precise, and polynomials don't exist yet.
+- **Solving equations, aside:** x² = 12x − 11, with the solutions 1 and 11, replaces 2ˣ = x², which moves to the page on exponential growth (A3).
+- **Solving equations, Theory** shows strangers in two lines (x = 3 and x² = 9). √(x + 6) = x is a method in Going deeper.
+- **Slope, methods:** reading the slope from 3x + 2y = 6, and the distance from a point to a line. Where two lines cross is part of the second one.
+- **Slope, practice:** a right angle found from slopes, and the lines through one point, replace two ideas that the page already had.
+- **Parabolas, example:** 2x² − 10x + 8, with the vertex (2.5, −4.5) and the roots 1 and 4. The vertex of 2x² − 12x + 10 is at −8, which Explore can't show.
+- **Parabolas, Going deeper:** the sum and the product of the roots are a method there instead of Theory. The practice has a rope of 28 m and an equation read out over a bad phone line.
+
 ## 1. What this spec does
 
 1. **Deepens the 12 live pages:** mostly Theory, pitfalls and the collapsed **Going deeper** section, which the calculus spec introduced and which was approved for "other levels in their own specs". Only the unit circle gets a new story step. Explore stays as it is unless noted.

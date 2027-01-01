@@ -3,6 +3,7 @@
 
 import { Formula } from "@/components/Formula";
 import type { ConceptTheory } from "@/lib/concepts/types";
+import { FarPicture } from "./FarPicture";
 import type { EqState } from "./math";
 
 export const theory: ConceptTheory<EqState> = {
@@ -30,8 +31,11 @@ export const theory: ConceptTheory<EqState> = {
           If a ≠ c, there is exactly one solution: <Formula tex={(c) => `${c("input", "x")} = \\frac{d - b}{a - c}`} />.
         </li>
         <li>If a = c and b ≠ d, there is no solution. The two lines are parallel.</li>
-        <li>If a = c and b = d, every number is a solution. The two lines are the same.</li>
+        <li>If a = c and b = d, every number is a solution. Such an equation is called an <strong>identity</strong>. The two lines are the same.</li>
       </ul>
+      <p>
+        Not every move is safe. Squaring both sides of x = 3 gives x² = 9, and −3 solves that too. So after squaring, put every answer back into the <em>first</em> equation.
+      </p>
     </>
   ),
 
@@ -107,6 +111,10 @@ export const theory: ConceptTheory<EqState> = {
       mistake: <>Losing the sign: from 5 − 2x = 1 to 2x = −4.</>,
       fix: <>Add 2x to both sides first: 5 = 2x + 1. Then 4 = 2x, so x = 2. Check: 5 − 2 × 2 = 1.</>,
     },
+    {
+      mistake: <>Squaring both sides, and then believing every answer.</>,
+      fix: <>√x = −3 has no solution, because a root is never negative. Squaring gives x = 9, but √9 is 3. Always check at the end.</>,
+    },
   ],
 
   check: [
@@ -123,4 +131,77 @@ export const theory: ConceptTheory<EqState> = {
       answer: <>The right side is 4x + 2d, so 2d has to be 6. That gives d = 3.</>,
     },
   ],
+
+  deeper: {
+    methods: [
+      {
+        title: "When x is in the bottom of a fraction",
+        body: (
+          <>
+            <p>
+              Multiply both sides by the bottom, and note which x would make it 0. That x can&rsquo;t be a solution, because nobody can divide by 0. For x ≠ 1:
+            </p>
+            <Formula display tex="\begin{aligned} \frac{x + 3}{x - 1} &= 2 \\[2pt] x + 3 &= 2(x - 1) \\ x &= 5 \end{aligned}" />
+            <p>Check: 8/4 = 2. The note matters more here:</p>
+            <Formula display tex="\frac{x}{x - 2} = \frac{2}{x - 2}" />
+            <p>Multiplying by x − 2 leaves x = 2. But for x = 2 both sides are divided by 0. So this equation has no solution.</p>
+          </>
+        ),
+      },
+      {
+        title: "When x is under a root",
+        body: (
+          <>
+            <p>Get the root alone on one side, square both sides, solve, and check. Take √(x + 6) = x:</p>
+            <Formula display tex="\begin{aligned} x + 6 &= x^2 \\ x^2 - x - 6 &= 0 \\ (x - 3)(x + 2) &= 0 \end{aligned}" />
+            <p>
+              That gives 3 and −2. For 3 it works: √9 = 3. For −2 the left side is √4 = 2, and the right side is −2. So −2 is a stranger that came in when we squared. It solves −√(x + 6) = x, which has the same
+              square. The only solution is 3.
+            </p>
+          </>
+        ),
+      },
+    ],
+    practice: [
+      {
+        question: <>Solve √(x + 1) = −2. Do you need to calculate?</>,
+        answer: <p>No. A square root is never negative, so there is no solution. Squaring would give x + 1 = 4 and the stranger x = 3, but √4 is 2.</p>,
+      },
+      {
+        question: <>For which number k does kx + 3 = 2x + 7 have no solution?</>,
+        answer: <p>For k = 2. Then both sides have the same number of x&rsquo;s, and 3 = 7 is left. For every other k you get x = 4/(k − 2).</p>,
+      },
+      {
+        question: <>Temperatures in °F are 9/5 times those in °C, plus 32. At which temperature do both show the same number?</>,
+        answer: (
+          <p>
+            At −40. If both show x, then x = (9/5)x + 32. Take (9/5)x off both sides: −(4/5)x = 32, so x = −40. Check: 9/5 · (−40) + 32 = −72 + 32 = −40.
+          </p>
+        ),
+      },
+      {
+        question: <>A team has won 12 of its 20 games. How many games in a row must it win now, so that it has won 75% of all its games?</>,
+        answer: (
+          <p>
+            With n more wins it has won 12 + n of 20 + n games. So (12 + n)/(20 + n) = 3/4. Multiply by 4(20 + n): 48 + 4n = 60 + 3n, so n = 12. Check: 24 of 32 is 3/4.
+          </p>
+        ),
+      },
+    ],
+    aside: {
+      title: "The answer off the screen",
+      body: (
+        <>
+          <p>
+            Solve x² = 12x − 11. You try a few numbers, and 1 works: 1 = 12 − 11. You draw both graphs near 0 and see one crossing. Done? No. Zoom out, and there is another one at 11, where both sides are 121.
+          </p>
+          <FarPicture />
+          <p>
+            A drawing shows only what fits in its window. But thinking tells you to look farther. Just after 1 the line is above x². A straight line climbs at the same rate forever, while x² climbs faster and
+            faster, so x² has to catch up. Then there are no more: x² − 12x + 11 = (x − 1)(x − 11), and a product is 0 only when one of its factors is.
+          </p>
+        </>
+      ),
+    },
+  },
 };

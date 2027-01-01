@@ -10,6 +10,6 @@ export const meta = {
   summary:
     "Drag two points to see rise over run, find the slope and intercept of y = mx + b, and meet zero and undefined slopes.",
   prerequisites: ["functions", "fractions"],
-  next: ["quadratics", "derivative"],
+  next: ["graph-transformations", "quadratics", "derivative"],
   tags: ["algebra", "slope", "rise over run", "gradient", "steepness", "linear equation", "y = mx + b", "intercept", "vertical line", "horizontal line"],
 } as const satisfies ConceptMeta;

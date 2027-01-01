@@ -1,10 +1,13 @@
 // Theory for the negative numbers page. Server-rendered only (imported by src/lib/concepts/theories.ts).
 // Every number here is exact, and each one is checked by the Fa math script.
 
+import Link from "next/link";
 import { Formula } from "@/components/Formula";
 import type { ConceptTheory } from "@/lib/concepts/types";
 import { FoldPicture } from "./FoldPicture";
 import type { NegState } from "./math";
+
+const link = "underline underline-offset-4";
 
 export const theory: ConceptTheory<NegState> = {
   answer: (
@@ -28,7 +31,11 @@ export const theory: ConceptTheory<NegState> = {
       <p>One number is less than another when it lies further to the left on the line: −5 &lt; −2 &lt; 0 &lt; 1.</p>
       <p>
         Multiplying by a positive number keeps this order. Multiplying by a negative number <strong>reverses</strong> it, because left and right of 0 trade places. So 2 &lt; 3 turns into
-        −2 &gt; −3. In general, if a &lt; b and c &lt; 0, then ac &gt; bc.
+        −2 &gt; −3. In general, if a &lt; b and c &lt; 0, then ac &gt; bc. This is why an{" "}
+        <Link href="/concepts/inequalities" className={link}>
+          inequality
+        </Link>{" "}
+        turns its sign around when you multiply it by a negative number.
       </p>
     </>
   ),
@@ -202,7 +209,11 @@ export const theory: ConceptTheory<NegState> = {
           <FoldPicture />
           <p>
             Draw |x| above every x and you get a V. To the right of 0 it goes up 1 for every step. To the left it does the same in the other direction. Right at the fold there is a sharp corner. And
-            |x − 2| makes the same V, with the fold at 2.
+            |x − 2| makes the same V, with the fold at 2. Why a minus moves it to the right is on the page about{" "}
+            <Link href="/concepts/graph-transformations" className={link}>
+              moving graphs
+            </Link>
+            .
           </p>
         </>
       ),

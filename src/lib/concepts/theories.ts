@@ -25,6 +25,8 @@ import { theory as expectedValue } from "@/concepts/expected-value/theory";
 import { theory as exponentialGrowth } from "@/concepts/exponential-growth/theory";
 import { theory as fourierSeries } from "@/concepts/fourier-series/theory";
 import { theory as fractions } from "@/concepts/fractions/theory";
+import { theory as inequalities } from "@/concepts/inequalities/theory";
+import { theory as graphTransformations } from "@/concepts/graph-transformations/theory";
 import { theory as ratiosAndPercentages } from "@/concepts/ratios-and-percentages/theory";
 import { theory as functions } from "@/concepts/functions/theory";
 import { theory as fundamentalTheorem } from "@/concepts/fundamental-theorem/theory";
@@ -134,4 +136,6 @@ export const THEORIES: Partial<Record<RegisteredSlug, ConceptTheory<unknown>>> =
 
   // Phase R, foundations
   "ratios-and-percentages": ratiosAndPercentages,
+  "graph-transformations": graphTransformations,
+  inequalities,
 };
