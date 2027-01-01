@@ -223,7 +223,8 @@ export function Visual({ state, update, isEnabled }: ConceptViewProps<LimitState
         {!far && (
           <>
             <Line.Segment point1={[c, y0]} point2={[c, y1]} color={cssVar("input")} opacity={0.45} style="dashed" weight={1.5} />
-            <Text x={c} y={y0 + 0.06 * ySpan} attach="e" attachDistance={6} color={cssVar("input")} size={14}>
+            {/* At c = 0 the axis numbers stand to the right of the line. */}
+            <Text x={c} y={y0 + 0.06 * ySpan} attach={c === 0 ? "w" : "e"} attachDistance={6} color={cssVar("input")} size={14}>
               c = {c}
             </Text>
           </>

@@ -37,7 +37,9 @@ import { Glyph as limits } from "@/concepts/limits/glyph";
 import { Glyph as logarithms } from "@/concepts/logarithms/glyph";
 import { Glyph as matrixMultiplication } from "@/concepts/matrix-multiplication/glyph";
 import { Glyph as matrixTransformation } from "@/concepts/matrix-transformation/glyph";
+import { Glyph as maximaMinima } from "@/concepts/maxima-minima/glyph";
 import { Glyph as meanMedian } from "@/concepts/mean-median/glyph";
+import { Glyph as meanValueTheorem } from "@/concepts/mean-value-theorem/glyph";
 import { Glyph as negativeNumbers } from "@/concepts/negative-numbers/glyph";
 import { Glyph as normalDistribution } from "@/concepts/normal-distribution/glyph";
 import { Glyph as probability } from "@/concepts/probability/glyph";
@@ -70,6 +72,8 @@ const GLYPHS: Readonly<Record<string, GlyphComponent>> = {
   derivative,
   "derivative-rules": derivativeRules,
   "derivatives-exp-log-sin": derivativesExpLogSin,
+  "maxima-minima": maximaMinima,
+  "mean-value-theorem": meanValueTheorem,
   "integral-as-area": integralAsArea,
   "fundamental-theorem": fundamentalTheorem,
   vectors,

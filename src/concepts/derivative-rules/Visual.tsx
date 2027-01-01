@@ -409,7 +409,7 @@ function Divide({ state, f }: Part) {
         rows={[
           { text: `gained right ${eq(d.moved)}`, color: "input", id: "dr-first" },
           { text: `lost on top ${eq(d.moved)}`, color: "output", id: "dr-second" },
-          { text: `height ÷ dx: ${num(d.average)}`, color: "point", rule: true, id: "dr-average" },
+          { text: `change of height ÷ dx: ${num(d.average)}`, color: "point", rule: true, id: "dr-average" },
           { text: `slope −1/x² ${eq(d.slope)}`, color: "slope", bold: true, id: "dr-now" },
         ]}
       />

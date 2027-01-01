@@ -38,6 +38,8 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 | Calculus | The derivative: slope at a point | `/concepts/derivative` |
 | Calculus | Derivative rules: why products have two parts | `/concepts/derivative-rules` |
 | Calculus | Slopes of eˣ, ln x and sin x | `/concepts/derivatives-exp-log-sin` |
+| Calculus | Highest and lowest points | `/concepts/maxima-minima` |
+| Calculus | The mean value theorem: the speed you must have hit | `/concepts/mean-value-theorem` |
 | Calculus | The integral as area | `/concepts/integral-as-area` |
 | Calculus | The fundamental theorem of calculus | `/concepts/fundamental-theorem` |
 | Linear algebra | Vectors: arrows you can add and stretch | `/concepts/vectors` |

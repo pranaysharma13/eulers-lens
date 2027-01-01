@@ -15,7 +15,8 @@ export function titleTransitionName(slug: string) {
 
 /**
  * A concept on the shelf: its glyph, title and summary. "shelf" cards are tall and turn toward you on
- * hover/focus (motion.css); "grid" cards (search results) stay flat. Works on the server and in client components.
+ * hover/focus (motion.css); "grid" cards (search results) stay flat. A title of three lines leaves room for one line less
+ * of the summary. Works on the server and in client components.
  */
 export function ConceptCard({ c, variant = "shelf" }: { c: CardConcept; variant?: "shelf" | "grid" }) {
   return (
@@ -31,7 +32,7 @@ export function ConceptCard({ c, variant = "shelf" }: { c: CardConcept; variant?
       <ViewTransition name={titleTransitionName(c.slug)} share="el-morph" default="none">
         <h3 className="mt-3.5 font-serif text-2xl leading-[1.05] tracking-tight">{c.title}</h3>
       </ViewTransition>
-      <p className={["mt-2 text-sm leading-relaxed text-muted", variant === "shelf" ? "line-clamp-4" : ""].join(" ")}>{c.summary}</p>
+      <p className={["mt-2 text-sm leading-relaxed text-muted", variant === "shelf" ? (c.title.length > 42 ? "line-clamp-3" : "line-clamp-4") : ""].join(" ")}>{c.summary}</p>
     </Link>
   );
 }
