@@ -1,10 +1,13 @@
 // Theory for the exponential growth page. Server-rendered only (imported by src/lib/concepts/theories.ts).
-// Every number here is exact unless marked ≈, and each one is checked by the Fb math script.
+// Every number here is exact unless marked ≈, and each one is checked by the Fb or the A3 math script.
 
 import Link from "next/link";
 import { Formula } from "@/components/Formula";
 import type { ConceptTheory } from "@/lib/concepts/types";
 import type { GrowthState } from "./math";
+import { ThirdAnswerPicture } from "./ThirdAnswerPicture";
+
+const link = "underline underline-offset-4";
 
 export const theory: ConceptTheory<GrowthState> = {
   answer: (
@@ -28,13 +31,18 @@ export const theory: ConceptTheory<GrowthState> = {
       </p>
       <p>
         <strong>Exponential growth</strong> starts at a value A &gt; 0 and multiplies by b in every step, so after t steps it is A · bᵗ. It grows if b &gt; 1 and
-        shrinks if b &lt; 1. A growth of p percent per step means b = 1 + p/100.
+        shrinks if b &lt; 1. A growth of p percent per step means b = 1 + p/100. With b = 2, any 10 steps multiply by 2¹⁰ = 1,024, wherever you start.
       </p>
       <p>
-        <strong>The number e.</strong> A favorite base is e ≈ 2.718. It is a growth factor like any other, and e⁻¹ = 1/e ≈ 0.3679. Where it comes from is
-        told on the page about{" "}
-        <Link href="/concepts/eulers-formula" className="underline underline-offset-4">
-          Euler&rsquo;s formula
+        <strong>The number e.</strong> Say a bank pays 100% interest a year on $1. Paid once, at the end, that makes $2. Paid as 50% twice, it makes 1.5² = 2.25, because the second half-year pays interest on the first. Every
+        month it is (1 + 1/12)¹² ≈ 2.613, and every day (1 + 1/365)³⁶⁵ ≈ 2.7146. More and smaller steps always give a little more, but never more than{" "}
+        <strong>e ≈ 2.71828</strong>. They come as close to it as you like, so e is their{" "}
+        <Link href="/concepts/limits" className={link}>
+          limit
+        </Link>
+        . As a base, e is a growth factor like any other. Why calculus prefers it is told on{" "}
+        <Link href="/concepts/derivatives-exp-log-sin" className={link}>
+          Slopes of eˣ, ln x and sin x
         </Link>
         .
       </p>
@@ -131,4 +139,92 @@ export const theory: ConceptTheory<GrowthState> = {
       ),
     },
   ],
+
+  deeper: {
+    methods: [
+      {
+        title: "Find the factor and the start from two readings",
+        body: (
+          <>
+            <p>A plant in a pond grows by the same factor every week. After 2 weeks it covers 180 m², after 4 weeks 405 m². What is the factor b, and how much was there at the start?</p>
+            <p>Both readings have the form A · bᵗ. Divide the later one by the earlier one, and A cancels:</p>
+            <Formula display tex={(c) => `\\frac{A\\,${c("vector", "b")}^4}{A\\,${c("vector", "b")}^2} = ${c("vector", "b")}^2 = \\frac{405}{180} = 2.25, \\qquad ${c("vector", "b")} = 1.5`} />
+            <p>
+              (A growth factor is positive, so −1.5 is out.) Now go back two weeks: A = 180/2.25 = 80. So the rule is 80 · 1.5ᵗ. Two readings always settle the two numbers, if you know that the growth is exponential.
+            </p>
+          </>
+        ),
+      },
+      {
+        title: "The rule of 72",
+        body: (
+          <>
+            <p>
+              How long does money take to double at p percent a year? A good estimate without a calculator is <strong>72/p</strong> years. At 6% it says 12 years, and the true value is ≈ 11.90. At 9% it says 8, and the true
+              value is ≈ 8.04.
+            </p>
+            <p>
+              It is only an estimate, made for rates of a few percent. At 50% it says 1.44 years, but the true value is ≈ 1.71. Where the true values come from is told on the page about{" "}
+              <Link href="/concepts/logarithms" className={link}>
+                logarithms
+              </Link>
+              : that is where you solve (1 + p/100)ᵗ = 2 for t.
+            </p>
+          </>
+        ),
+      },
+    ],
+    practice: [
+      {
+        question: "The views of a video double every 6 hours. How many times as many does it have after 2 days?",
+        answer: (
+          <p>
+            <strong>256 times.</strong> 48 hours are 8 doublings, and 2⁸ = 256. It is not 16 times.
+          </p>
+        ),
+      },
+      {
+        question: "You get 1% better every day. How much better are you after 365 days? And what if you get 1% worse every day?",
+        answer: (
+          <p>
+            1.01³⁶⁵ ≈ 37.78, so about 38 times as good. Adding 365 times 1% would give only 4.65. The other way, 0.99³⁶⁵ ≈ 0.0255: about 2.6% is left. (Nobody really improves like that for a year. But it shows what
+            small factors do.)
+          </p>
+        ),
+      },
+      {
+        question: "A sheet of tinted glass lets 80% of the light through. How many sheets do you need until less than half of it gets through?",
+        answer: (
+          <p>
+            <strong>4.</strong> Each sheet multiplies by 0.8: 0.8, 0.64, 0.512, 0.4096. Taking away 20% three times does not take away 60%.
+          </p>
+        ),
+      },
+      {
+        question: "Which is bigger, 2¹⁰⁰ or 3⁶⁰? Don’t use a calculator.",
+        answer: (
+          <p>
+            <strong>2¹⁰⁰.</strong> Give both the exponent 20: 2¹⁰⁰ = (2⁵)²⁰ = 32²⁰, and 3⁶⁰ = (3³)²⁰ = 27²⁰. And 32 is bigger than 27.
+          </p>
+        ),
+      },
+    ],
+    aside: {
+      title: "The third answer",
+      body: (
+        <>
+          <p>For which x is 2ˣ = x²? You can guess 2, because 4 = 4, and with a little luck 4, because 16 = 16. Most people stop here. But there is a third answer.</p>
+          <ThirdAnswerPicture />
+          <p>
+            Look to the left of 0. At −1 the square is 1, and 2⁻¹ is only 1/2. At 0 it is the other way around: the square is 0, and 2⁰ is 1. Both curves have no gaps, so they must meet somewhere between −1 and 0. And they
+            meet only once there, because one falls while the other rises.
+          </p>
+          <p>
+            The place is ≈ −0.7667. You can find as many decimals as you like by trying closer and closer numbers. But moving things from side to side, as with other equations, won&rsquo;t get you there. A picture tells you that an
+            answer exists, even if no trick finds it.
+          </p>
+        </>
+      ),
+    },
+  },
 };

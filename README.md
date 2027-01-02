@@ -9,7 +9,7 @@ Every concept is one scroll page:
 - **The story**: short steps you scroll through beside a visual that stays in view and changes as you read. Each step has one idea, one instruction and a "What to notice" line, and at least one step asks you to predict before you see.
 - **Explore**: every control unlocked, with live numeric readouts, a Reset button and small challenges.
 - **Theory**: the answer, a definition, why it works, worked examples, common pitfalls and check-yourself questions.
-- **Going deeper** (on the foundations and calculus pages so far): an optional, closed section with methods, practice questions with full answers, and a surprising aside.
+- **Going deeper** (on the foundations, algebra and calculus pages so far): an optional, closed section with methods, practice questions with full answers, and a surprising aside.
 - **Color-linked formulas**: the same color means the same thing in the picture and in the formula.
 - **Links** to the concept's prerequisites and to what comes next.
 
@@ -31,8 +31,10 @@ The look is "color means math": the page itself is ink on warm paper, so the onl
 | Algebra | Moving and stretching graphs | `/concepts/graph-transformations` |
 | Algebra | Parabolas: the shape of x² | `/concepts/quadratics` |
 | Algebra | Inequalities: which numbers fit? | `/concepts/inequalities` |
+| Algebra | Polynomials: roots, factors and turns | `/concepts/polynomials` |
 | Algebra | Exponential growth: multiply, don't add | `/concepts/exponential-growth` |
 | Algebra | Logarithms: counting the multiplications | `/concepts/logarithms` |
+| Algebra | Sequences and sums: steady steps, steady factors | `/concepts/sequences-and-sums` |
 | Geometry & trigonometry | The Pythagorean theorem | `/concepts/pythagorean-theorem` |
 | Geometry & trigonometry | The unit circle: where sine and cosine come from | `/concepts/unit-circle` |
 | Geometry & trigonometry | Sine waves: height, speed and timing | `/concepts/sine-waves` |
@@ -166,4 +168,4 @@ Use colors only through the names in `src/lib/palette.ts`, and show live numbers
 | F | More foundations and algebra: negative numbers, fractions, solving equations, exponential growth, logarithms | Done |
 | 6 | Multivariable calculus: tangent planes, the chain rule, summits and passes, Lagrange multipliers, double integrals, vector fields, divergence and curl, Green's theorem | Done |
 | R | Deeper calculus: a "Going deeper" section on every calculus page, plus derivative rules, slopes of eˣ, ln x and sin x, highest and lowest points, the mean value theorem, substitution and by parts, endless regions | Done |
-| R | Deeper foundations, algebra and trigonometry: a "Going deeper" section on every page, plus seven new pages. Built so far: ratios and percentages, moving and stretching graphs, inequalities | In progress |
+| R | Deeper foundations, algebra and trigonometry: a "Going deeper" section on every page, plus seven new pages. Built so far: ratios and percentages, moving and stretching graphs, inequalities, polynomials, sequences and sums | In progress |

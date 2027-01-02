@@ -158,7 +158,12 @@ export const theory: ConceptTheory<FitState> = {
             </p>
             <Formula display tex="\begin{array}{c|ccc} & x < 1 & 1 < x < 4 & x > 4 \\ \hline (x-1)^2 & + & + & + \\ x - 4 & - & - & + \\ \hline \text{product} & - & - & + \end{array}" />
             <p>
-              So all numbers below 4 fit, except 1, where the product is 0 and not below it: x &lt; 1 or 1 &lt; x &lt; 4. A factor with an even power doesn&rsquo;t change the sign. One with an odd power does.
+              So all numbers below 4 fit, except 1, where the product is 0 and not below it: x &lt; 1 or 1 &lt; x &lt; 4. A factor with an even power doesn&rsquo;t change the sign. One with an odd power does. What
+              that looks like on a curve is told on{" "}
+              <Link href="/concepts/polynomials" className={link}>
+                polynomials
+              </Link>
+              .
             </p>
           </>
         ),

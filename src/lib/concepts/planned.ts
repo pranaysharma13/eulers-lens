@@ -1,7 +1,5 @@
 /** Titles for referenced concepts that aren't built yet (shown as "coming soon"). */
 export const PLANNED_TITLES: Readonly<Record<string, string>> = {
-  polynomials: "Polynomials: roots, factors and turns",
-  "sequences-and-sums": "Sequences and sums: steady steps, steady factors",
   "law-of-sines": "Any triangle: the law of sines",
   circles: "Circles: π, arcs and the angles on a chord",
 };

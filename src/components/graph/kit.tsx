@@ -1,12 +1,13 @@
 "use client";
 
 // Drawing pieces for graphs in SVG pixels: a graph's place in the frame, curves, tangents, a strip of signs under the graph, and dots
-// you can drag. Used by the pages about highest points and the mean value theorem.
+// you can drag.
 
 import type { CSSProperties, ComponentProps, ReactNode } from "react";
 import { MovablePoint } from "mafs";
 import { AXIS, PAPER, Txt, path, stroke, type Px } from "@/components/surface/kit";
 import { usePixelFrame, type PixelFrame } from "@/lib/hooks/usePixelFrame";
+import { num } from "@/lib/math/terms";
 import { cssVar, type PaletteName } from "@/lib/palette";
 
 /** Text in a big picture is a little bigger than on a phone. */
@@ -21,6 +22,16 @@ export function Title({ children, testId }: { testId: string; children: ReactNod
     <text x={(f.left + f.right) / 2} y={f.top + 17 * k} fontSize={14 * k} fontWeight={600} textAnchor="middle" dominantBaseline="central" className="mafs-shadow" style={{ fill: "var(--el-fg)" }} pointerEvents="none" data-testid={testId}>
       {children}
     </text>
+  );
+}
+
+/** One line of text at the bottom of the picture. */
+export function Foot({ children, testId }: { testId: string; children: ReactNode }) {
+  const f = usePixelFrame();
+  return (
+    <T x={(f.left + f.right) / 2} y={f.bottom - 13 * textScale(f)} size={13} testId={testId}>
+      {children}
+    </T>
   );
 }
 
@@ -63,6 +74,33 @@ export function Curve({ g, y, from, to, color = "curve", width = 3, opacity, das
     return [g.X(x), g.Y(y(x))];
   });
   return <path d={path(pts)} style={stroke(color, width, dash)} opacity={opacity} data-testid={testId} />;
+}
+
+/** A line through places in pixels, cut off at the edges of the graph. */
+export function cutPath(pts: readonly Px[], { left, right, top, bottom }: Area): string {
+  const out: string[] = [];
+  let pen: Px | null = null;
+  for (let i = 1; i < pts.length; i++) {
+    const [p, q] = [pts[i - 1], pts[i]];
+    const d = [q[0] - p[0], q[1] - p[1]];
+    let [t0, t1] = [0, 1];
+    for (const [step, room] of [[-d[0], p[0] - left], [d[0], right - p[0]], [-d[1], p[1] - top], [d[1], bottom - p[1]]]) {
+      if (step === 0) {
+        if (room < 0) t1 = -1;
+      } else if (step < 0) t0 = Math.max(t0, room / step);
+      else t1 = Math.min(t1, room / step);
+    }
+    if (t0 > t1) {
+      pen = null;
+      continue;
+    }
+    const at = (t: number): Px => [p[0] + d[0] * t, p[1] + d[1] * t];
+    const [a, b] = [at(t0), at(t1)];
+    if (!pen || Math.hypot(pen[0] - a[0], pen[1] - a[1]) > 0.01) out.push(`M${a[0].toFixed(1)} ${a[1].toFixed(1)}`);
+    out.push(`L${b[0].toFixed(1)} ${b[1].toFixed(1)}`);
+    pen = b;
+  }
+  return out.join("");
 }
 
 /** A piece of the line through a point with a slope, `reach` pixels to each side, cut off at the edges of the graph. */
@@ -172,6 +210,89 @@ export function Ticks({ g, xs = [], ys = [], xText = String, yText = (v) => Stri
   );
 }
 
+/** Both axes, when they are in the middle of the picture. */
+export function Axes({ g }: { g: Graph }) {
+  const { left, right, top, bottom } = g.area;
+  return (
+    <g style={{ stroke: AXIS, strokeWidth: 1.5 }}>
+      <line x1={left} x2={right} y1={g.Y(0)} y2={g.Y(0)} />
+      <line x1={g.X(0)} x2={g.X(0)} y1={top} y2={bottom} />
+    </g>
+  );
+}
+/** Numbers beside the two axes, in the middle of the picture. */
+export function AxisNumbers({ g, xs, ys, dot }: { g: Graph; xs: readonly number[]; ys: readonly number[]; dot?: Px }) {
+  const k = textScale(usePixelFrame());
+  const [x0, y0] = [g.X(0), g.Y(0)];
+  // A number that the big dot would cover is left out.
+  const free = (x: number, y: number) => !dot || Math.hypot(x - dot[0], y - dot[1]) > 19;
+  return (
+    <g pointerEvents="none">
+      {xs.map((v) => (
+        <g key={`x${v}`}>
+          <line x1={g.X(v)} x2={g.X(v)} y1={y0 - 3} y2={y0 + 3} style={{ stroke: AXIS, strokeWidth: 1.25 }} />
+          {free(g.X(v), y0 + 12 * k) && (
+            <T x={g.X(v)} y={y0 + 12 * k} size={11}>
+              {num(v)}
+            </T>
+          )}
+        </g>
+      ))}
+      {ys.map((v) => (
+        <g key={`y${v}`}>
+          <line x1={x0 - 3} x2={x0 + 3} y1={g.Y(v)} y2={g.Y(v)} style={{ stroke: AXIS, strokeWidth: 1.25 }} />
+          {free(x0 - 10, g.Y(v)) && (
+            <T x={x0 - 7} y={g.Y(v)} anchor="end" size={11}>
+              {num(v)}
+            </T>
+          )}
+        </g>
+      ))}
+    </g>
+  );
+}
+
+export interface NamedPoint {
+  at: Px;
+  text: string;
+  color: PaletteName;
+  /** Where the label would rather be. */
+  first?: "above" | "below" | "right";
+  /** With "right": how far to the right, in pixels. */
+  by?: number;
+}
+/** Dots with their places written next to them, clear of each other and of the graphs where there is room. */
+export function PointNames({ items, lines, area, testId }: { testId: string; items: readonly NamedPoint[]; lines: readonly Px[]; area: Area }) {
+  const k = textScale(usePixelFrame());
+  const places = items.map(({ at: [x, y], text, first, by = 12 }) => {
+    const up = [
+      { x, y: y - 16 * k, anchor: "middle" as const },
+      { x: x + 11, y: y - 9 * k, anchor: "start" as const },
+      { x: x - 11, y: y - 9 * k, anchor: "end" as const },
+    ];
+    const down = [
+      { x, y: y + 16 * k, anchor: "middle" as const },
+      { x: x + 11, y: y + 9 * k, anchor: "start" as const },
+      { x: x - 11, y: y + 9 * k, anchor: "end" as const },
+    ];
+    const places = first === "below" ? [...down, ...up] : first === "right" ? [{ x: x + by, y: y + 1, anchor: "start" as const }, ...up, ...down] : [...up, ...down];
+    return { text, places };
+  });
+  const spots = placeLabels(places, [...lines, ...items.map((i) => i.at)], { left: area.left, right: area.right }, k);
+  return (
+    <g pointerEvents="none">
+      {spots.map(
+        (s, i) =>
+          s && (
+            <T key={i} x={s.x} y={s.y} anchor={s.anchor} size={12.5} bold color={items[i].color} testId={`${testId}-${i}`}>
+              {s.text}
+            </T>
+          ),
+      )}
+    </g>
+  );
+}
+
 /** A dot at a place given in pixels. When active it can be dragged or moved with the arrow keys; `snap` gives the nearest allowed place. */
 export function DragDot({ g, at, active, snap, onMove, color = "point", r = 6, testId }: { g: Graph; at: Px; active: boolean; snap: (p: Px) => Px; onMove: (p: Px) => void; color?: PaletteName; r?: number; testId?: string }) {
   if (!active) return <circle cx={at[0]} cy={at[1]} r={r} style={{ fill: cssVar(color), stroke: PAPER, strokeWidth: 1.5 }} pointerEvents="none" data-testid={testId} />;
@@ -179,12 +300,12 @@ export function DragDot({ g, at, active, snap, onMove, color = "point", r = 6, t
 }
 /**
  * Around two dots that can come close to each other. Mafs lets you grab a dot from 30 px away, so on a phone the upper dot would
- * take the touches meant for the lower one. This ends each dot's reach halfway between the two.
+ * take the touches meant for the lower one. This ends each dot's reach halfway between the two, and its halo takes no touches.
  */
 export function NearDots({ a, b, children }: { a: Px; b: Px; children: ReactNode }) {
   const reach = Math.min(30, Math.max(10, Math.hypot(a[0] - b[0], a[1] - b[1]) / 2));
   return (
-    <g className="[&_.mafs-movable-point-hitbox]:[r:var(--reach)]" style={{ "--reach": `${reach}px` } as CSSProperties}>
+    <g className="[&_.mafs-movable-point-focus]:pointer-events-none [&_.mafs-movable-point-hitbox]:[r:var(--reach)] [&_.mafs-movable-point-ring]:pointer-events-none" style={{ "--reach": `${reach}px` } as CSSProperties}>
       {children}
     </g>
   );
