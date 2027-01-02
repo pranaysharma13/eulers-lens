@@ -150,6 +150,13 @@ export const theory: ConceptTheory<FracState> = {
             <p>
               If other digits come first, shift twice. For x = 0.58333…, take 1000x = 583.333… and 100x = 58.333…. The difference is 900x = 525, so x = 525/900 = 7/12.
             </p>
+            <p>
+              A repeating decimal is an endless sum, here 0.216 + 0.000216 + …. Why such a sum has a value at all is told on{" "}
+              <Link href="/concepts/sequences-and-sums" className={link}>
+                sequences and sums
+              </Link>
+              .
+            </p>
           </>
         ),
       },

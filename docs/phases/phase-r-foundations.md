@@ -51,6 +51,23 @@ The build plan for PR A2 (solving equations, slope and parabolas; moving and str
 - **Parabolas, example:** 2x² − 10x + 8, with the vertex (2.5, −4.5) and the roots 1 and 4. The vertex of 2x² − 12x + 10 is at −8, which Explore can't show.
 - **Parabolas, Going deeper:** the sum and the product of the roots are a method there instead of Theory. The practice has a rope of 28 m and an equation read out over a bad phone line.
 
+## Changes made while building PR A3
+
+The build plan for PR A3 (exponential growth and logarithms; polynomials; sequences and sums) was approved on 2027-01-02 with these changes to the spec below. Where the two differ, this list is right.
+
+- **Polynomials, question:** the roots are −2, 1 and 5, and the curve passes through (0, 5). At x = 3 the height is −10.
+- **Polynomials, the guess:** what the curve does where two roots meet. The sign between two roots is already on the page about inequalities.
+- **Polynomials, the level line** is on x³ + 3x². A level meets it exactly twice at 0 and at 4, and the challenge asks for the one that isn't 0.
+- **Polynomials, example:** the remainder of x³ − 3x + 7 divided by x − 2. It is still 9.
+- **Exponential growth, aside:** 2ˣ = x² and its third answer, ≈ −0.7667. The rule of 72 is a method, in place of "percentages multiply", which the page already has twice.
+- **Exponential growth, method:** the factor and the start from two readings, 180 after 2 weeks and 405 after 4 (1.5 and 80).
+- **Exponential growth, practice:** the views of a video, 1% a day, tinted glass, and 2¹⁰⁰ against 3⁶⁰.
+- **Logarithms, method:** the unknown in two exponents (100 · 1.5ᵗ = 900 · 1.2ᵗ) replaces 3ˣ = 20, because the page already solves 1.05ᵗ = 2.
+- **Logarithms, practice:** the first digit of 3⁵⁰ replaces its number of digits. The broken proof uses 0.9 and is only in the practice, so the page has four pitfalls.
+- **Logarithms, story:** in the steps with the slide rule, the notice no longer says "starts at the left" while the ruler is moving.
+- **Sequences, examples:** saving $100 every year at 5%, and 0.216216… = 8/37.
+- **Sequences, aside:** cubes add up to a square. The odd numbers that add up to squares are a step of the story.
+
 ## 1. What this spec does
 
 1. **Deepens the 12 live pages:** mostly Theory, pitfalls and the collapsed **Going deeper** section, which the calculus spec introduced and which was approved for "other levels in their own specs". Only the unit circle gets a new story step. Explore stays as it is unless noted.

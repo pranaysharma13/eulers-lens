@@ -10,8 +10,10 @@ const base = (over: Partial<LogState>): LogState => ({ ...initialState, morph: 0
 const live = (text: string) => <span data-testid="notice-live">{text}</span>;
 const doublings = (n: number) => `${n} ${n === 1 ? "doubling" : "doublings"}`;
 
-const slideNotice = (s: LogState) =>
-  live(isSet(s.shift) ? `The 1 of the upper ruler is at ${tenths(s.a)}. Below its ${tenths(s.b)} you read ${productText(s)}.` : `The upper ruler starts at the left. Its 1 has to go to the ${tenths(s.a)}.`);
+const slideNotice = (s: LogState) => {
+  if (isSet(s.shift)) return live(`The 1 of the upper ruler is at ${tenths(s.a)}. Below its ${tenths(s.b)} you read ${productText(s)}.`);
+  return live(`${s.shift === 0 ? "The upper ruler starts at the left." : "The upper ruler is on its way."} Its 1 has to go to the ${tenths(s.a)}.`);
+};
 
 export const steps: readonly Step[] = [
   {

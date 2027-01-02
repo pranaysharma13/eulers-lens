@@ -26,6 +26,8 @@ import { meta as exponentialGrowth } from "@/concepts/exponential-growth/meta";
 import { meta as fourierSeries } from "@/concepts/fourier-series/meta";
 import { meta as fractions } from "@/concepts/fractions/meta";
 import { meta as inequalities } from "@/concepts/inequalities/meta";
+import { meta as polynomials } from "@/concepts/polynomials/meta";
+import { meta as sequencesAndSums } from "@/concepts/sequences-and-sums/meta";
 import { meta as graphTransformations } from "@/concepts/graph-transformations/meta";
 import { meta as ratiosAndPercentages } from "@/concepts/ratios-and-percentages/meta";
 import { meta as functions } from "@/concepts/functions/meta";
@@ -73,8 +75,10 @@ export const CONCEPT_METAS = [
   graphTransformations,
   quadratics,
   inequalities,
+  polynomials,
   exponentialGrowth,
   logarithms,
+  sequencesAndSums,
   pythagoreanTheorem,
   unitCircle,
   sineWaves,

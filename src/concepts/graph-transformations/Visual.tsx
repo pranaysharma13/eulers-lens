@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { MafsFrame } from "@/components/MafsFrame";
-import { DragDot, NearDots, T, Ticks, Title, graphIn, placeLabels, textScale, type Area, type Graph } from "@/components/graph/kit";
+import { Axes, AxisNumbers, DragDot, NearDots, PointNames, T, Ticks, Title, cutPath, graphIn, textScale, type Area, type Graph, type NamedPoint } from "@/components/graph/kit";
 import { AXIS, Arrow, Dot, stroke, type Px } from "@/components/surface/kit";
 import type { ConceptViewProps } from "@/lib/concepts/types";
 import { usePixelFrame } from "@/lib/hooks/usePixelFrame";
@@ -53,119 +53,12 @@ function Foot({ children }: { children: ReactNode }) {
   );
 }
 
-/** A line through places in pixels, cut off at the edges of the graph. */
-function cutPath(pts: readonly Px[], { left, right, top, bottom }: Area): string {
-  const out: string[] = [];
-  let pen: Px | null = null;
-  for (let i = 1; i < pts.length; i++) {
-    const [p, q] = [pts[i - 1], pts[i]];
-    const d = [q[0] - p[0], q[1] - p[1]];
-    let [t0, t1] = [0, 1];
-    for (const [step, room] of [[-d[0], p[0] - left], [d[0], right - p[0]], [-d[1], p[1] - top], [d[1], bottom - p[1]]]) {
-      if (step === 0) {
-        if (room < 0) t1 = -1;
-      } else if (step < 0) t0 = Math.max(t0, room / step);
-      else t1 = Math.min(t1, room / step);
-    }
-    if (t0 > t1) {
-      pen = null;
-      continue;
-    }
-    const at = (t: number): Px => [p[0] + d[0] * t, p[1] + d[1] * t];
-    const [a, b] = [at(t0), at(t1)];
-    if (!pen || Math.hypot(pen[0] - a[0], pen[1] - a[1]) > 0.01) out.push(`M${a[0].toFixed(1)} ${a[1].toFixed(1)}`);
-    out.push(`L${b[0].toFixed(1)} ${b[1].toFixed(1)}`);
-    pen = b;
-  }
-  return out.join("");
-}
 function Line({ g, pts, color, dashed, testId }: { g: Graph; pts: readonly Point[]; color: PaletteName; dashed?: boolean; testId?: string }) {
   const d = cutPath(
     pts.map(([x, y]): Px => [g.X(x), g.Y(y)]),
     g.area,
   );
   return d ? <path d={d} style={stroke(color, dashed ? 2 : 3.25, dashed ? "6 5" : undefined)} data-testid={testId} /> : null;
-}
-/** Both axes, when they are in view. */
-function Axes({ g }: { g: Graph }) {
-  const { left, right, top, bottom } = g.area;
-  return (
-    <g style={{ stroke: AXIS, strokeWidth: 1.5 }}>
-      <line x1={left} x2={right} y1={g.Y(0)} y2={g.Y(0)} />
-      <line x1={g.X(0)} x2={g.X(0)} y1={top} y2={bottom} />
-    </g>
-  );
-}
-/** Numbers beside the two axes, in the middle of the picture. */
-function AxisNumbers({ g, xs, ys, dot }: { g: Graph; xs: readonly number[]; ys: readonly number[]; dot?: Px }) {
-  const k = textScale(usePixelFrame());
-  const [x0, y0] = [g.X(0), g.Y(0)];
-  // A number that the big dot would cover is left out.
-  const free = (x: number, y: number) => !dot || Math.hypot(x - dot[0], y - dot[1]) > 19;
-  return (
-    <g pointerEvents="none">
-      {xs.map((v) => (
-        <g key={`x${v}`}>
-          <line x1={g.X(v)} x2={g.X(v)} y1={y0 - 3} y2={y0 + 3} style={{ stroke: AXIS, strokeWidth: 1.25 }} />
-          {free(g.X(v), y0 + 12 * k) && (
-            <T x={g.X(v)} y={y0 + 12 * k} size={11}>
-              {num(v)}
-            </T>
-          )}
-        </g>
-      ))}
-      {ys.map((v) => (
-        <g key={`y${v}`}>
-          <line x1={x0 - 3} x2={x0 + 3} y1={g.Y(v)} y2={g.Y(v)} style={{ stroke: AXIS, strokeWidth: 1.25 }} />
-          {free(x0 - 10, g.Y(v)) && (
-            <T x={x0 - 7} y={g.Y(v)} anchor="end" size={11}>
-              {num(v)}
-            </T>
-          )}
-        </g>
-      ))}
-    </g>
-  );
-}
-interface Named {
-  at: Px;
-  text: string;
-  color: PaletteName;
-  /** Where the label would rather be. */
-  first?: "above" | "below" | "right";
-  /** With "right": how far to the right, in pixels. */
-  by?: number;
-}
-/** Dots with their places written next to them, clear of each other and of the graphs where there is room. */
-function Names({ items, lines, area }: { items: readonly Named[]; lines: readonly Px[]; area: Area }) {
-  const k = textScale(usePixelFrame());
-  const places = items.map(({ at: [x, y], text, first, by = 12 }) => {
-    const up = [
-      { x, y: y - 16 * k, anchor: "middle" as const },
-      { x: x + 11, y: y - 9 * k, anchor: "start" as const },
-      { x: x - 11, y: y - 9 * k, anchor: "end" as const },
-    ];
-    const down = [
-      { x, y: y + 16 * k, anchor: "middle" as const },
-      { x: x + 11, y: y + 9 * k, anchor: "start" as const },
-      { x: x - 11, y: y + 9 * k, anchor: "end" as const },
-    ];
-    const places = first === "below" ? [...down, ...up] : first === "right" ? [{ x: x + by, y: y + 1, anchor: "start" as const }, ...up, ...down] : [...up, ...down];
-    return { text, places };
-  });
-  const spots = placeLabels(places, [...lines, ...items.map((i) => i.at)], { left: area.left, right: area.right }, k);
-  return (
-    <g pointerEvents="none">
-      {spots.map(
-        (s, i) =>
-          s && (
-            <T key={i} x={s.x} y={s.y} anchor={s.anchor} size={12.5} bold color={items[i].color} testId={`gt-name-${i}`}>
-              {s.text}
-            </T>
-          ),
-      )}
-    </g>
-  );
 }
 const range = (from: number, to: number, n: number) => Array.from({ length: n + 1 }, (_, i) => from + ((to - from) * i) / n);
 
@@ -270,7 +163,7 @@ function ZigzagView({ state: s }: Props) {
   const title = order ? "2f(x) + 1 or 2(f(x) + 1)?" : s.look === "mirror" ? (mirrorName ? `y = ${mirrorName}` : "On the way") : formula({ ...s, base: "zigzag" });
   const top = first[1];
   const moved = Math.hypot(px(top)[0] - px(old[1])[0], px(top)[1] - px(old[1])[1]) > 12;
-  const names: Named[] = [{ at: px(old[1]), text: "(1, 2)", color: "curve", first: s.look === "squeeze" && s.b > 1 ? "right" : "above" }];
+  const names: NamedPoint[] = [{ at: px(old[1]), text: "(1, 2)", color: "curve", first: s.look === "squeeze" && s.b > 1 ? "right" : "above" }];
   if (order) {
     names.length = 0;
     // The lower top lies inside the other graph, so its name goes to the right of both.
@@ -317,7 +210,7 @@ function ZigzagView({ state: s }: Props) {
         {order && s.stage > 0 && <Dot at={px(second[1])} color="secant" r={5} />}
         {(moved || order) && s.stage >= 0 && !(order && s.stage === 0) && <Dot at={tip} color="output" r={5.5} testId="gt-top" />}
       </g>
-      <Names items={names} lines={samples} area={area} />
+      <PointNames testId="gt-name" items={names} lines={samples} area={area} />
       <Foot>{foot}</Foot>
     </>
   );
@@ -350,7 +243,7 @@ function PlaneView({ state: s, update, isEnabled }: Props) {
   const { from, to } = followed(s);
   const inView = ([x, y]: Point) => Math.abs(x) <= half && Math.abs(y) <= 5.2;
   const dotted = free && inView(to);
-  const names: Named[] = free
+  const names: NamedPoint[] = free
     ? [
         ...(inView(from) ? [{ at: px(from), text: spot(from), color: "point" as const, first: "below" as const }] : []),
         ...(dotted && (to[0] !== from[0] || to[1] !== from[1]) ? [{ at: px(to), text: spot(to), color: "output" as const }] : []),
@@ -382,7 +275,7 @@ function PlaneView({ state: s, update, isEnabled }: Props) {
         <DragDot g={g} at={px([s.h, s.k])} active={handle} snap={(p) => px(place(p))} onMove={(p) => update({ h: place(p)[0], k: place(p)[1] })} color="output" testId="gt-handle" />
         {free && inView(from) && <DragDot g={g} at={px(from)} active={isEnabled("p")} snap={(p) => px(follow(p))} onMove={(p) => update({ p: follow(p)[0] })} color="point" testId="gt-follow" />}
       </NearDots>
-      <Names items={names} lines={[...[...old, ...now].map(px), ...halo, ...taken]} area={area} />
+      <PointNames testId="gt-name" items={names} lines={[...[...old, ...now].map(px), ...halo, ...taken]} area={area} />
       {!free && <Foot>{`(0, 0) has moved to ${spot([s.h, s.k])}`}</Foot>}
     </>
   );

@@ -69,7 +69,11 @@ export const theory: ConceptTheory<IntegralState> = {
           tex="R_n = \sum_{i=1}^{n} \left(\frac{2i}{n}\right)^2 \frac{2}{n} = \frac{8}{n^3}\sum_{i=1}^{n} i^2."
         />
         <p>
-          The sum of the first n squares is n(n + 1)(2n + 1)/6 (a standard formula, provable by induction). So
+          The sum of the first n squares is n(n + 1)(2n + 1)/6. Why that is so is told in Going deeper on{" "}
+          <Link href="/concepts/sequences-and-sums" className={link}>
+            sequences and sums
+          </Link>
+          . So
         </p>
         <Formula
           display

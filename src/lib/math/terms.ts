@@ -30,3 +30,16 @@ export const factor = (v: number): string => (tidy(v) < 0 ? `(${num(v)})` : num(
 /** " + 3", " − 0.5": a further term of a sum. */
 export const plus = (v: number): string => ` ${v < 0 ? "−" : "+"} ${num(Math.abs(v))}`;
 export const pair = (x: number, y: number): string => `(${num(x)}, ${num(y)})`;
+/**
+ * Like num(), with commas: "479,655", "≈ 12,346", "−20.5". A number from 1,000 on that isn't a whole number is rounded to one, with the
+ * sign that says so.
+ */
+export function big(v: number): string {
+  const r = tidy(v);
+  if (Math.abs(r) < 1000) return num(v);
+  const whole = Math.round(r);
+  const exact = Math.abs(r - whole) < 1e-9;
+  return `${exact ? "" : "≈ "}${whole < 0 ? "−" : ""}${String(Math.abs(whole)).replace(/\B(?=(\d{3})+$)/g, ",")}`;
+}
+/** One "≈" in front speaks for all the numbers behind it: "5 · ≈ 2.1" is "≈ 5 · 2.1". */
+export const once = (t: string): string => (t.includes("≈") ? `≈ ${t.replace(/≈ /g, "")}` : t);

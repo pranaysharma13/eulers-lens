@@ -69,6 +69,13 @@ export const theory: ConceptTheory<FtcState> = {
           .) Then F(b) − F(a) = (A(b) + C) − (A(a) +
           C) = A(b) − A(a) = ∫ₐᵇ f(t) dt − 0.
         </p>
+        <p>
+          Part 2 has a small brother without any limits: a sum of differences{" "}
+          <Link href="/concepts/sequences-and-sums" className={link}>
+            collapses
+          </Link>{" "}
+          to last minus first. Small changes add up to the total change.
+        </p>
       </>
     ),
   },
