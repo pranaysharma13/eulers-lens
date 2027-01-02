@@ -25,6 +25,8 @@ import { meta as expectedValue } from "@/concepts/expected-value/meta";
 import { meta as exponentialGrowth } from "@/concepts/exponential-growth/meta";
 import { meta as fourierSeries } from "@/concepts/fourier-series/meta";
 import { meta as fractions } from "@/concepts/fractions/meta";
+import { meta as inequalities } from "@/concepts/inequalities/meta";
+import { meta as graphTransformations } from "@/concepts/graph-transformations/meta";
 import { meta as ratiosAndPercentages } from "@/concepts/ratios-and-percentages/meta";
 import { meta as functions } from "@/concepts/functions/meta";
 import { meta as fundamentalTheorem } from "@/concepts/fundamental-theorem/meta";
@@ -68,7 +70,9 @@ export const CONCEPT_METAS = [
   functions,
   solvingEquations,
   slope,
+  graphTransformations,
   quadratics,
+  inequalities,
   exponentialGrowth,
   logarithms,
   pythagoreanTheorem,

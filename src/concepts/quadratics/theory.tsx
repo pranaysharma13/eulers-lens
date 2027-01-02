@@ -1,9 +1,13 @@
 // Theory for the quadratics page. Server-rendered only (imported by src/lib/concepts/theories.ts).
 // Every number here is exact unless marked ≈, and each one is checked by the 3b math script.
 
+import Link from "next/link";
 import { Formula } from "@/components/Formula";
 import type { ConceptTheory } from "@/lib/concepts/types";
+import { DishPicture } from "./DishPicture";
 import type { QuadState } from "./math";
+
+const link = "underline underline-offset-4";
 
 const SHOW = { showRoots: true, showAxis: true, showStandard: true, showFormula: true, showPair: false } as const;
 
@@ -30,6 +34,13 @@ export const theory: ConceptTheory<QuadState> = {
       </p>
       <Formula display tex={(c) => `${c("limit", "D")} = b^2 - 4ac = -4${c("slope", "a")}${c("output", "k")}.`} />
       <p>There are two real roots when D &gt; 0, one when D = 0 and none when D &lt; 0.</p>
+      <p>
+        With two roots, f(x) has the sign of a <strong>outside</strong> them and the opposite sign <strong>between</strong> them. That solves{" "}
+        <Link href="/concepts/inequalities" className={link}>
+          inequalities
+        </Link>{" "}
+        like 2x² − 10x + 8 &lt; 0.
+      </p>
     </>
   ),
 
@@ -60,15 +71,15 @@ export const theory: ConceptTheory<QuadState> = {
 
   examples: [
     {
-      title: "Vertex and roots of 2x² − 8x + 6",
-      problem: <p>Find the vertex and the roots of f(x) = 2x² − 8x + 6.</p>,
+      title: "Vertex and roots of 2x² − 10x + 8",
+      problem: <p>Find the vertex and the roots of f(x) = 2x² − 10x + 8.</p>,
       solution: (
         <p>
-          h = −b/(2a) = 8/4 = 2 and k = f(2) = 8 − 16 + 6 = −2, so the vertex is (2, −2) and f(x) = 2(x − 2)² − 2. Then D
-          = 64 − 48 = 16 = −4 · 2 · (−2). The roots are (8 ± 4)/4, so x = 1 and x = 3.
+          h = −b/(2a) = 10/4 = 2.5 and k = f(2.5) = 12.5 − 25 + 8 = −4.5, so the vertex is (2.5, −4.5) and f(x) = 2(x − 2.5)² − 4.5. Then D = 100 − 64 = 36 = −4 · 2 · (−4.5). The roots are (10 ± 6)/4, so x = 1
+          and x = 4. Between them f is negative.
         </p>
       ),
-      sandbox: { a: 2, h: 2, k: -2, ...SHOW },
+      sandbox: { a: 2, h: 2.5, k: -4.5, ...SHOW },
     },
     {
       title: "A parabola that misses the axis: x² + 2x + 5",
@@ -134,4 +145,81 @@ export const theory: ConceptTheory<QuadState> = {
       ),
     },
   ],
+
+  deeper: {
+    methods: [
+      {
+        title: "Work with the roots directly",
+        body: (
+          <>
+            <p>If f has the roots r and s, it can be written as a product. Multiply it out and compare with ax² + bx + c:</p>
+            <Formula display tex="a(x - r)(x - s) = ax^2 - a(r + s)x + ars" />
+            <p>So you know the sum and the product of the roots without solving anything:</p>
+            <Formula display tex="r + s = -\frac{b}{a}, \qquad rs = \frac{c}{a}" />
+            <p>
+              This is a quick check. For 2x² − 10x + 8 the sum must be 5 and the product 4, and 1 and 4 fit. It also works the other way, to build a parabola. Which one has the roots −1 and 5 and goes through (0, 10)?
+              Start with a(x + 1)(x − 5). At x = 0 that is −5a, so a = −2. Multiplied out it is −2x² + 8x + 10.
+            </p>
+          </>
+        ),
+      },
+    ],
+    practice: [
+      {
+        question: (
+          <>
+            Over a bad phone line you read out an equation x² + bx + c = 0. One friend mishears only b and finds the roots 1 and 15. Another mishears only c and finds −1 and 9. What are the right roots?
+          </>
+        ),
+        answer: (
+          <p>
+            3 and 5. The first friend has the right c, so the product is 1 · 15 = 15. The second has the right b, so the sum is −1 + 9 = 8. The equation was x² − 8x + 15 = 0, and 3 and 5 have this sum and this
+            product.
+          </p>
+        ),
+      },
+      {
+        question: <>You lay a rope of 28 m on the ground as a rectangle. What is the largest area you can enclose?</>,
+        answer: (
+          <p>
+            49 m², with a square of 7 m by 7 m. Two sides next to each other make 14 m. If one is x, the area is x(14 − x). This parabola opens down and is 0 at x = 0 and x = 14. Its highest point lies halfway between
+            them, at 7. No formula needed.
+          </p>
+        ),
+      },
+      {
+        question: <>A parabola opens up, its lowest point is to the right of the y-axis, and it crosses the y-axis below 0. What are the signs of a, b and c, and how many roots are there?</>,
+        answer: (
+          <p>
+            a &gt; 0, because it opens up. The lowest point is at −b/(2a) &gt; 0, so b &lt; 0. At x = 0 the height is c, so c &lt; 0. And there are two roots: the graph is below the axis somewhere and opens up. D = b² − 4ac
+            says the same, because −4ac is positive.
+          </p>
+        ),
+      },
+      {
+        question: <>A ball is thrown up and is about 20t − 5t² meters high after t seconds. When is it 15 m high, and why are there two answers?</>,
+        answer: (
+          <p>
+            20t − 5t² = 15 becomes t² − 4t + 3 = 0, so (t − 1)(t − 3) = 0. It is 15 m high after 1 second on its way up, and after 3 seconds on its way down. In between, at 2 seconds, it is highest: 20 m.
+          </p>
+        ),
+      },
+    ],
+    aside: {
+      title: "Why a dish is a parabola",
+      body: (
+        <>
+          <p>
+            A satellite dish catches weak signals that come straight down and sends them all to one point. Cut through the middle of a dish and you see a parabola, here y = x²/4, with the receiver at (0, 1). For the
+            signals to add up, they must also arrive at the same moment. Do they, although some hit the edge and some the middle?
+          </p>
+          <DishPicture />
+          <p>
+            Take a ray that hits the dish at (x, y). Its distance from there to (0, 1) is the root of x² + (y − 1)². Now x² is 4y on this curve, and 4y + (y − 1)² = (y + 1)². So the distance is exactly y + 1. A ray that
+            starts at the height H falls H − y and then travels y + 1. In total that is H + 1, whatever x is. Every ray has the same way to go.
+          </p>
+        </>
+      ),
+    },
+  },
 };

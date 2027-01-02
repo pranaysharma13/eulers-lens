@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Formula } from "@/components/Formula";
 import { Predict } from "@/components/story/Predict";
 import type { GuidedStep } from "@/lib/concepts/types";
@@ -61,7 +62,11 @@ export const steps: readonly Step[] = [
       <>
         <p>
           Multiply by a number a: y = ax². Watch a go to 2, then 0.5, then −1. Every height is multiplied by a, so a bigger
-          a pulls the sides up faster and a negative a turns every height upside down.
+          a pulls the sides up faster and a negative a turns every height upside down. These{" "}
+          <Link href="/concepts/graph-transformations" className="underline underline-offset-4">
+            moves
+          </Link>{" "}
+          work the same way for every graph.
         </p>
         <Formula display tex={(c) => `y = ${c("slope", "a")}x^2`} />
       </>

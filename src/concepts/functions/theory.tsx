@@ -39,6 +39,13 @@ export const theory: ConceptTheory<FnState> = {
         . The graph of the inverse is the mirror image:
       </p>
       <MirrorPicture />
+      <p>
+        What happens to a graph when you change the formula, from f(x) to f(x) + 4 or to f(x − 2)? That is the page on{" "}
+        <Link href="/concepts/graph-transformations" className={link}>
+          moving and stretching graphs
+        </Link>
+        .
+      </p>
     </>
   ),
 

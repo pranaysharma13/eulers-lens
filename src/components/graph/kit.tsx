@@ -3,7 +3,7 @@
 // Drawing pieces for graphs in SVG pixels: a graph's place in the frame, curves, tangents, a strip of signs under the graph, and dots
 // you can drag. Used by the pages about highest points and the mean value theorem.
 
-import type { ComponentProps, ReactNode } from "react";
+import type { CSSProperties, ComponentProps, ReactNode } from "react";
 import { MovablePoint } from "mafs";
 import { AXIS, PAPER, Txt, path, stroke, type Px } from "@/components/surface/kit";
 import { usePixelFrame, type PixelFrame } from "@/lib/hooks/usePixelFrame";
@@ -176,4 +176,16 @@ export function Ticks({ g, xs = [], ys = [], xText = String, yText = (v) => Stri
 export function DragDot({ g, at, active, snap, onMove, color = "point", r = 6, testId }: { g: Graph; at: Px; active: boolean; snap: (p: Px) => Px; onMove: (p: Px) => void; color?: PaletteName; r?: number; testId?: string }) {
   if (!active) return <circle cx={at[0]} cy={at[1]} r={r} style={{ fill: cssVar(color), stroke: PAPER, strokeWidth: 1.5 }} pointerEvents="none" data-testid={testId} />;
   return <MovablePoint point={g.toFrame(at)} color={cssVar(color)} constrain={(q) => g.toFrame(snap(g.fromFrame(q)))} onMove={(q) => onMove(snap(g.fromFrame(q)))} />;
+}
+/**
+ * Around two dots that can come close to each other. Mafs lets you grab a dot from 30 px away, so on a phone the upper dot would
+ * take the touches meant for the lower one. This ends each dot's reach halfway between the two.
+ */
+export function NearDots({ a, b, children }: { a: Px; b: Px; children: ReactNode }) {
+  const reach = Math.min(30, Math.max(10, Math.hypot(a[0] - b[0], a[1] - b[1]) / 2));
+  return (
+    <g className="[&_.mafs-movable-point-hitbox]:[r:var(--reach)]" style={{ "--reach": `${reach}px` } as CSSProperties}>
+      {children}
+    </g>
+  );
 }

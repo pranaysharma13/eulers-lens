@@ -43,6 +43,10 @@ export const theory: ConceptTheory<CoordState> = {
         <Link href="/concepts/vectors" className={link}>
           vector
         </Link>
+        . A whole graph can slide like this too, and then{" "}
+        <Link href="/concepts/graph-transformations" className={link}>
+          its formula changes
+        </Link>
         .
       </p>
     </>

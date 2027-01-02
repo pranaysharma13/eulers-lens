@@ -1,9 +1,13 @@
 // Theory for the slope page. Server-rendered only (imported by src/lib/concepts/theories.ts).
 // Every number here is exact unless marked ≈, and each one is checked by the T3a math script.
 
+import Link from "next/link";
 import { Formula } from "@/components/Formula";
 import type { ConceptTheory } from "@/lib/concepts/types";
+import { DistancePicture } from "./DistancePicture";
 import type { SlopeState } from "./math";
+
+const link = "underline underline-offset-4";
 
 export const theory: ConceptTheory<SlopeState> = {
   answer: (
@@ -26,6 +30,14 @@ export const theory: ConceptTheory<SlopeState> = {
         When both axes use the same unit, m = tan θ, where θ is the angle from the positive x-axis up to the line, because rise
         and run are the two legs of a right triangle with that angle. Two lines with slopes are parallel (or the same line)
         exactly when their slopes are equal.
+      </p>
+      <p>
+        <strong>Slope as a rate.</strong> If x and y have units, so has the slope. A taxi that takes 2 dollars for each kilometer has a price line with the slope 2 dollars <em>per</em> kilometer. And if the line
+        goes through (0, 0), it is y = kx. Then twice the x always gives twice the y. We say y is <em>proportional</em> to x, and for x ≠ 0 the{" "}
+        <Link href="/concepts/ratios-and-percentages" className={link}>
+          ratio
+        </Link>{" "}
+        y : x is always k : 1.
       </p>
     </>
   ),
@@ -121,4 +133,92 @@ export const theory: ConceptTheory<SlopeState> = {
       answer: <>No. Slope 1 is an angle of exactly 45°. Slope 2 is about 63.4°, not 90°. At 90° there would be no slope at all.</>,
     },
   ],
+
+  deeper: {
+    methods: [
+      {
+        title: "Read the slope from any form of the equation",
+        body: (
+          <>
+            <p>Lines often come as 3x + 2y = 6. To see the slope, get y alone:</p>
+            <Formula display tex={(c) => `2y = -3x + 6 \\;\\Longrightarrow\\; y = ${c("slope", "-\\tfrac{3}{2}")}x + ${c("output", "3")}`} />
+            <p>
+              So the slope is −3/2 and the line cuts the y-axis at 3. To draw it, two points are enough. Set x = 0 and get y = 3. Set y = 0 and get x = 2. If there is no y at all, as in 3x = 6, the line is
+              vertical and has no slope.
+            </p>
+          </>
+        ),
+      },
+      {
+        title: "How far is a point from a line?",
+        body: (
+          <>
+            <p>
+              How far is (5, 0) from the line y = 2x? The shortest way meets the line at a right angle, so it has the slope −1/2. Through (5, 0) that is y = −½(x − 5). Where the two lines meet, both give the same y:
+            </p>
+            <Formula display tex="\begin{aligned} 2x &= -\tfrac{1}{2}(x - 5) \\ 4x &= -x + 5 \\ x &= 1 \end{aligned}" />
+            <p>So the nearest point is (1, 2). From there it is 4 across and 2 down to (5, 0):</p>
+            <Formula display tex="\sqrt{4^2 + 2^2} = \sqrt{20} = 2\sqrt{5} \approx 4.472" />
+            <DistancePicture />
+            <p>
+              Every other point of the line is farther away. Together with (1, 2) and (5, 0) it makes a right triangle, and its distance is the longest side. The length of a slanted line comes from the{" "}
+              <Link href="/concepts/pythagorean-theorem" className={link}>
+                Pythagorean theorem
+              </Link>
+              .
+            </p>
+          </>
+        ),
+      },
+    ],
+    practice: [
+      {
+        question: <>Find the line through (−2, 5) that is parallel to 3x + 2y = 6. How large is the triangle it makes with the two axes?</>,
+        answer: (
+          <p>
+            Its slope is −3/2, so y = −(3/2)(x + 2) + 5 = −(3/2)x + 2. It cuts the y-axis at 2 and the x-axis at 4/3. The triangle has the area ½ · 2 · 4/3 = 4/3.
+          </p>
+        ),
+      },
+      {
+        question: <>Water runs into a tank at a steady rate. After 4 minutes it holds 50 liters, after 10 minutes 80 liters. How much was in it at the start, and when does it hold 100 liters?</>,
+        answer: (
+          <p>
+            30 liters came in during 6 minutes, so the slope is 5 liters per minute. In the first 4 minutes 20 liters came in, so it started with 30. The line is y = 5x + 30, and it reaches 100 at x = 14, after 14
+            minutes.
+          </p>
+        ),
+      },
+      {
+        question: <>Is the triangle with the corners (1, 1), (4, 3) and (−1, 4) right-angled? You may use only slopes.</>,
+        answer: (
+          <p>
+            Yes, at (1, 1). The slopes of the two sides that meet there are (3 − 1)/(4 − 1) = 2/3 and (4 − 1)/(−1 − 1) = −3/2. Their product is −1.
+          </p>
+        ),
+      },
+      {
+        question: <>Put different numbers for m into y = m(x − 2) + 3. What do all these lines have in common?</>,
+        answer: (
+          <p>
+            They all go through (2, 3), because for x = 2 the m is multiplied by 0. The number m only turns the line around this point. One line through (2, 3) is missing: the vertical one, because it has no slope.
+          </p>
+        ),
+      },
+    ],
+    aside: {
+      title: "A 100% road is not a wall",
+      body: (
+        <>
+          <p>
+            A road sign that says 10% gives you a slope: 10 meters up for every 100 meters across, or 0.1. That sounds flat, and as an angle it is only about 5.71°. For a road it is steep. Trucks are told to shift down.
+          </p>
+          <p>
+            Is 100% then straight up? No. It means 100 meters up for 100 meters across, and that is exactly 45°. A road at 200% would still not be a wall: its angle is about 63.4°. The percentage has no upper limit. The
+            closer you get to 90°, the faster it grows, and a wall itself has no percentage at all.
+          </p>
+        </>
+      ),
+    },
+  },
 };
